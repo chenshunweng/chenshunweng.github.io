@@ -78,4 +78,16 @@
       <image:loc>https://chenshunweng.github.io/cover-rail.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://chenshunweng.github.io/collection-britain.html</loc>
+    <image:image>
+      <image:loc>https://chenshunweng.github.io/cover-britain.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://chenshunweng.github.io/collection-brussels.html</loc>
+    <image:image>
+      <image:loc>https://chenshunweng.github.io/cover-brussels.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
