@@ -39,8 +39,7 @@
 .room-stage .scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .room-stage .scene-image[hidden],.scene-scale[hidden]{display:none}
 .scene-light{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;background:radial-gradient(ellipse at 30% 15%,#ffc66c45,transparent 67%),linear-gradient(115deg,#fff0,#65441a24)}
-.room-stage[data-light=warm] .scene-image{filter:brightness(.72) saturate(.82) sepia(.15)}
-.room-stage[data-light=warm] .scene-light{opacity:1}
+.room-stage[data-light=warm][data-scene=studio] .scene-light{opacity:1}
 .room-stage[data-scene=studio] .scene-light{background:radial-gradient(ellipse at 25% 15%,#ffebc940,#bca98a23)}
 .room-stage .frame{position:absolute;top:32.5%;left:49%;transform:translate(-50%,-50%);z-index:2;box-sizing:border-box;max-width:none;max-height:none;width:25%;border:var(--frame-border,0.7cqw) solid var(--frame-color);border-top-color:#4e4c47;border-left-color:#45443f;border-right-color:#171613;border-bottom-color:#131210;background:#fbfaf7;box-shadow:.22cqw .3cqw .45cqw #241a123b,.8cqw 1.1cqw 1.8cqw #2a201a50,1.7cqw 2.2cqw 3.4cqw #3c291b20}
 .room-stage .frame[data-finish=white]{border-top-color:#fff;border-left-color:#f9f8f4;border-right-color:#c9c6be;border-bottom-color:#b5b2aa}
@@ -48,6 +47,8 @@
 .room-stage .frame[data-mat=true]{padding:var(--frame-mat,1.225cqw);box-shadow:inset .13cqw .15cqw .4cqw #30231924,.22cqw .3cqw .45cqw #241a123b,.8cqw 1.1cqw 1.8cqw #2a201a50,1.7cqw 2.2cqw 3.4cqw #3c291b20}
 .room-stage .frame img{width:100%;height:auto;max-width:none;object-fit:contain;box-shadow:0 0 0 .08cqw #30281930}
 .room-stage[data-light=warm] .frame{box-shadow:.28cqw .4cqw .5cqw #21130655,1.2cqw 1.6cqw 2.5cqw #21130673,2.2cqw 2.6cqw 4.1cqw #21130624}
+.room-stage[data-light=warm][data-scene=living] .frame{box-shadow:-.25cqw .35cqw .5cqw #21130655,-.9cqw 1.2cqw 2cqw #2113066b,-1.8cqw 2.5cqw 3.8cqw #21130630}
+.room-stage[data-light=warm] .frame[data-mat=true]{background:#f3e6cf}
 .scene-scale{position:absolute;z-index:3;left:10.5%;width:77%;bottom:3%;height:1px;border-top:1px solid #fff9;filter:drop-shadow(0 1px 1px #30291ca0);pointer-events:none}
 .scene-scale::before,.scene-scale::after{content:"";position:absolute;top:-4px;height:8px;border-left:1px solid #fff9}
 .scene-scale::before{left:0}.scene-scale::after{right:0}

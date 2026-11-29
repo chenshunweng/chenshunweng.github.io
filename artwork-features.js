@@ -47,8 +47,8 @@
       // The interior concepts have a fixed assumed furniture width.
       // Scale is percentage of scene width per centimetre.
       const scenes={
-        living:{src:'/preview-scenes/living-room.webp',alt:'Illustrative light-filled living room with a linen sofa',reference:'Sofa width: approx. 220 cm',scale:.35,x:49,y:32.5,label:'≈ 220 cm'},
-        bedroom:{src:'/preview-scenes/bedroom.webp',alt:'Illustrative bedroom with a natural oak headboard',reference:'Headboard width: approx. 180 cm',scale:.35,x:53,y:35,label:'≈ 180 cm'},
+        living:{src:'/preview-scenes/living-room.webp',nightSrc:'/preview-scenes/living-room-night.webp',alt:'Illustrative living room with a linen sofa',reference:'Sofa width: approx. 220 cm',scale:.35,x:49,y:32.5,label:'≈ 220 cm'},
+        bedroom:{src:'/preview-scenes/bedroom.webp',nightSrc:'/preview-scenes/bedroom-night.webp',alt:'Illustrative bedroom with a natural oak headboard',reference:'Headboard width: approx. 180 cm',scale:.35,x:53,y:35,label:'≈ 180 cm'},
         studio:{src:null,alt:'',reference:'White studio · enlarged artwork view',scale:.52,x:50,y:50,label:''}
       };
       let scene='living';
@@ -66,8 +66,9 @@
         frameBox.style.setProperty('--frame-color',colors[frame.value]);frameBox.dataset.mat=String(mat.checked);
         frameBox.dataset.finish=frame.value;
         stage.dataset.scene=scene;stage.dataset.light=light.value;
-        if(s.src&&sceneImage.getAttribute('src')!==s.src)sceneImage.src=s.src;
-        sceneImage.alt=s.alt;sceneImage.hidden=!s.src;
+        const sceneSrc=light.value==='warm'&&s.nightSrc?s.nightSrc:s.src;
+        if(sceneSrc&&sceneImage.getAttribute('src')!==sceneSrc)sceneImage.src=sceneSrc;
+        sceneImage.alt=s.alt+(sceneSrc===s.nightSrc&&s.nightSrc?' illuminated by warm indoor lamps at night':'');sceneImage.hidden=!sceneSrc;
         document.querySelector('#sceneReference').textContent=s.reference;
         document.querySelector('#sceneScaleLabel').textContent=s.label;
         document.querySelector('#sceneScale').hidden=!s.src;
