@@ -120,6 +120,14 @@
         artwork.href=photoLink(project.id,p);
         artwork.textContent='Artwork page';
         actions.append(artwork);
+        if(window.portfolioFeatures){
+          const path=photoLink(project.id,p);
+          actions.append(window.portfolioFeatures.saveButton(path));
+          const previewLink=document.createElement('a');
+          previewLink.href=window.portfolioFeatures.previewURL(path);
+          previewLink.textContent='Frame preview';
+          actions.append(previewLink);
+        }
         for(const [type,label] of [['print','Request a print'],['license','License this photograph']]){
           const a=document.createElement('a');
           a.href='/contact.html?type='+type+'&photo='+encodeURIComponent(p.title);

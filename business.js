@@ -7,6 +7,12 @@
   if(query.get('type')==='print')topic.value='Art print';
   if(query.get('type')==='license')topic.value='Image licensing';
   form.elements.photograph.value=(query.get('photo')||'').slice(0,240);
+  if(query.get('type')==='print'){
+    const size=query.get('size')||'', frame=query.get('frame')||'';
+    if(/^\d{1,3} × \d{1,3}$/.test(size)&&['black','white','oak'].includes(frame)){
+      form.elements.message.value='I would like a quote for an approximately '+size+' cm print, '+frame+' frame'+(query.get('mat')==='1'?' with white mat':' without mat')+'.';
+    }
+  }
   const status=document.querySelector('#status'), button=form.querySelector('button');
   form.addEventListener('submit',async e=>{
     e.preventDefault();

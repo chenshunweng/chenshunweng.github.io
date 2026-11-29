@@ -103,3 +103,6 @@ assert len(all_paths)==sum(v["count"] for v in volumes)==406
 ET.indent(sitemap,space="  ")
 sitemap.write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
 print(f"Generated {len(all_paths)} artwork pages and {len(volumes)} crawlable galleries.")
+if (ROOT/"scripts/build_artwork_features.py").exists():
+    import runpy
+    runpy.run_path(str(ROOT/"scripts/build_artwork_features.py"))
