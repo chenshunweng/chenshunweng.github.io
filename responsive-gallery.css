@@ -1,0 +1,55 @@
+/* Keep the original photographic aspect ratios at every viewport width. */
+.editorial-grid { grid-auto-flow: row; }
+.editorial-card { display: block; min-width: 0; max-width: 100%; }
+.card-bottom > div { flex: 1; min-width: 0; }
+.card-title, .card-note { overflow-wrap: anywhere; }
+.card-index { flex: none; white-space: nowrap; }
+.collection-header .section-label { font: 500 11px var(--sans); letter-spacing: .16em; margin-bottom: 18px; }
+.photo-grid { grid-template-columns: minmax(0, 1fr); }
+.photo-row { min-width: 0; max-width: 100%; }
+.photo-card { min-width: 0; }
+.photo-wrap img, .photo-card img { display: block; width: 100%; height: auto; object-fit: contain; }
+.project-head > * { min-width: 0; }
+.project-head h1 { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .section, .project-head, .project-body, .hero, .footer { min-width: 0; }
+  .intro-section, .statement, .about, .project-head, .editorial-grid,
+  .photo-grid { grid-template-columns: minmax(0, 1fr); }
+  .intro-section > *, .about > *, .project-head > *, .photo-grid > *,
+  .collection-header > *, .card-bottom > *, .hero-meta { min-width: 0; }
+  .hero { padding-bottom: 24px; }
+  #heroPhotos { flex: none; height: clamp(180px, 45svh, 420px); }
+  .hero-bottom { position: relative; inset: auto; order: 3; flex-wrap: wrap; }
+  .hero-meta { max-width: none; flex: 1; }
+  .hero-buttons { flex: none; }
+  .collection-header { flex-wrap: wrap; }
+  .project-image { width: auto; height: auto; max-width: calc(100% - 2 * var(--gutter)); max-height: 55svh; min-height: 0; }
+  .photo-card, .photo-wrap { min-width: 0; max-width: 100%; }
+  .photo-card img, .photo-wrap img { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+  .about img { width: 100%; height: auto; max-width: 100%; max-height: none; object-fit: contain; }
+  .next-project { flex-wrap: wrap; }
+  .footer { flex-wrap: wrap; }
+  .section h2, .project-head h1, .next-project strong { overflow-wrap: anywhere; }
+  .lightbox { height: 100vh; height: 100dvh; width: 100%; box-sizing: border-box; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); gap: 10px; }
+  .lightbox-top { min-width: 0; gap: 8px; }
+  .lightbox-top button { flex: none; width: 44px; height: 44px; }
+  .lightbox-caption { min-width: 0; overflow-wrap: anywhere; font-size: 18px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .photo-row { grid-template-columns: minmax(0, 1fr); }
+  .lightbox-main { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 44px; grid-template-areas: 'image image' 'previous next'; gap: 8px; }
+  #lightboxImg { grid-area: image; align-self: stretch; }
+  #lightboxPrev { grid-area: previous; justify-self: start; }
+  #lightboxNext { grid-area: next; justify-self: end; }
+  .lightbox-main .circle { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .nav { gap: 8px; }
+  .brand { font-size: 16px; }
+  .navlinks { gap: 10px; }
+  .hero h1 { font-size: clamp(40px, 12vw, 50px); }
+  .hero-bottom { gap: 10px; }
+  .hero-meta { flex-basis: 100%; }
+  .card-bottom { gap: 10px; }
+  .card-index { white-space: normal; }
+}
