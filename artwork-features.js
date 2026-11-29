@@ -44,18 +44,43 @@
       const size=document.querySelector('#previewSize'), frame=document.querySelector('#previewFrame'), mat=document.querySelector('#previewMat');
       const picture=document.querySelector('#previewImage'), frameBox=document.querySelector('#frameBox'), quote=document.querySelector('#previewQuote'), dimensions=document.querySelector('#previewDimensions'), title=document.querySelector('#previewTitle'), artwork=document.querySelector('#previewArtworkLink'), save=document.querySelector('#previewSave');
       const colors={black:'#282724',white:'#f7f6f2',oak:'#b9956c'};
+      // The interior concepts have a fixed assumed furniture width.
+      // Scale is percentage of scene width per centimetre.
+      const scenes={
+        living:{src:'/preview-scenes/living-room.webp',alt:'Illustrative light-filled living room with a linen sofa',reference:'Sofa width: approx. 220 cm',scale:.35,x:49,y:32.5,label:'≈ 220 cm'},
+        bedroom:{src:'/preview-scenes/bedroom.webp',alt:'Illustrative bedroom with a natural oak headboard',reference:'Headboard width: approx. 180 cm',scale:.35,x:53,y:35,label:'≈ 180 cm'},
+        studio:{src:null,alt:'',reference:'White studio · enlarged artwork view',scale:.52,x:50,y:50,label:''}
+      };
+      let scene='living';
+      const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
+      const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
       function render(){
         const work=byPath.get(photoSelect.value)||p, longest=Number(size.value), ratio=work.width/work.height;
         const w=ratio>=1?longest:longest*ratio,h=ratio>=1?longest/ratio:longest;
-        title.textContent=work.title;picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
-        const scale=longest/90, widthLimit=ratio>=1?82:82*ratio*0.75;frameBox.style.width=widthLimit*scale+'%';
+        title.textContent=work.title;if(picture.getAttribute('src')!==work.src)picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
+        const s=scenes[scene], outerW=w+4+(mat.checked?7:0),outerH=h+4+(mat.checked?7:0);
+        frameBox.style.width=outerW*s.scale+'%';
+        frameBox.style.left=s.x+'%';frameBox.style.top=s.y+'%';
+        frameBox.style.setProperty('--frame-border',(2*s.scale)+'cqw');
+        frameBox.style.setProperty('--frame-mat',(3.5*s.scale)+'cqw');
         frameBox.style.setProperty('--frame-color',colors[frame.value]);frameBox.dataset.mat=String(mat.checked);
-        dimensions.textContent='Approx. '+Math.round(w)+' × '+Math.round(h)+' cm (image area)';
+        frameBox.dataset.finish=frame.value;
+        stage.dataset.scene=scene;stage.dataset.light=light.value;
+        if(s.src&&sceneImage.getAttribute('src')!==s.src)sceneImage.src=s.src;
+        sceneImage.alt=s.alt;sceneImage.hidden=!s.src;
+        document.querySelector('#sceneReference').textContent=s.reference;
+        document.querySelector('#sceneScaleLabel').textContent=s.label;
+        document.querySelector('#sceneScale').hidden=!s.src;
+        document.querySelector('#sceneScaleNote').textContent=s.src?'Same furniture scale at every print size.':'No furniture reference; shown at a larger scale.';
+        sceneChoices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneChoice===scene)));
+        dimensions.textContent='Image: '+Math.round(w)+' × '+Math.round(h)+' cm · Framed: approx. '+Math.round(outerW)+' × '+Math.round(outerH)+' cm';
         artwork.href=work.path;save.dataset.saveArtwork=work.path;sync();
         quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&size='+encodeURIComponent(Math.round(w)+' × '+Math.round(h))+'&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
-        status.textContent='Illustrative preview; frame proportions and print dimensions are approximate.';
+        status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';
       }
-      [photoSelect,size,frame,mat].forEach(control=>control.addEventListener('change',render));render();
+      [photoSelect,size,frame,mat,light].forEach(control=>control.addEventListener('change',render));
+      sceneChoices.forEach(button=>button.addEventListener('click',()=>{scene=button.dataset.sceneChoice;render();}));
+      render();
     }
   }).catch(()=>{if(status)status.textContent='Unable to load artworks. Please refresh the page.';});
 })();
