@@ -26,8 +26,8 @@ img { -webkit-user-drag: none; }
 .about-more { margin-top:18px; }
 .about-links { display:flex; flex-wrap:wrap; gap:12px 22px; }
 /* Frame the authentic full-length portrait without rewriting its pixels. */
-.about .about-portrait-frame { position:relative; overflow:hidden; margin:0; width:min(100%,480px); aspect-ratio:3/4; justify-self:center; }
-.about .about-portrait-frame #aboutPhoto { position:absolute; display:block; width:125%; height:auto; max-width:none; max-height:none; left:-12.5%; top:-39.1%; object-fit:contain; }
+.about .about-portrait-frame { margin:0; width:min(100%,480px); height:auto; overflow:visible; justify-self:center; }
+.about .about-portrait-frame #aboutPhoto { position:static; display:block; width:100%; height:auto; max-width:100%; max-height:none; object-fit:contain; object-position:center; aspect-ratio:auto; }
 @media(max-width:600px) { .collection-pagination { grid-template-columns:minmax(0,1fr); } .collection-pagination a + a { border-left:0; border-top:1px solid var(--line); } .collection-finder { margin-bottom:32px; } }
 
 /* Gallery motion: never change the image crop, color or intrinsic ratio. */
