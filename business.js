@@ -12,9 +12,11 @@
     e.preventDefault();
     if(button.disabled)return;
     button.disabled=true;status.textContent='Sending your inquiry…';
+    const submittedTopic=topic.value;
     try {
       const result=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
       if(!result.ok)throw Error('Delivery failed');
+      window.portfolioAnalytics?.inquiry(submittedTopic);
       form.reset();status.textContent='Thank you. Your inquiry has been received.';
     }catch(err){status.textContent='Your inquiry could not be sent. Please try again later. Your message has been kept.';}
     finally{button.disabled=false;}

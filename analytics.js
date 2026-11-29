@@ -1,0 +1,59 @@
+/* Privacy-conscious, non-blocking portfolio analytics. */
+(() => {
+  const optKey='cw-analytics-optout';
+  const button=document.querySelector('#analyticsPreference');
+  const status=document.querySelector('#analyticsPreferenceStatus');
+  function optedOut(){try{return localStorage.getItem(optKey)==='1';}catch{return false;}}
+  function preference(){
+    if(button)button.textContent=optedOut()?'Enable optional statistics':'Disable optional statistics';
+    if(status)status.textContent=optedOut()?'Optional statistics are disabled in this browser.':'Optional statistics are enabled unless your browser requests otherwise.';
+  }
+  if(button){preference();button.addEventListener('click',()=>{
+    try{localStorage.setItem(optKey,optedOut()?'0':'1');location.reload();}
+    catch{if(status)status.textContent='Your browser does not permit saving this preference.';}
+  });}
+  if(!['www.chenshunweng.com','chenshunweng.com','chenshunweng.github.io'].includes(location.hostname))return;
+  if(optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+  const queue=[];
+  let ready=false;
+  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',google:'Google',bing:'Bing','500px':'500px'};
+  const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+  let referrer='';
+  if(source&&Object.prototype.hasOwnProperty.call(sourceNames,source))referrer=sourceNames[source];
+  else if(document.referrer){try{const r=new URL(document.referrer);if(r.origin!==location.origin&&['http:','https:'].includes(r.protocol))referrer=r.origin;}catch{}}
+  // Never include query strings, free-form input, full referrer URLs or email addresses.
+  window.goatcounter={no_onload:true,path:()=>location.pathname==='/index.html'?'/':location.pathname,referrer};
+  function count(data){try{window.goatcounter.count(data);}catch{}}
+  function emit(path,title){
+    const data={path,title,event:true,referrer:''};
+    if(ready)count(data);else if(queue.length<40)queue.push(data);
+  }
+  window.portfolioAnalytics={
+    photo(photo,collection){
+      if(!photo||!collection||!/^[a-z0-9-]+$/i.test(photo.id)||!/^[a-z0-9-]+$/i.test(collection.id))return;
+      emit('photo-view-'+collection.id+'-'+photo.id,'Photo view: '+photo.title);
+    },
+    inquiry(topic){
+      const topics={'Art print':'print','Image licensing':'license','Photography project':'project','General inquiry':'general'};
+      const type=Object.prototype.hasOwnProperty.call(topics,topic)?topics[topic]:'general';
+      emit('inquiry-success-'+type,'Successful inquiry: '+type);
+    }
+  };
+  // Count reached inquiry forms rather than clicks that may be lost during navigation.
+  if(location.pathname==='/contact.html'){
+    const type=new URLSearchParams(location.search).get('type');
+    if(type==='print'||type==='license')emit('inquiry-start-'+type,'Inquiry started: '+type);
+  }
+  const script=document.createElement('script');
+  script.async=true;
+  script.src='https://gc.zgo.at/count.js';
+  script.referrerPolicy='no-referrer';
+  script.setAttribute('data-goatcounter','https://chenshunweng.goatcounter.com/count');
+  script.addEventListener('load',()=>{
+    if(typeof window.goatcounter?.count!=='function')return;
+    ready=true;
+    count({path:location.pathname==='/index.html'?'/':location.pathname,title:document.title,referrer});
+    queue.splice(0).forEach(count);
+  });
+  document.head.append(script);
+})();

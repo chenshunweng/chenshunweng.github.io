@@ -112,6 +112,7 @@
         p.src=preview;
         originalOpen(index,trigger);
         p.src=full;
+        window.portfolioAnalytics?.photo(p,project);
         const actions=document.createElement('div');
         actions.className='photo-inquiry-actions';
         for(const [type,label] of [['print','Request a print'],['license','License this photograph']]){
