@@ -91,7 +91,7 @@
     viewer.addEventListener('touchcancel',()=>{start=null;},{passive:true});
     viewer.addEventListener('keydown',e=>{
       if(e.key!=='Tab'||!viewer.classList.contains('open')) return;
-      const controls=[...viewer.querySelectorAll('button')];
+      const controls=[...viewer.querySelectorAll('button,a[href]')];
       if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1).focus();}
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0].focus();}
     });
@@ -112,6 +112,15 @@
         p.src=preview;
         originalOpen(index,trigger);
         p.src=full;
+        const actions=document.createElement('div');
+        actions.className='photo-inquiry-actions';
+        for(const [type,label] of [['print','Request a print'],['license','License this photograph']]){
+          const a=document.createElement('a');
+          a.href='/contact.html?type='+type+'&photo='+encodeURIComponent(p.title);
+          a.textContent=label;
+          actions.append(a);
+        }
+        $('#lightboxCaption').append(actions);
         imageMotion?.cancel();
         if (!reducedMotion.matches && img.animate) {
           imageMotion=img.animate([{opacity:.58},{opacity:1}],{duration:180,easing:'ease-out'});

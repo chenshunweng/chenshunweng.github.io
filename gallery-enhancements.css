@@ -30,6 +30,16 @@ img { -webkit-user-drag: none; }
 /* Gallery motion: never change the image crop, color or intrinsic ratio. */
 .photo-caption > span { min-width:0; overflow-wrap:anywhere; }
 .photo-caption > small { flex-shrink:0; max-width:40%; overflow-wrap:anywhere; text-align:right; }
+.photo-inquiry-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin-top:9px; font:12px var(--sans); }
+.photo-inquiry-actions a { border-bottom:1px solid #ffffff77; padding:5px 0; color:#eee; }
+.photo-inquiry-actions a:hover,.photo-inquiry-actions a:focus-visible { border-color:white; color:white; }
+@media(max-width:650px) {
+  .nav,.nav.solid,.project-mode .nav { flex-wrap:wrap; gap:10px; padding:13px var(--gutter); }
+  .navlinks { flex-basis:100%; justify-content:space-between; gap:7px; font-size:10px; }
+  .project { padding-top:120px; }
+  .hero { padding-top:125px; }
+  .photo-inquiry-actions { gap:4px 14px; font-size:11px; }
+}
 .photo-row:has(> .photo-card:only-child) { max-width:100%; }
 @media (min-width:541px) and (max-width:850px) {
   .photo-row > .photo-card:only-child { grid-column:1/-1; }
