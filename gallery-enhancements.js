@@ -1,6 +1,45 @@
 /* Site-wide gallery usability and rights notice. No third-party runtime calls. */
 (() => {
   const $ = s => document.querySelector(s);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Animate only as sections enter the viewport; content is never hidden waiting for JS.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!reducedMotion.matches) entry.target.classList.add('gallery-reveal');
+      }
+    }, { threshold:0, rootMargin:'0px 0px -24px 0px' });
+    const watch = node => {
+      if (node.matches?.('.editorial-card,.photo-card,.intro-section,.about,.collection-header')) observer.observe(node);
+      node.querySelectorAll?.('.editorial-card,.photo-card,.intro-section,.about,.collection-header').forEach(el=>observer.observe(el));
+    };
+    watch(document.body);
+    const grid = $('#photoGrid');
+    if (grid) new MutationObserver(records => {
+      for (const record of records) for (const node of record.addedNodes) watch(node);
+    }).observe(grid,{childList:true,subtree:true});
+  }
+  // A quiet collection reading progress indicator and scroll-sensitive header.
+  if (document.body.classList.contains('project-mode')) {
+    const progress = document.createElement('div');
+    progress.className='gallery-progress';
+    progress.setAttribute('aria-hidden','true');
+    document.body.append(progress);
+    let scheduled=false;
+    function updateProgress() {
+      scheduled=false;
+      const max=document.documentElement.scrollHeight-innerHeight;
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,max>0?scrollY/max:0))+')';
+      $('#header')?.classList.toggle('scrolled',scrollY>24);
+    }
+    function scheduleProgress(){ if(!scheduled){scheduled=true;requestAnimationFrame(updateProgress);} }
+    addEventListener('scroll',scheduleProgress,{passive:true});
+    addEventListener('resize',scheduleProgress,{passive:true});
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
+    updateProgress();
+  }
   const photoSelector = 'img:not([data-allow-download])';
   for (const event of ['contextmenu', 'dragstart']) {
     document.addEventListener(event, e => {
@@ -60,6 +99,7 @@
     if (typeof openPhoto === 'function') {
       const originalOpen = openPhoto;
       let generation = 0;
+      let imageMotion;
       openPhoto = function(index,trigger) {
         if (!photos.length) return;
         const p=photos[(index+photos.length)%photos.length];
@@ -72,6 +112,10 @@
         p.src=preview;
         originalOpen(index,trigger);
         p.src=full;
+        imageMotion?.cancel();
+        if (!reducedMotion.matches && img.animate) {
+          imageMotion=img.animate([{opacity:.58},{opacity:1}],{duration:180,easing:'ease-out'});
+        }
         if(preview!==full){
           const high=new Image(); high.decoding='async';
           high.onload=()=>{if(seq===generation&&viewer.classList.contains('open')) img.src=full;};
