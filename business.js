@@ -10,7 +10,14 @@
   if(query.get('type')==='print'){
     const size=query.get('size')||'', frame=query.get('frame')||'';
     if(/^\d{1,3} × \d{1,3}$/.test(size)&&['black','white','oak'].includes(frame)){
-      form.elements.message.value='I would like a quote for an approximately '+size+' cm print, '+frame+' frame'+(query.get('mat')==='1'?' with white mat':' without mat')+'.';
+      const lang=document.documentElement.lang, mat=query.get('mat')==='1';
+      if(lang==='zh-Hans'){
+        const finish={black:'黑色',white:'白色',oak:'天然橡木'}[frame];
+        form.elements.message.value='我想咨询约 '+size+' cm 的艺术微喷报价，搭配'+finish+'相框'+(mat?'及白色卡纸':'，不使用卡纸')+'。';
+      }else if(lang==='de'){
+        const finish={black:'schwarzem Rahmen',white:'weißem Rahmen',oak:'Rahmen aus Natur-Eiche'}[frame];
+        form.elements.message.value='Ich hätte gern ein Angebot für einen Kunstdruck von ca. '+size+' cm mit '+finish+(mat?' und weißem Passepartout':' ohne Passepartout')+'.';
+      }else form.elements.message.value='I would like a quote for an approximately '+size+' cm print, '+frame+' frame'+(mat?' with white mat':' without mat')+'.';
     }
   }
   const status=document.querySelector('#status'), button=form.querySelector('button');

@@ -1,0 +1,127 @@
+(() => {
+  const mode=window.CW_MODE;
+  if(!mode)return;
+  const lang=mode.lang, zh=lang==='zh', de=lang==='de';
+  const dict=new Map();
+  for(const row of [window.CW_LOCALES,window.CW_PHOTO_LOCALES].filter(Boolean).join('\n').trim().split('\n')){
+    const [en,cn,german]=row.split('|');
+    if(en&&cn&&german)dict.set(en.toLowerCase(),zh?cn:de?german:en);
+  }
+  const choice=(en,cn,german)=>zh?cn:de?german:en;
+  function translate(raw){
+    if(lang==='en'||!raw)return raw;
+    const s=raw.trim().replace(/\s+/g,' ');
+    if(!s)return raw;
+    const plain=dict.get(s.toLowerCase());
+    let out=plain;
+    if(!out && s.endsWith('.')) {
+      const base=dict.get(s.slice(0,-1).toLowerCase());
+      if(base)out=base+(zh?'。':'.');
+    }
+    if(!out){
+      let m;
+      if((m=s.match(/^(\d+) photographic series · (\d+) photographs$/i)))out=choice(s,`${m[1]} 个摄影专题 · ${m[2]} 张作品`,`${m[1]} Bildserien · ${m[2]} Fotografien`);
+      else if((m=s.match(/^(\d+) selected photographs$/i)))out=choice(s,`${m[1]} 张精选作品`,`${m[1]} ausgewählte Fotografien`);
+      else if((m=s.match(/^(\d+) photographs$/i)))out=choice(s,`${m[1]} 张作品`,`${m[1]} Fotografien`);
+      else if((m=s.match(/^(\d+) \/ (\d+) collections$/i)))out=choice(s,`${m[1]} / ${m[2]} 个专题`,`${m[1]} / ${m[2]} Serien`);
+      else if((m=s.match(/^Saved \((\d+)\)$/i)))out=choice(s,`收藏 (${m[1]})`,`Merkliste (${m[1]})`);
+      else if((m=s.match(/^(\d+) saved artworks?$/i)))out=choice(s,`已收藏 ${m[1]} 张作品`,`${m[1]} gemerkte${m[1]==='1'?'s':''} Werk${m[1]==='1'?'':'e'}`);
+      else if((m=s.match(/^(Previous|Next): (.+)$/i)))out=choice(s,(m[1]==='Previous'?'上一张：':'下一张：')+translate(m[2]),(m[1]==='Previous'?'Zurück: ':'Weiter: ')+translate(m[2]));
+      else if((m=s.match(/^Image: (.+) cm · Framed: approx\. (.+) cm$/)))out=choice(s,`画面：${m[1]} cm · 装裱后：约 ${m[2]} cm`,`Bild: ${m[1]} cm · Gerahmt: ca. ${m[2]} cm`);
+      else if((m=s.match(/^(.+) · Photography by Chenshun Weng$/i)))out=choice(s,`${translate(m[1])} · 摄影：Chenshun Weng`,`${translate(m[1])} · Foto: Chenshun Weng`);
+      else if((m=s.match(/^Photo by Chenshun Weng$/i)))out=choice(s,'摄影：Chenshun Weng','Foto: Chenshun Weng');
+      else if(s.includes(' · ')||s.includes(' — ')||s.includes(' | ')){
+        out=s.split(/( · | — | \| )/).map((part,i)=>i%2?part:translate(part)).join('');
+      }
+    }
+    if(!out||out===s)return raw;
+    return raw.replace(/\S[\s\S]*\S|\S/,out);
+  }
+  window.CW_TRANSLATE=translate;
+  const ignore='script,style,noscript,textarea,[contenteditable],.site-preferences,[data-no-localize]';
+  function localizeText(node){
+    if(node.parentElement?.closest(ignore))return;
+    const original=node.nodeValue;
+    if(!original)return;
+    const translated=translate(original);
+    if(translated!==original)node.nodeValue=translated;
+  }
+  function localizeAttributes(el){
+    if(el.closest(ignore))return;
+    for(const attr of ['alt','aria-label','title','placeholder']){
+      if(!el.hasAttribute(attr))continue;
+      const before=el.getAttribute(attr), after=translate(before);
+      if(before!==after)el.setAttribute(attr,after);
+    }
+    if(el.matches('a[href]')){
+      const href=el.getAttribute('href');
+      if(href&&!href.startsWith('#')){
+        try{
+          const url=new URL(href,document.baseURI);
+          if(url.origin===location.origin&&!url.searchParams.has('lang')){
+            url.searchParams.set('lang',lang);
+            el.setAttribute('href',url.pathname+url.search+url.hash);
+          }
+        }catch{}
+      }
+    }
+  }
+  function localize(node){
+    if(lang==='en')return;
+    if(node.nodeType===Node.TEXT_NODE){localizeText(node);return;}
+    if(node.nodeType!==Node.ELEMENT_NODE||node.closest(ignore))return;
+    localizeAttributes(node);
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode())localizeText(walker.currentNode);
+    node.querySelectorAll('[alt],[aria-label],[title],[placeholder],a[href]').forEach(localizeAttributes);
+  }
+  // The locale is selected on this exact page, with query and hash preserved.
+  const header=document.querySelector('body > header');
+  if(header){
+    const controls=document.createElement('div');controls.className='site-preferences';
+    const language=document.createElement('select');
+    language.setAttribute('aria-label',choice('Language','语言','Sprache'));
+    for(const [value,name] of [['en','EN'],['de','DE'],['zh','中文']]){
+      const option=new Option(name,value);option.lang=value==='zh'?'zh-Hans':value;language.add(option);
+    }
+    language.value=lang;
+    language.addEventListener('change',()=>{
+      const url=new URL(location.href);
+      if(/^\/(de|zh)\/?$/.test(url.pathname))url.pathname='/';
+      url.searchParams.set('lang',language.value);
+      location.assign(url.href);
+    });
+    const theme=document.createElement('select');
+    theme.setAttribute('aria-label',choice('Color theme','配色模式','Farbmodus'));
+    for(const [value,name] of [['auto',choice('Auto','自动','Auto')],['day',choice('Day','日间','Tag')],['night',choice('Night','夜间','Nacht')]])theme.add(new Option(name,value));
+    theme.value=document.documentElement.dataset.themePreference||'auto';
+    theme.addEventListener('change',()=>mode.setTheme(theme.value));
+    const icon=document.createElement('span');icon.className='theme-symbol';icon.setAttribute('aria-hidden','true');icon.textContent='◐';
+    const themeLabel=document.createElement('label');themeLabel.append(icon,theme);
+    controls.append(language,themeLabel);header.append(controls);
+    const updateHeight=()=>document.documentElement.style.setProperty('--site-header-height',Math.round(header.getBoundingClientRect().height)+'px');
+    updateHeight();
+    if('ResizeObserver' in window)new ResizeObserver(updateHeight).observe(header);
+    // Old footer language links are replaced by the top control.
+    document.querySelectorAll('footer a[lang],.footer a[lang]').forEach(a=>{
+      const prev=a.previousSibling;
+      if(prev?.nodeType===Node.TEXT_NODE&&/^\s*·\s*$/.test(prev.nodeValue))prev.remove();
+      a.remove();
+    });
+  }
+  // Keep stable inquiry and preview select values, even if the visible caption changes.
+  document.querySelectorAll('option:not([value])').forEach(o=>o.value=o.value);
+  const title=document.querySelector('title');if(title)localize(title);
+  localize(document.body);
+  if(lang!=='en'){
+    const observer=new MutationObserver(records=>{
+      for(const r of records){
+        if(r.type==='characterData')localizeText(r.target);
+        else if(r.type==='attributes')localizeAttributes(r.target);
+        else for(const n of r.addedNodes)localize(n);
+      }
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','title','placeholder']});
+    if(title)new MutationObserver(()=>localize(title)).observe(title,{subtree:true,childList:true,characterData:true});
+  }
+})();

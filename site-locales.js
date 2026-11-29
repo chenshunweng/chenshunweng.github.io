@@ -1,0 +1,269 @@
+/* Editorial translations, kept local and independent of external translation services. */
+window.CW_LOCALES = `
+Photography|摄影|Fotografie
+Chenshun Weng Photography|Chenshun Weng 摄影|Chenshun Weng Fotografie
+Berlin Photographer & Portfolio|柏林摄影师与个人作品集|Fotograf aus Berlin und Portfolio
+Photography by Chenshun Weng|摄影：Chenshun Weng|Foto: Chenshun Weng
+Full-length portrait of Chenshun Weng in Suzhou|Chenshun Weng 在苏州的全身人像|Ganzkörperporträt von Chenshun Weng in Suzhou
+All rights reserved|保留所有权利|Alle Rechte vorbehalten
+© Chenshun Weng · All rights reserved|© Chenshun Weng · 保留所有权利|© Chenshun Weng · Alle Rechte vorbehalten
+Work|作品|Werke
+Prints|艺术微喷|Kunstdrucke
+Licensing|图片授权|Bildlizenzen
+About|关于我|Über mich
+Saved|收藏|Merkliste
+Contact|联系|Kontakt
+Main navigation|主导航|Hauptnavigation
+The Photographic Archive · Berlin|摄影档案 · 柏林|Fotografisches Archiv · Berlin
+Places.|远方。|Orte.
+Quiet moments.|静谧时刻。|Stille Momente.
+Photographs of the world as I see it — its architecture, landscapes, life and light.|以我的视角记录世界：建筑、风景、生命与光。|Die Welt aus meinem Blickwinkel: Architektur, Landschaften, Leben und Licht.
+Explore selected work|探索精选作品|Ausgewählte Werke entdecken
+An ongoing visual archive|持续更新的影像档案|Ein wachsendes Bildarchiv
+Looking closer.|细看。|Genauer hinsehen.
+Moving slower.|慢行。|Langsamer unterwegs.
+From autumn forests to distant cities, these images collect the spaces, light and details that turn ordinary moments into something worth remembering.|从秋日林间到遥远的城市，我收集那些让平凡时刻值得铭记的空间、光线与细节。|Von Herbstwäldern bis zu fernen Städten: Diese Bilder sammeln Räume, Licht und Details, die alltägliche Momente unvergesslich machen.
+Selected work · Photography|精选摄影作品|Ausgewählte Fotografien
+Collections.|摄影专题。|Bildserien.
+Explore each collection in its original composition.|每个专题均保留作品原始构图。|Entdecken Sie jede Serie in ihrer ursprünglichen Bildkomposition.
+View project|浏览专题|Serie ansehen
+Behind the lens · Berlin, Germany|镜头之后 · 德国柏林|Hinter der Kamera · Berlin, Deutschland
+Photography is a way of paying attention. I collect impressions of places, nature, people and the quiet details of everyday life.|摄影是一种观察的方式。我记录旅途、自然、人与日常生活中不经意的细节。|Fotografie ist für mich eine Form der Aufmerksamkeit. Ich sammle Eindrücke von Orten, Natur, Menschen und den leisen Details des Alltags.
+Based in Berlin, I photograph the places I live in and travel through, from European streets and architecture to landscapes and cultural details across China. My work is an ongoing visual diary of light, atmosphere and observation.|我生活在柏林，以镜头记录所居之地与旅途所见：从欧洲街巷与建筑，到中国各地的风景与人文细节。这些作品是关于光线、氛围和观察的一本持续更新的影像日记。|Ich lebe in Berlin und fotografiere die Orte, an denen ich lebe und die ich bereise: von europäischen Straßen und Architektur bis zu Landschaften und kulturellen Details in China. Meine Arbeit ist ein fortlaufendes visuelles Tagebuch aus Licht, Atmosphäre und Beobachtung.
+Discover the archive|探索影像档案|Das Archiv entdecken
+Contact & image permissions|联系与图片授权|Kontakt und Bildrechte
+All collections|全部专题|Alle Bildserien
+Photographs.|摄影作品。|Fotografien.
+Loading the collection…|正在加载专题…|Bildserie wird geladen…
+The collection could not be loaded. Please refresh.|专题加载失败，请刷新页面。|Die Serie konnte nicht geladen werden. Bitte aktualisieren Sie die Seite.
+Next collection|下一专题|Nächste Serie
+Previous collection|上一专题|Vorherige Serie
+Copyright & permissions|版权与使用许可|Urheberrecht und Bildrechte
+Privacy|隐私政策|Datenschutz
+Berlin, Germany · All rights reserved|德国柏林 · 保留所有权利|Berlin, Deutschland · Alle Rechte vorbehalten
+All photographs are © Chenshun Weng. No unauthorised reproduction, distribution, commercial use or AI training.|所有照片版权归 Chenshun Weng 所有。未经授权，不得复制、传播、商业使用或用于人工智能训练。|Alle Fotografien © Chenshun Weng. Keine unerlaubte Vervielfältigung, Verbreitung, kommerzielle Nutzung oder KI-Training.
+© Chenshun Weng · All rights reserved.|© Chenshun Weng · 保留所有权利。|© Chenshun Weng · Alle Rechte vorbehalten.
+© Chenshun Weng. All rights reserved.|© Chenshun Weng。保留所有权利。|© Chenshun Weng. Alle Rechte vorbehalten.
+Photograph viewer|照片查看器|Fotoansicht
+Close photograph|关闭照片|Foto schließen
+Previous photograph|上一张|Vorheriges Foto
+Next photograph|下一张|Nächstes Foto
+Collection index|专题索引|Serienübersicht
+Find a collection…|搜索专题…|Serie suchen…
+Jump to a collection|前往专题|Zu einer Serie springen
+No matching collections.|未找到匹配的专题。|Keine passenden Serien gefunden.
+Selected photographs · For your space|精选摄影 · 为你的空间而作|Ausgewählte Fotografien · Für Ihr Zuhause
+Art prints.|艺术微喷。|Kunstdrucke.
+A selection of quiet moments, landscapes and architectural studies to live with. Enquire about a photograph, your preferred size and presentation. Every print preserves the original composition.|将静谧时刻、风光与建筑之美带入日常。欢迎咨询作品、印刷尺寸及装裱方式，每幅艺术微喷均保留原始构图。|Ausgewählte stille Momente, Landschaften und Architekturmotive für Ihr Zuhause. Fragen Sie nach Ihrem Wunschmotiv, Format und der Präsentation. Jeder Druck bewahrt die ursprüngliche Komposition.
+Request a print quote|咨询印刷报价|Druckangebot anfragen
+Request a print|咨询印刷|Kunstdruck anfragen
+Collection navigation|专题导航|Seriennavigation
+Illustrative living room with a linen sofa|带亚麻沙发的客厅示意|Illustratives Wohnzimmer mit Leinensofa
+Illustrative bedroom with a natural oak headboard|带天然橡木床头的卧室示意|Illustratives Schlafzimmer mit Eichenkopfteil
+Illustrative living room with a linen sofa illuminated by warm indoor lamps at night|夜间暖灯照亮的客厅示意|Illustratives Wohnzimmer mit Leinensofa bei warmem Nachtlicht
+Illustrative bedroom with a natural oak headboard illuminated by warm indoor lamps at night|夜间暖灯照亮的卧室示意|Illustratives Schlafzimmer mit Eichenkopfteil bei warmem Nachtlicht
+Frame preview|装裱预览|Rahmenvorschau
+♡ Save artwork|♡ 收藏作品|♡ Werk merken
+♥ Saved|♥ 已收藏|♥ Gemerkt
+Made for your space.|为你的空间而作。|Für Ihr Zuhause.
+Tell me your preferred dimensions, framing needs and delivery country. Available formats and a personalised quotation will be confirmed before any purchase.|请告知偏好的尺寸、装裱需求及收货国家。可选规格与专属报价将在购买前确认。|Teilen Sie mir Ihre Wunschmaße, Rahmungswünsche und das Lieferland mit. Verfügbare Formate und ein persönliches Angebot werden vor dem Kauf abgestimmt.
+Ask about a print|咨询艺术微喷|Kunstdruck anfragen
+Beyond this selection.|不止于此。|Über diese Auswahl hinaus.
+Interested in another work from the archive? Include its title in your inquiry and we can discuss whether a print is available.|如果你喜欢档案中的其他作品，请在留言中注明作品名称，我们可以进一步确认是否能够印刷。|Interessieren Sie sich für ein anderes Werk aus dem Archiv? Nennen Sie den Titel in Ihrer Anfrage, dann klären wir, ob ein Druck möglich ist.
+Explore the archive|探索影像档案|Archiv entdecken
+Print inquiries do not constitute an order. Image copyright remains with the photographer.|印刷咨询不构成订单，图片版权仍归摄影师所有。|Druckanfragen sind keine Bestellungen. Das Bildurheberrecht verbleibt beim Fotografen.
+Inquiries · Berlin|联系咨询 · 柏林|Anfragen · Berlin
+Let's talk.|期待交流。|Lassen Sie uns sprechen.
+Interested in a print, an image licence or a photography project? Tell me what you have in mind.|对艺术微喷、图片授权或摄影合作感兴趣？欢迎告诉我你的想法。|Interesse an einem Kunstdruck, einer Bildlizenz oder einem Fotoprojekt? Erzählen Sie mir von Ihrer Idee.
+Your name|姓名|Ihr Name
+Email address|电子邮箱|E-Mail-Adresse
+Inquiry type|咨询类型|Art der Anfrage
+General inquiry|一般咨询|Allgemeine Anfrage
+Art print|艺术微喷|Kunstdruck
+Image licensing|图片授权|Bildlizenzierung
+Photography project|摄影合作|Fotoprojekt
+Photograph or collection (optional)|作品或专题（选填）|Foto oder Serie (optional)
+Title or collection name|作品或专题名称|Titel oder Serienname
+Your message|留言|Ihre Nachricht
+Tell me about your print size, intended use or project.|请填写所需尺寸、使用用途或合作需求。|Beschreiben Sie Ihr Wunschformat, den Verwendungszweck oder Ihr Projekt.
+Leave this blank|请留空|Bitte leer lassen
+Your message and email address are sent via|你的留言和电子邮箱将通过|Ihre Nachricht und E-Mail-Adresse werden über
+to handle your inquiry. Please do not include sensitive information. Submitting an inquiry does not place an order or grant image rights.|转发，以便处理咨询。请勿填写敏感信息。提交咨询不代表下单或获得图片使用权。|zur Bearbeitung Ihrer Anfrage übermittelt. Bitte geben Sie keine sensiblen Daten an. Eine Anfrage ist weder eine Bestellung noch eine Bildnutzungserlaubnis.
+Send inquiry|发送留言|Anfrage senden
+Sending your inquiry…|正在发送留言…|Ihre Anfrage wird gesendet…
+Thank you. Your inquiry has been received.|感谢你的留言，已成功收到。|Vielen Dank. Ihre Anfrage ist eingegangen.
+Your inquiry could not be sent. Please try again later. Your message has been kept.|发送失败，请稍后重试。你的留言已保留。|Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut. Ihre Nachricht wurde beibehalten.
+Image rights · Creative projects|图片版权 · 创意合作|Bildrechte · Kreative Projekte
+Image licensing.|图片授权。|Bildlizenzen.
+Photographs from the archive can be considered for editorial, commercial and cultural projects. Each licence is individually agreed according to the intended use.|档案中的摄影作品可用于出版、商业及文化项目的授权申请。每项授权将根据实际用途单独协商。|Fotografien aus dem Archiv können für redaktionelle, kommerzielle und kulturelle Projekte lizenziert werden. Jede Lizenz wird entsprechend dem Verwendungszweck individuell vereinbart.
+Request a licence|申请图片授权|Lizenz anfragen
+Editorial|出版与媒体|Redaktionell
+Magazines, books, articles, travel publications and documentaries.|杂志、书籍、文章、旅行出版物及纪录片。|Zeitschriften, Bücher, Artikel, Reisepublikationen und Dokumentarfilme.
+Commercial|商业用途|Kommerziell
+Websites, campaigns, brand publications and hospitality spaces.|网站、宣传活动、品牌出版物及酒店等商业空间。|Websites, Kampagnen, Markenpublikationen und Räume der Hotellerie.
+Creative & cultural|创意与文化|Kreativ und kulturell
+Exhibitions, design projects and other creative uses.|展览、设计项目及其他创意用途。|Ausstellungen, Designprojekte und weitere kreative Nutzungen.
+Tell me about your project.|聊聊你的项目。|Erzählen Sie von Ihrem Projekt.
+Include the photograph title, intended use, publication medium, geographic distribution, duration and any exclusivity requirements. Availability and fees will be confirmed individually.|请注明作品名称、使用用途、发布媒介、传播地区、使用期限及独家授权需求。授权可行性及费用将单独确认。|Nennen Sie Fototitel, Verwendungszweck, Publikationsmedium, geografische Verbreitung, Laufzeit und etwaige Exklusivitätswünsche. Verfügbarkeit und Gebühren werden individuell bestätigt.
+Send a licensing inquiry|发送授权咨询|Lizenzanfrage senden
+Respect the work.|尊重原创。|Respektieren Sie das Werk.
+Respect the work|尊重原创|Respekt vor dem Werk
+All photographs remain protected by copyright. No use is authorised by browsing this website or sending an inquiry. Use is subject to separately agreed written permission and any necessary third-party rights.|所有作品均受著作权保护。浏览网站或发送咨询并不构成使用授权；使用须另行取得书面许可及必要的第三方权利。|Alle Fotografien bleiben urheberrechtlich geschützt. Das Ansehen dieser Website oder eine Anfrage berechtigt nicht zur Nutzung. Diese setzt eine gesonderte schriftliche Genehmigung und gegebenenfalls Rechte Dritter voraus.
+Browse the photographic archive|浏览摄影档案|Das Fotoarchiv durchsuchen
+to select an image.|以选择作品。|um ein Bild auszuwählen.
+Image rights · Permissions|图片版权 · 使用许可|Bildrechte · Genehmigungen
+Copyright & permissions.|版权与使用许可。|Urheberrecht und Bildrechte.
+The photographic works presented in this portfolio are the photographer’s work. Viewing a photograph on this website does not grant a licence to reuse it.|本作品集展示的摄影作品为摄影师原创。浏览本网站的照片不代表取得再次使用的许可。|Die in diesem Portfolio gezeigten Fotografien sind Werke des Fotografen. Das Betrachten eines Fotos auf dieser Website erteilt keine Lizenz zur weiteren Nutzung.
+Use of photographs|照片使用|Nutzung von Fotografien
+Except where permitted by applicable law, no photograph may be reproduced, republished, redistributed, modified, sold, incorporated into other works or used commercially or non-commercially without prior written permission. Attribution alone does not constitute permission.|除适用法律允许的情形外，未经事先书面许可，不得复制、转载、传播、修改、出售、纳入其他作品，或用于商业或非商业目的。仅注明作者并不构成许可。|Sofern nicht nach geltendem Recht gestattet, dürfen Fotografien ohne vorherige schriftliche Genehmigung weder vervielfältigt, erneut veröffentlicht, verbreitet, verändert, verkauft, in andere Werke aufgenommen noch kommerziell oder nichtkommerziell genutzt werden. Eine Namensnennung allein gilt nicht als Genehmigung.
+AI and text & data mining|人工智能与文本及数据挖掘|KI sowie Text- und Data-Mining
+The rights holder expressly reserves the use of these works for automated extraction, text and data mining and training or developing AI models, to the extent permitted by applicable law, including Section 44b(3) of the German Copyright Act (UrhG). No such licence is granted through this website.|在适用法律允许的范围内，包括德国《著作权法》第44b条第3款，权利人明确保留对作品进行自动提取、文本与数据挖掘以及训练或开发人工智能模型的使用权。本网站不授予此类许可。|Der Rechteinhaber behält sich die Nutzung dieser Werke zur automatisierten Extraktion, zum Text- und Data-Mining sowie zum Training oder zur Entwicklung von KI-Modellen ausdrücklich vor, soweit dies nach geltendem Recht zulässig ist, einschließlich § 44b Abs. 3 UrhG. Eine entsprechende Lizenz wird über diese Website nicht erteilt.
+Licensing inquiries|授权咨询|Lizenzanfragen
+For permission or licensing, contact Chenshun Weng before using an image. Include the collection, photograph, intended use, publication medium, and duration.|如需使用许可或授权，请在使用图片前联系 Chenshun Weng，注明专题、作品、用途、发布媒介及期限。|Für Genehmigungen oder Lizenzen kontaktieren Sie Chenshun Weng vor der Bildnutzung. Geben Sie Serie, Foto, Verwendungszweck, Publikationsmedium und Laufzeit an.
+Copyright and attribution information should remain intact. Ordinary search indexing does not grant any right to reuse the photographs.|请完整保留版权与署名信息。普通搜索引擎收录并不授予照片再使用权。|Urheberrechts- und Namensangaben müssen erhalten bleiben. Die gewöhnliche Suchmaschinenindexierung verleiht kein Recht zur weiteren Nutzung der Fotografien.
+Return to the photographic archive|返回摄影档案|Zum Fotoarchiv zurückkehren
+Website information|网站信息|Website-Informationen
+Privacy.|隐私政策。|Datenschutz.
+Website statistics|网站访问统计|Website-Statistik
+This site uses GoatCounter to understand which pages and photographs are viewed, where visits come from, and whether print and licensing inquiries are successful. The analytics integration sends page paths, public photograph titles, general inquiry categories and referral origins or recognised campaign sources. It does not send contact form names, email addresses or message contents.|本站使用 GoatCounter 了解页面及照片的浏览情况、访问来源，以及印刷和授权咨询是否成功。统计功能发送页面路径、公开作品名称、一般咨询类别及来源网站或可识别的推广渠道，不会发送联系表单中的姓名、邮箱地址或留言内容。|Diese Website verwendet GoatCounter, um zu verstehen, welche Seiten und Fotos angesehen werden, woher Besuche kommen und ob Druck- und Lizenzanfragen erfolgreich sind. Die Statistik übermittelt Seitenpfade, öffentliche Fototitel, allgemeine Anfragekategorien sowie Verweisquellen oder erkannte Kampagnenquellen. Namen, E-Mail-Adressen und Nachrichten aus dem Kontaktformular werden nicht übermittelt.
+GoatCounter reports aggregate visitor information, including approximate country, browser and device sizes. According to its|GoatCounter 提供汇总访客信息，包括大致国家、浏览器和设备尺寸。根据其|GoatCounter stellt aggregierte Besucherinformationen bereit, darunter ungefähres Land, Browser und Gerätegrößen. Laut seinen
+privacy information|隐私说明|Datenschutzinformationen
+, it does not store full IP addresses, tracking IDs or visitor cookies, and its hosted data is stored in Germany and Finland.|，它不保存完整 IP 地址、追踪标识或访客 Cookie，托管数据存放于德国和芬兰。|speichert es keine vollständigen IP-Adressen, Tracking-IDs oder Besucher-Cookies; die gehosteten Daten liegen in Deutschland und Finnland.
+You can disable optional statistics for this browser. This choice is stored locally on your device; browser Do Not Track and Global Privacy Control signals are also respected.|你可以关闭当前浏览器的可选统计功能，此设置保存在本地设备。本站亦尊重浏览器的 Do Not Track 和 Global Privacy Control 信号。|Sie können optionale Statistiken für diesen Browser deaktivieren. Die Auswahl wird lokal auf Ihrem Gerät gespeichert; Do-Not-Track- und Global-Privacy-Control-Signale werden ebenfalls berücksichtigt.
+Disable optional statistics|关闭可选统计|Optionale Statistik deaktivieren
+Enable optional statistics|启用可选统计|Optionale Statistik aktivieren
+Optional statistics are disabled in this browser.|此浏览器的可选统计已关闭。|Optionale Statistiken sind in diesem Browser deaktiviert.
+Optional statistics are enabled unless your browser requests otherwise.|除非浏览器要求关闭，否则可选统计已启用。|Optionale Statistiken sind aktiviert, sofern Ihr Browser nichts anderes verlangt.
+Your browser does not permit saving this preference.|浏览器不允许保存此设置。|Ihr Browser erlaubt das Speichern dieser Einstellung nicht.
+Saved artworks|收藏作品|Gemerktes
+Your saved artwork selection is stored in your browser so you can revisit it. It is not uploaded or linked to an account. Removing a saved artwork or clearing site storage removes it from this device.|收藏列表保存在你的浏览器中，便于再次查看，不会上传，也不会关联账号。取消收藏或清除网站存储会移除本设备上的记录。|Ihre Merkliste wird im Browser gespeichert, damit Sie später darauf zugreifen können. Sie wird nicht hochgeladen oder einem Konto zugeordnet. Das Entfernen eines Werks oder Löschen des Website-Speichers entfernt es von diesem Gerät.
+Contact inquiries|联系咨询|Kontaktanfragen
+When you submit the contact form, Formspree processes the information you provide so that the photographer can receive and respond to your inquiry. These messages are handled separately from website statistics. See|提交联系表单时，Formspree 会处理你提供的信息，以便摄影师接收并回复咨询。这些留言与网站统计分别处理。请参阅|Wenn Sie das Kontaktformular absenden, verarbeitet Formspree Ihre Angaben, damit der Fotograf Ihre Anfrage erhalten und beantworten kann. Diese Nachrichten werden getrennt von der Website-Statistik verarbeitet. Siehe
+Formspree's privacy information|Formspree 隐私说明|Datenschutzinformationen von Formspree
+For privacy questions, use the|如有隐私相关问题，请使用|Bei Datenschutzfragen nutzen Sie das
+contact form|联系表单|Kontaktformular
+Your personal selection|你的专属收藏|Ihre persönliche Auswahl
+Saved works.|收藏作品。|Gemerkt.
+Keep the photographs you love in one place. Your selection is saved in this browser, without an account.|将喜欢的照片收藏在一起，无需注册，收藏记录仅保存在当前浏览器。|Sammeln Sie Ihre Lieblingsfotografien an einem Ort. Ihre Auswahl wird ohne Konto in diesem Browser gespeichert.
+Loading your selection…|正在加载收藏…|Ihre Auswahl wird geladen…
+Discover the archive and save the photographs that speak to you.|探索摄影档案，收藏那些与你产生共鸣的画面。|Entdecken Sie das Archiv und merken Sie sich die Fotografien, die Sie berühren.
+Your collection is empty.|你的收藏暂时为空。|Ihre Merkliste ist leer.
+Fine art print · Visualisation|艺术微喷 · 实景预览|Kunstdruck · Visualisierung
+Picture it at home.|让艺术走进日常。|Kunst für Ihr Zuhause.
+See how your chosen artwork looks in an interior concept. Compare print sizes against furniture and choose a frame that suits the space.|预览喜欢的作品在室内的装饰效果，以家具为参照比较印刷尺寸，并选择适合空间的相框。|Sehen Sie Ihr gewähltes Werk in einem Wohnraumkonzept. Vergleichen Sie Druckgrößen anhand der Möbel und wählen Sie einen passenden Rahmen.
+Artwork in room preview|作品室内实景预览|Werk im Raum
+Preview scene|预览场景|Raumansicht
+Living room|客厅|Wohnzimmer
+Bedroom|卧室|Schlafzimmer
+White studio|白色展厅|Weißes Studio
+Sofa width: approx. 220 cm|沙发宽度：约 220 cm|Sofabreite: ca. 220 cm
+Headboard width: approx. 180 cm|床头宽度：约 180 cm|Kopfteilbreite: ca. 180 cm
+Fixed furniture reference for every print size.|所有印刷尺寸均使用固定家具参照。|Fester Möbelmaßstab für alle Druckgrößen.
+Same furniture scale at every print size.|每种印刷尺寸均采用相同家具比例。|Gleicher Möbelmaßstab bei jeder Druckgröße.
+White studio · enlarged artwork view|白色展厅 · 放大查看作品|Weißes Studio · Vergrößerte Werkansicht
+No furniture reference; shown at a larger scale.|无家具参照，以较大比例展示。|Ohne Möbelreferenz; in größerem Maßstab dargestellt.
+Loading artwork…|正在加载作品…|Werk wird geladen…
+Artwork|摄影作品|Werk
+Choose artwork|选择作品|Werk auswählen
+Longest edge|最长边|Längste Seite
+Frame finish|相框材质|Rahmenoberfläche
+Black|黑色|Schwarz
+White|白色|Weiß
+Natural oak|天然橡木|Natur-Eiche
+White mat / passe-partout|白色卡纸|Weißes Passepartout
+Ambient light|环境光线|Umgebungslicht
+Daylight|日间自然光|Tageslicht
+Night · warm lamps|夜间 · 暖光灯|Nacht · warmes Licht
+Artwork page|作品详情|Werkseite
+Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.|室内场景为效果示意，家具、相框尺寸及光照均为近似值。照片原始色彩不变。|Illustratives Raumkonzept; Möbel, Rahmenmaße und Beleuchtung sind Näherungswerte. Die Originalfarben des Fotos bleiben unverändert.
+Unable to load artworks. Please refresh the page.|无法加载作品，请刷新页面。|Werke konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.
+License this photograph|申请此作品授权|Dieses Foto lizenzieren
+Explore the full collection.|浏览完整专题。|Die vollständige Serie entdecken.
+Photograph navigation|作品导航|Fotonavigation
+All photographs|全部照片|Alle Fotografien
+From the same collection|同一专题|Aus derselben Serie
+Discover related works.|探索相关作品。|Verwandte Werke entdecken.
+China in Frames|中国印象|China in Bildern
+Berlin, Slowly|慢下来的柏林|Berlin, ganz langsam
+Where Water Meets Land|水陆相逢|Wo Wasser auf Land trifft
+Autumn Studies|秋日拾光|Herbststudien
+Wild Encounters|与自然相遇|Begegnungen in der Natur
+After the Light|暮色之后|Nach Sonnenuntergang
+Desert & Light|沙漠与光|Wüste und Licht
+European Impressions|欧洲印象|Europäische Impressionen
+Southern Light|南方之光|Südliches Licht
+Northern Lines|北方线条|Nordische Linien
+Open Country|旷野之间|Weites Land
+In Transit|在路上|Unterwegs
+British Impressions|英伦印象|Britische Impressionen
+Brussels, in Detail|布鲁塞尔细语|Brüssel im Detail
+Travel & heritage|旅途与文化遗产|Reisen und Kulturerbe
+Streets & architecture|街道与建筑|Straßen und Architektur
+Coastlines & lakes|海岸与湖泊|Küsten und Seen
+Woodland & railway|林间与铁轨|Wald und Eisenbahn
+Life in the wild|野外生命|Leben in der Wildnis
+Twilight & city lights|暮色与城市灯火|Dämmerung und Stadtlichter
+Architecture & coast|建筑与海岸|Architektur und Küste
+Cities, history & form|城市、历史与形态|Städte, Geschichte und Formen
+Mediterranean cities|地中海城市|Mediterrane Städte
+Harbours & cityscapes|港湾与城市风景|Häfen und Stadtlandschaften
+Landscapes & details|风景与细节|Landschaften und Details
+Railways & movement|铁路与流动|Eisenbahn und Bewegung
+London & Oxford|伦敦与牛津|London und Oxford
+Architecture & city life|建筑与城市生活|Architektur und Stadtleben
+Ancient architecture, dramatic landscapes and the luminous textures of a journey through China.|古老建筑、壮阔山水与中国旅途中流转的光影。|Alte Baukunst, eindrucksvolle Landschaften und die leuchtenden Texturen einer Reise durch China.
+The city I call home, seen through quiet streets, familiar buildings and the changing light.|我所生活的城市，在静谧街巷、熟悉建筑与流转光线中慢慢展开。|Die Stadt, die ich mein Zuhause nenne, gesehen in stillen Straßen, vertrauten Gebäuden und wechselndem Licht.
+From the Mediterranean coast to the turquoise lakes of Croatia, a study of water, stone and stillness.|从地中海海岸到克罗地亚碧蓝湖泊，凝视水、岩石与宁静。|Von der Mittelmeerküste bis zu den türkisfarbenen Seen Kroatiens: eine Betrachtung von Wasser, Stein und Stille.
+A quiet journey through golden forests and the rhythm of railway lines.|穿过金色森林，沿着铁轨的节奏展开一段静谧旅程。|Eine stille Reise durch goldene Wälder und den Rhythmus der Schienen.
+Intimate encounters with animals, their quiet expressions and the spaces they inhabit.|近距离观察动物、它们安静的神情与栖息的世界。|Nahe Begegnungen mit Tieren, ihren stillen Ausdrücken und den Räumen, die sie bewohnen.
+Cities after sunset, when their familiar shapes become silhouettes, reflections and pools of colour.|日落后的城市，熟悉的轮廓化作剪影、倒影与片片色彩。|Städte nach Sonnenuntergang, wenn ihre vertrauten Formen zu Silhouetten, Spiegelungen und Farbflächen werden.
+Sculptural forms, ochre surfaces and the soft evening light of the Gulf.|海湾地区的雕塑般形态、赭色质感与柔和暮光。|Skulpturale Formen, ockerfarbene Oberflächen und das sanfte Abendlicht am Golf.
+Stone, light, streets and architectural details encountered across Central Europe.|穿行中欧，记录石材、光线、街道与建筑细节。|Stein, Licht, Straßen und architektonische Details auf Reisen durch Mitteleuropa.
+Sun-warmed streets, layered stone and the architecture of southern Europe.|阳光温暖的街巷、层叠的石墙与南欧建筑。|Sonnenwarme Straßen, geschichteter Stein und die Architektur Südeuropas.
+Waterways, streets and architectural rhythms in the cities of northern Europe.|北欧城市的水道、街巷与建筑韵律。|Wasserwege, Straßen und architektonische Rhythmen in den Städten Nordeuropas.
+Forests, open horizons, and the small details of the natural world.|森林、辽阔地平线与自然界的微小细节。|Wälder, weite Horizonte und die kleinen Details der Natur.
+Journeys, stations, tracks and the structures that connect places.|旅途、车站、轨道与连接不同地方的构筑物。|Reisen, Bahnhöfe, Gleise und die Bauwerke, die Orte verbinden.
+A journey through Britain’s historic streets, Gothic interiors, iconic landmarks and quiet architectural details.|穿行英国历史街巷、哥特式室内空间、标志性地标与静谧建筑细节。|Eine Reise durch historische Straßen, gotische Innenräume, bekannte Wahrzeichen und stille architektonische Details Großbritanniens.
+Ornate facades, Gothic spires, city streets and the intricate forms of Belgium’s capital.|比利时首都的华丽立面、哥特尖塔、城市街道与精巧形态。|Reich verzierte Fassaden, gotische Türme, Straßen und filigrane Formen der belgischen Hauptstadt.
+Beijing|北京|Peking
+Zhangjiajie|张家界|Zhangjiajie
+Furong|芙蓉镇|Furong
+Suzhou|苏州|Suzhou
+Jiangnan|江南|Jiangnan
+Berlin|柏林|Berlin
+Peacock Island|孔雀岛|Pfaueninsel
+Greece|希腊|Griechenland
+Croatia|克罗地亚|Kroatien
+Adriatic Coast|亚得里亚海岸|Adriaküste
+Mediterranean|地中海|Mittelmeer
+Venice|威尼斯|Venedig
+Autumn woodland|秋日林间|Herbstwald
+Germany|德国|Deutschland
+Baltic Coast|波罗的海岸|Ostseeküste
+Barcelona|巴塞罗那|Barcelona
+Nature|自然|Natur
+Wildlife|野生动物|Wildtiere
+Winter waterbirds|冬日水鸟|Wasservögel im Winter
+Budapest|布达佩斯|Budapest
+Vienna|维也纳|Wien
+Dresden|德累斯顿|Dresden
+Hamburg|汉堡|Hamburg
+Warsaw|华沙|Warschau
+China|中国|China
+Christmas|圣诞|Weihnachten
+Potsdam|波茨坦|Potsdam
+Doha|多哈|Doha
+Saxon Switzerland|萨克森小瑞士|Sächsische Schweiz
+Prague|布拉格|Prag
+Bratislava|布拉迪斯拉发|Bratislava
+Hanover|汉诺威|Hannover
+Milan|米兰|Mailand
+Toulouse|图卢兹|Toulouse
+Amsterdam|阿姆斯特丹|Amsterdam
+Copenhagen|哥本哈根|Kopenhagen
+Northern Europe|北欧|Nordeuropa
+United Kingdom|英国|Vereinigtes Königreich
+Oxford|牛津|Oxford
+London|伦敦|London
+Brussels|布鲁塞尔|Brüssel
+`;

@@ -1,0 +1,51 @@
+/* One editorial palette for the whole archive. Images are never recoloured. */
+:root[data-theme=night] {
+  color-scheme:dark;
+  --paper:#151613;
+  --ink:#efede7;
+  --muted:#b3b1a8;
+  --line:#3c3d36;
+}
+:root[data-theme=day] {color-scheme:light}
+:root[data-theme=night] body {background:var(--paper);color:var(--ink)}
+:root[data-theme=night] .nav.solid,
+:root[data-theme=night] .project-mode .nav {background:var(--paper);color:var(--ink)}
+:root[data-theme=night] :is(.intro-section p:last-child,.about p:not(.section-label),.project-head p:not(.section-label),.intro p:last-child,.artwork-note) {color:#c8c6be}
+:root[data-theme=night] :is(.photo-wrap,.photo-card img) {background:#242520}
+:root[data-theme=night] :is(.statement) {background:#20211d;color:#f0eee7}
+:root[data-theme=night] .preview-controls select {background:#252620;color:var(--ink)}
+:root[data-theme=night] .scene-choices .feature-button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+:root[data-theme=night] :is(.feature-button:hover,.card-title:hover,.photo-caption:hover) {color:#d9b68c}
+:root[data-theme=night] :is(input,textarea,select) {accent-color:#bf9b70}
+/* Controls sit in the top header, stay usable with longer German labels. */
+.site-preferences {display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;position:relative;z-index:1;font:500 12px/1.2 var(--sans,Arial,sans-serif);letter-spacing:0;text-transform:none}
+.site-preferences select {appearance:auto;background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:6px 4px;max-width:112px;min-height:33px;cursor:pointer;font:inherit}
+.site-preferences option {background:var(--paper,#f5f4f0);color:var(--ink,#1c1c19)}
+.site-preferences select:focus-visible {outline:2px solid #ae8758;outline-offset:3px}
+.site-preferences label {display:flex;align-items:center;gap:4px}
+.site-preferences .theme-symbol {font-size:16px;line-height:1}
+header:has(.site-preferences) {flex-wrap:wrap}
+header.nav:has(.site-preferences) {gap:12px 22px}
+header.nav .navlinks {margin-left:auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;gap:8px clamp(10px,1.5vw,24px);white-space:normal}
+header.nav .site-preferences {margin-left:0}
+html {scroll-padding-top:calc(var(--site-header-height,95px) + 12px)}
+.project-mode .project {padding-top:calc(var(--site-header-height,95px) + 24px)}
+html[lang=zh-Hans] {--serif:Newsreader,"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+html[lang=zh-Hans] :is(h1,h2,h3,.card-title,.brand,.hero h1) {letter-spacing:0}
+html[lang=de] :is(h1,h2,h3,.card-title) {overflow-wrap:anywhere}
+@media(max-width:950px) {
+  header.nav:has(.site-preferences) {padding-block:12px;gap:8px 10px}
+  header.nav .brand {order:0}
+  header.nav .site-preferences {order:1;margin-left:auto}
+  header.nav .navlinks {order:2;flex:1 0 100%;justify-content:space-between;gap:5px 9px;font-size:10px}
+  header.nav .navlinks a {padding:4px 0}
+}
+@media(max-width:420px) {
+  .site-preferences {gap:4px;font-size:11px}
+  .site-preferences select {min-height:32px;max-width:85px}
+  header.nav .navlinks {justify-content:flex-start;gap:4px 13px}
+  header.nav .brand {font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body {transition:background-color .45s ease,color .45s ease}
+}
