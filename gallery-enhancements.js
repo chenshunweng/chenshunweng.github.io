@@ -107,6 +107,7 @@
         const preview=card?.querySelector('img')?.currentSrc||p.thumb;
         const img=$('#lightboxImg');
         const seq=++generation;
+        const wasOpen=viewer.classList.contains('open');
         // The original handler updates the caption, focus and modal state.
         const full=p.src;
         p.src=preview;
@@ -128,7 +129,7 @@
         $('#lightboxCaption').append(actions);
         imageMotion?.cancel();
         if (!reducedMotion.matches && img.animate) {
-          imageMotion=img.animate([{opacity:.58},{opacity:1}],{duration:180,easing:'ease-out'});
+          imageMotion=img.animate([{opacity:.58,transform:wasOpen?'scale(.99)':'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:wasOpen?180:280,easing:'cubic-bezier(.2,.7,.25,1)'});
         }
         if(preview!==full){
           const high=new Image(); high.decoding='async';

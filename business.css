@@ -12,4 +12,5 @@
 .artwork-note a,.artwork .eyebrow a{text-decoration:underline;text-underline-offset:3px}
 .artwork-pagination{border-top:1px solid var(--line);padding-top:25px;justify-content:space-between;gap:16px}
 .language-cover{margin:0 0 55px;text-align:center}.language-cover img{width:auto;height:auto;max-width:100%;max-height:75svh;object-fit:contain}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.print-card img{transition:transform .32s cubic-bezier(.2,.7,.25,1);transform-origin:center}.print-card:hover img,.print-card:focus-within img{transform:scale(1.02);position:relative;z-index:1}}
 @media(max-width:540px){.artwork figure img{max-height:70svh}.artwork-pagination{flex-direction:column;align-items:flex-start}.artwork-actions .button{width:100%}}

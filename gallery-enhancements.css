@@ -54,6 +54,14 @@ img { -webkit-user-drag: none; }
   .photo-card:hover .photo-caption { color:#8a735c; }
   .collection-pagination a:hover strong { color:#8a735c; }
 }
+/* Enlarge the complete card, not an image inside a clipped frame. */
+.editorial-card,.photo-card { position:relative; transform-origin:center; }
+.editorial-card:focus-visible,.photo-card:focus-visible { outline:1px solid #8a735c; outline-offset:5px; }
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .editorial-card,.photo-card { transition:transform .32s cubic-bezier(.2,.7,.25,1); }
+  .editorial-card:hover,.editorial-card:focus-visible { transform:translateY(-2px) scale(1.016); z-index:1; }
+  .photo-card:hover,.photo-card:focus-visible { transform:translateY(-2px) scale(1.025); z-index:1; }
+}
 @keyframes gallery-arrive { from { opacity:.42; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @keyframes gallery-image-arrive { from { opacity:.5; } to { opacity:1; } }
 @media(prefers-reduced-motion:no-preference) {
