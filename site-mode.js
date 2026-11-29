@@ -12,14 +12,12 @@
   root.lang = lang === 'zh' ? 'zh-Hans' : lang;
   root.dataset.language = lang;
   const apply = () => {
-    const setting = read('cw-theme');
     const hour = new Date().getHours();
-    root.dataset.theme = setting === 'day' || setting === 'night' ? setting : (hour >= 18 || hour < 7 ? 'night' : 'day');
-    root.dataset.themePreference = ['day','night'].includes(setting) ? setting : 'auto';
+    root.dataset.theme = hour >= 18 || hour < 7 ? 'night' : 'day';
   };
   apply();
-  window.CW_MODE = {lang, setTheme(value) { write('cw-theme',value); apply(); }};
+  window.CW_MODE = {lang};
   setInterval(apply,30000);
   addEventListener('focus',apply);
-  addEventListener('storage',e=>{if(e.key==='cw-theme')apply();});
+  document.addEventListener('visibilitychange',apply);
 })();

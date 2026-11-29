@@ -9,16 +9,19 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 bundle = (
-    '<script src="/site-mode.js?v=1"></script>'
-    '<link rel="stylesheet" href="/site-experience.css?v=1">'
+    '<script src="/site-mode.js?v=2"></script>'
+    '<link rel="stylesheet" href="/site-experience.css?v=2">'
     '<script src="/site-locales.js?v=1" defer></script>'
     '<script src="/photo-locales.js?v=1" defer></script>'
-    '<script src="/site-experience.js?v=1" defer></script>'
+    '<script src="/site-experience.js?v=2" defer></script>'
 )
 for path in [*root.glob("*.html"), *root.glob("photo/*.html")]:
     html = path.read_text()
     if "site-mode.js" not in html:
         html = html.replace("</head>", bundle + "</head>", 1)
+    else:
+        html = re.sub(r'(/site-mode\.js|/site-experience\.(?:css|js))\?v=\d+', r'\g<1>?v=2', html)
+    if html != path.read_text():
         path.write_text(html)
 
 # The previously simplified language entry pages now use the same complete

@@ -91,14 +91,7 @@
       url.searchParams.set('lang',language.value);
       location.assign(url.href);
     });
-    const theme=document.createElement('select');
-    theme.setAttribute('aria-label',choice('Color theme','配色模式','Farbmodus'));
-    for(const [value,name] of [['auto',choice('Auto','自动','Auto')],['day',choice('Day','日间','Tag')],['night',choice('Night','夜间','Nacht')]])theme.add(new Option(name,value));
-    theme.value=document.documentElement.dataset.themePreference||'auto';
-    theme.addEventListener('change',()=>mode.setTheme(theme.value));
-    const icon=document.createElement('span');icon.className='theme-symbol';icon.setAttribute('aria-hidden','true');icon.textContent='◐';
-    const themeLabel=document.createElement('label');themeLabel.append(icon,theme);
-    controls.append(language,themeLabel);header.append(controls);
+    controls.append(language);header.append(controls);
     const updateHeight=()=>document.documentElement.style.setProperty('--site-header-height',Math.round(header.getBoundingClientRect().height)+'px');
     updateHeight();
     if('ResizeObserver' in window)new ResizeObserver(updateHeight).observe(header);

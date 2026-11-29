@@ -22,8 +22,6 @@
 .site-preferences select {appearance:auto;background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:6px 4px;max-width:112px;min-height:33px;cursor:pointer;font:inherit}
 .site-preferences option {background:var(--paper,#f5f4f0);color:var(--ink,#1c1c19)}
 .site-preferences select:focus-visible {outline:2px solid #ae8758;outline-offset:3px}
-.site-preferences label {display:flex;align-items:center;gap:4px}
-.site-preferences .theme-symbol {font-size:16px;line-height:1}
 header:has(.site-preferences) {flex-wrap:wrap}
 header.nav:has(.site-preferences) {gap:12px 22px}
 header.nav .navlinks {margin-left:auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;gap:8px clamp(10px,1.5vw,24px);white-space:normal}
