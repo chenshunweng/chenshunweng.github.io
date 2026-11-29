@@ -1,0 +1,28 @@
+/* Subtle, accessible additions to the established editorial design. */
+img { -webkit-user-drag: none; }
+.collection-finder { margin: 0 0 46px; padding: 18px 0 22px; border-block: 1px solid var(--line); }
+.collection-finder label { display:block; font:500 12px var(--sans); letter-spacing:.12em; text-transform:uppercase; margin-bottom:14px; }
+.collection-finder-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.collection-finder input { font:400 16px var(--sans); background:transparent; border:1px solid var(--line); border-radius:0; padding:12px; min-width:0; width:min(100%,360px); color:var(--ink); }
+.collection-finder [role=status] { color:var(--muted); font-size:13px; }
+.collection-quick-index { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; }
+.collection-quick-index a { font:400 15px var(--serif); border-bottom:1px solid var(--line); padding:5px 0; }
+.collection-quick-index a:hover { border-color:var(--ink); }
+.editorial-card { scroll-margin-top:100px; }
+.editorial-card[hidden], .collection-quick-index a[hidden], #collectionEmpty[hidden] { display:none !important; }
+.editorial-grid.filtered { grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:36px; }
+.editorial-grid.filtered .editorial-card:nth-child(n) { grid-column:auto; margin:0; }
+.photo-grid { gap:clamp(24px,3vw,42px); }
+.photo-row { gap:clamp(12px,2vw,26px); }
+.photo-card .photo-caption { line-height:1.3; }
+.collection-pagination { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border-top:1px solid var(--line); }
+.collection-pagination a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; min-width:0; padding:35px var(--gutter); border:0; }
+.collection-pagination a + a { border-left:1px solid var(--line); }
+.collection-pagination strong { font:400 clamp(23px,3.5vw,48px) var(--serif); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.collection-pagination .section-label { margin:0; }
+.footer { align-items:flex-start; flex-wrap:wrap; }
+.footer a { text-decoration:underline; text-underline-offset:4px; }
+.footer-rights { flex-basis:100%; font-size:12px; line-height:1.5; text-transform:none; letter-spacing:0; }
+.about-more { margin-top:18px; }
+.about-links { display:flex; flex-wrap:wrap; gap:12px 22px; }
+@media(max-width:600px) { .collection-pagination { grid-template-columns:minmax(0,1fr); } .collection-pagination a + a { border-left:0; border-top:1px solid var(--line); } .collection-finder { margin-bottom:32px; } }
