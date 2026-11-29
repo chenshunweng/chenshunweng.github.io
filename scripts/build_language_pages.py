@@ -1,0 +1,29 @@
+"""Localised introductions to the same photographic portfolio."""
+from pathlib import Path
+from html import escape
+import json
+import xml.etree.ElementTree as ET
+root=Path(__file__).resolve().parents[1]
+base="https://www.chenshunweng.com"
+volumes=json.JSONDecoder().raw_decode((root/"archive-data.js").read_text().split("=",1)[1])[0]
+labels={
+"de":{"title":"Chenshun Weng – Fotografie aus Berlin","description":"Fotografisches Portfolio von Chenshun Weng aus Berlin: Architektur, Landschaft, Natur und Reisefotografie. Entdecken Sie 406 Fotografien in 14 Serien sowie Kunstdrucke und Bildlizenzen.","eyebrow":"Fotografisches Archiv · Berlin","heading":"Orte. Stille Momente.","intro":"Ich bin Chenshun Weng, Fotograf in Berlin. Meine Bilder erzählen von Architektur, Landschaften, Natur und den kleinen Details des Alltags. Entdecken Sie 406 Fotografien in 14 Serien – in ihrer ursprünglichen Komposition.","work":"Fotografische Serien","print":"Kunstdrucke","license":"Bildlizenzen","contact":"Kontakt","about":"Über mich","note":"Ausgewählte Fotografien sind auf Anfrage als Kunstdruck erhältlich. Für redaktionelle, kommerzielle oder kreative Projekte können Sie eine individuelle Bildlizenz anfragen.","rights":"Alle Fotografien sind urheberrechtlich geschützt. Die Nutzung ist nur nach schriftlicher Genehmigung gestattet.","titles":["China in Bildern","Berlin, ganz langsam","Wo Wasser auf Land trifft","Herbststudien","Tierbegegnungen","Nach dem Licht","Wüste und Licht","Europäische Impressionen","Südliches Licht","Nordische Linien","Weites Land","Unterwegs","Britische Impressionen","Brüssel im Detail"]},
+"zh":{"title":"Chenshun Weng 摄影作品集｜柏林摄影","description":"旅居柏林的摄影师 Chenshun Weng 的个人摄影作品集。探索欧洲与中国的建筑、风光、自然与旅行摄影，406 张作品及艺术印刷、图片授权。","eyebrow":"个人摄影档案 · 柏林","heading":"远方。静谧时刻。","intro":"我是 Chenshun Weng，一名生活在柏林的摄影师。我用镜头记录城市建筑、自然风光、旅途和日常中那些值得留意的细节。这里收录了 14 个专题、406 张摄影作品，保留原始构图与色彩。","work":"摄影专题","print":"艺术印刷","license":"图片授权","contact":"联系我","about":"关于我","note":"精选摄影作品可申请艺术装饰画印刷，也可就出版、商业项目及创意用途提出图片授权申请。具体尺寸、价格及授权范围通过询价确认。","rights":"所有摄影作品均保留版权，未经书面许可不得使用。","titles":["中国印象","慢下来的柏林","水与陆地之间","秋日记录","野生动物","光影之后","沙漠与光","欧洲印象","南方的光","北方线条","旷野","在路上","英国印象","布鲁塞尔细节"]}}
+alternates='<link rel="alternate" hreflang="en" href="'+base+'/"><link rel="alternate" hreflang="de" href="'+base+'/de/"><link rel="alternate" hreflang="zh-Hans" href="'+base+'/zh/"><link rel="alternate" hreflang="x-default" href="'+base+'/">'
+for lang,l in labels.items():
+    folder=root/lang;folder.mkdir(exist_ok=True)
+    cards=[]
+    for v,title in zip(volumes,l["titles"]):
+        cards.append(f'<article class="print-card"><a href="/collection-{v["id"]}.html"><img src="/{v["cover"]}" width="{v["coverWidth"]}" height="{v["coverHeight"]}" loading="lazy" decoding="async" alt="{escape(title)}"><h3>{escape(title)}</h3><p>{escape(v["title"])} · {v["count"]} {"Fotografien" if lang=="de" else "张作品"}</p></a></article>')
+    html=f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(l['description'],quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><title>{escape(l['title'])}</title><link rel="canonical" href="{base}/{lang}/">{alternates}<meta property="og:title" content="{escape(l['title'],quote=True)}"><meta property="og:description" content="{escape(l['description'],quote=True)}"><meta property="og:image" content="{base}/photos-v2/62ff696d937e74d7feb7.webp"><link rel="stylesheet" href="/business.css?v=2"></head><body><header><a class="brand" href="/">Chenshun Weng<small>PHOTOGRAPHY</small></a><nav><a href="#collections">{l['work']}</a><a href="/prints.html">{l['print']}</a><a href="/licensing.html">{l['license']}</a><a href="/contact.html">{l['contact']}</a><a href="/" lang="en">EN</a><a href="/de/" lang="de">DE</a><a href="/zh/" lang="zh-Hans">中文</a></nav></header><main class="wrap"><div class="intro"><div><p class="eyebrow">{l['eyebrow']}</p><h1>{l['heading']}</h1></div><p>{l['intro']}</p></div><figure class="language-cover"><img src="/photos-v2/62ff696d937e74d7feb7.webp" srcset="/photos-v2/62ff696d937e74d7feb7-480.webp 480w, /photos-v2/62ff696d937e74d7feb7-800.webp 800w, /photos-v2/62ff696d937e74d7feb7.webp 1320w" sizes="90vw" width="1320" height="880" alt="{'Griechische Küste und blaues Meer' if lang=='de' else '希腊海岸与蓝色海洋'}" fetchpriority="high"></figure><h2 id="collections">{l['work']}</h2><div class="print-grid" style="margin-top:32px">{''.join(cards)}</div><div class="details"><div><h2>{l['about']}</h2><p>{l['intro']}</p></div><div><h2>{l['print']} · {l['license']}</h2><p>{l['note']}</p><a class="button" href="/contact.html">{l['contact']}</a></div></div></main><footer>© Chenshun Weng · {l['rights']} <a href="/copyright.html">Copyright</a> · <a href="/privacy.html">Privacy</a></footer><script src="/business.js?v=2" defer></script><script src="/analytics.js?v=1" defer></script></body></html>'''
+    (folder/"index.html").write_text(html)
+home=root/"index.html";s=home.read_text();s=s.replace("</head>",alternates+"</head>",1) if 'hreflang="de"' not in s else s
+s=s.replace('<a href="/privacy.html">Privacy</a></footer>','<a href="/privacy.html">Privacy</a> · <a href="/de/" lang="de">Deutsch</a> · <a href="/zh/" lang="zh-Hans">中文</a></footer>',1)
+home.write_text(s)
+ns="http://www.sitemaps.org/schemas/sitemap/0.9";ET.register_namespace("",ns);ET.register_namespace("image","http://www.google.com/schemas/sitemap-image/1.1")
+tree=ET.parse(root/"sitemap.xml"); urls=tree.getroot()
+existing={x.findtext(f"{{{ns}}}loc") for x in urls}
+for lang in labels:
+    value=base+"/"+lang+"/"
+    if value not in existing:ET.SubElement(ET.SubElement(urls,f"{{{ns}}}url"),f"{{{ns}}}loc").text=value
+ET.indent(tree,space="  ");tree.write(root/"sitemap.xml",encoding="utf-8",xml_declaration=True)

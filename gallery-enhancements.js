@@ -115,6 +115,10 @@
         window.portfolioAnalytics?.photo(p,project);
         const actions=document.createElement('div');
         actions.className='photo-inquiry-actions';
+        const artwork=document.createElement('a');
+        artwork.href=photoLink(project.id,p);
+        artwork.textContent='Artwork page';
+        actions.append(artwork);
         for(const [type,label] of [['print','Request a print'],['license','License this photograph']]){
           const a=document.createElement('a');
           a.href='/contact.html?type='+type+'&photo='+encodeURIComponent(p.title);
