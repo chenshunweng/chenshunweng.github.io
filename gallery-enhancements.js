@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   // Animate only as sections enter the viewport; content is never hidden waiting for JS.
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !matchMedia('(max-width:650px)').matches) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -105,6 +105,16 @@
         const p=photos[(index+photos.length)%photos.length];
         const card=document.querySelectorAll('.photo-card')[(index+photos.length)%photos.length];
         const preview=card?.querySelector('img')?.currentSrc||p.thumb;
+        // Request the smallest variant that covers the actual viewer at native pixel density.
+        const ratio=p.ratio||p.width/p.height||1;
+        const compact=matchMedia('(max-width:600px) and (orientation:portrait)').matches;
+        const availableWidth=Math.max(160,innerWidth-(compact?24:150));
+        const availableHeight=Math.max(160,innerHeight-(compact?210:155));
+        const density=navigator.connection?.saveData?Math.min(devicePixelRatio,1.5):devicePixelRatio;
+        const required=Math.ceil(Math.min(availableWidth,availableHeight*ratio)*density);
+        const variants=(p.srcset||'').split(',').map(s=>s.trim().split(/\s+/)).map(([url,w])=>({url,width:parseInt(w,10)})).filter(v=>v.url&&v.width).sort((a,b)=>a.width-b.width);
+        const chosen=(variants.find(v=>v.width>=required)||variants.at(-1))?.url||p.src;
+        const absolute=url=>new URL(url,document.baseURI).href;
         const img=$('#lightboxImg');
         const seq=++generation;
         const wasOpen=viewer.classList.contains('open');
@@ -136,13 +146,13 @@
         }
         $('#lightboxCaption').append(actions);
         imageMotion?.cancel();
-        if (!reducedMotion.matches && img.animate) {
+        if (!reducedMotion.matches && !matchMedia('(max-width:650px)').matches && img.animate) {
           imageMotion=img.animate([{opacity:.58,transform:wasOpen?'scale(.99)':'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:wasOpen?180:280,easing:'cubic-bezier(.2,.7,.25,1)'});
         }
-        if(preview!==full){
+        if(absolute(preview)!==absolute(chosen)){
           const high=new Image(); high.decoding='async';
-          high.onload=()=>{if(seq===generation&&viewer.classList.contains('open')) img.src=full;};
-          high.src=full;
+          high.onload=()=>{if(seq===generation&&viewer.classList.contains('open')) img.src=chosen;};
+          high.src=chosen;
         }
       };
       $('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);

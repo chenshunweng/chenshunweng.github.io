@@ -55,5 +55,6 @@
     count({path:location.pathname==='/index.html'?'/':location.pathname,title:document.title,referrer});
     queue.splice(0).forEach(count);
   });
-  document.head.append(script);
+  const start=()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>document.head.append(script),{timeout:2500});else setTimeout(()=>document.head.append(script),1200);};
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();

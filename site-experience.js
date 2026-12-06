@@ -3,7 +3,7 @@
   if(!mode)return;
   const lang=mode.lang, zh=lang==='zh', de=lang==='de';
   const dict=new Map();
-  for(const row of [window.CW_LOCALES,window.CW_PHOTO_LOCALES].filter(Boolean).join('\n').trim().split('\n')){
+  if(lang!=='en')for(const row of [window.CW_LOCALES,window.CW_PHOTO_LOCALES].filter(Boolean).join('\n').trim().split('\n')){
     const [en,cn,german]=row.split('|');
     if(en&&cn&&german)dict.set(en.toLowerCase(),zh?cn:de?german:en);
   }
@@ -89,6 +89,14 @@
       const url=new URL(location.href);
       if(/^\/(de|zh)\/?$/.test(url.pathname))url.pathname='/';
       url.searchParams.set('lang',language.value);
+      // Restore the closest visible card, even when translated captions change height.
+      const cards=[...document.querySelectorAll('.photo-card,.editorial-card')];
+      const top=header.getBoundingClientRect().height;
+      const card=cards.find(c=>c.getBoundingClientRect().bottom>top);
+      try{sessionStorage.setItem('cw-language-position',JSON.stringify({
+        path:url.pathname,y:scrollY, id:card?.dataset.photoId||card?.id||null,
+        offset:card?.getBoundingClientRect().top||0
+      }));}catch{}
       location.assign(url.href);
     });
     controls.append(language);header.append(controls);
@@ -106,6 +114,17 @@
   document.querySelectorAll('option:not([value])').forEach(o=>o.value=o.value);
   const title=document.querySelector('title');if(title)localize(title);
   localize(document.body);
+  try{
+    const saved=JSON.parse(sessionStorage.getItem('cw-language-position')||'null');
+    sessionStorage.removeItem('cw-language-position');
+    if(saved?.path===location.pathname && saved.y>0){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        const card=[...document.querySelectorAll('.photo-card,.editorial-card')].find(c=>(c.dataset.photoId||c.id)===saved.id);
+        const y=card?scrollY+card.getBoundingClientRect().top-saved.offset:saved.y;
+        window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+      }));
+    }
+  }catch{}
   if(lang!=='en'){
     const observer=new MutationObserver(records=>{
       for(const r of records){
