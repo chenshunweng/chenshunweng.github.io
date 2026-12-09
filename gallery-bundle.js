@@ -51,6 +51,8 @@ Next photograph|下一张|Nächstes Foto
 Collection index|专题索引|Serienübersicht
 Find a collection…|搜索专题…|Serie suchen…
 Jump to a collection|前往专题|Zu einer Serie springen
+Menu|菜单|Menü
+More options|更多操作|Weitere Optionen
 No matching collections.|未找到匹配的专题。|Keine passenden Serien gefunden.
 Selected photographs · For your space|精选摄影 · 为你的空间而作|Ausgewählte Fotografien · Für Ihr Zuhause
 Art prints.|艺术微喷。|Kunstdrucke.
@@ -782,6 +784,36 @@ Carved in Stone|镌刻于石|In Stein gemeißelt
       location.assign(url.href);
     });
     controls.append(language);header.append(controls);
+    const nav=header.querySelector('.navlinks');
+    const work=nav?.querySelector('a[href="/#work"]');
+    if(work){
+      const links=[...nav.querySelectorAll('a')].filter(link=>link!==work);
+      const menu=document.createElement('details');
+      menu.className='mobile-portfolio-menu';
+      const summary=menu.appendChild(document.createElement('summary'));
+      summary.textContent='Menu';
+      const panel=menu.appendChild(document.createElement('div'));
+      const mobile=matchMedia('(max-width:650px)');
+      const syncNavigation=()=>{
+        if(mobile.matches){
+          nav.append(menu);
+          panel.append(...links);
+          nav.classList.add('navlinks-compact');
+        }else{
+          nav.append(...links);
+          menu.remove();
+          menu.open=false;
+          nav.classList.remove('navlinks-compact');
+        }
+      };
+      syncNavigation();
+      mobile.addEventListener('change',syncNavigation);
+      panel.addEventListener('click',event=>{if(event.target.closest('a'))menu.open=false;});
+      document.addEventListener('click',event=>{if(!menu.contains(event.target))menu.open=false;});
+      menu.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&menu.open){menu.open=false;summary.focus();}
+      });
+    }
     const updateHeight=()=>document.documentElement.style.setProperty('--site-header-height',Math.round(header.getBoundingClientRect().height)+'px');
     updateHeight();
     if('ResizeObserver' in window)new ResizeObserver(updateHeight).observe(header);
@@ -891,8 +923,18 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
   if (cards.length) {
     const finder = document.createElement('div');
     finder.className = 'collection-finder';
-    finder.innerHTML = '<label for="collectionSearch">Collection index</label><div class="collection-finder-controls"><input id="collectionSearch" type="search" placeholder="Find a collection…" autocomplete="off"><span id="collectionSearchCount" role="status"></span></div><nav class="collection-quick-index" aria-label="Jump to a collection"></nav><p id="collectionEmpty" hidden>No matching collections.</p>';
+    finder.innerHTML = '<label for="collectionSearch">Collection index</label><div class="collection-finder-controls"><input id="collectionSearch" type="search" placeholder="Find a collection…" autocomplete="off"><span id="collectionSearchCount" role="status"></span></div><details class="collection-jump"><summary>Jump to a collection</summary><nav class="collection-quick-index" aria-label="Jump to a collection"></nav></details><p id="collectionEmpty" hidden>No matching collections.</p>';
     document.querySelector('#collections').before(finder);
+    const jump=finder.querySelector('details');
+    const mobile=matchMedia('(max-width:650px)');
+    const syncJump=()=>{jump.open=!mobile.matches;};
+    syncJump();
+    mobile.addEventListener('change',syncJump);
+    jump.addEventListener('click',event=>{
+      if(!mobile.matches||!event.target.closest('nav a'))return;
+      jump.open=false;
+      jump.querySelector('summary').focus({preventScroll:true});
+    });
     cards.forEach((card,i) => {
       card.id = `collection-${i+1}`;
       const a = document.createElement('a');
@@ -922,7 +964,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
   if (viewer) {
     let start = null;
     viewer.addEventListener('touchstart', e => {
-      if (e.touches.length === 1 && !e.target.closest('button')) start = [e.touches[0].clientX,e.touches[0].clientY];
+      if (e.touches.length === 1 && !e.target.closest('button, a, summary')) start = [e.touches[0].clientX,e.touches[0].clientY];
     }, {passive:true});
     viewer.addEventListener('touchend', e => {
       if (!start) return;
@@ -932,7 +974,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
     viewer.addEventListener('touchcancel',()=>{start=null;},{passive:true});
     viewer.addEventListener('keydown',e=>{
       if(e.key!=='Tab'||!viewer.classList.contains('open')) return;
-      const controls=[...viewer.querySelectorAll('button,a[href]')];
+      const controls=[...viewer.querySelectorAll('button,a[href],summary')].filter(control=>control.getClientRects().length);
       if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1).focus();}
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0].focus();}
     });
@@ -973,7 +1015,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
         actions.append(artwork);
         if(window.portfolioFeatures){
           const path=photoLink(project.id,p);
-          actions.append(window.portfolioFeatures.saveButton(path));
+          actions.prepend(window.portfolioFeatures.saveButton(path));
           const previewLink=document.createElement('a');
           previewLink.href=window.portfolioFeatures.previewURL(path);
           previewLink.textContent='Frame preview';
@@ -985,6 +1027,17 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
           a.textContent=label;
           actions.append(a);
         }
+        const more=document.createElement('details');
+        more.className='lightbox-more';
+        const summary=more.appendChild(document.createElement('summary'));
+        summary.textContent='More options';
+        const panel=more.appendChild(document.createElement('div'));
+        panel.append(...actions.querySelectorAll('a'));
+        actions.append(more);
+        const flatActions=document.createElement('div');
+        flatActions.className='lightbox-inline-links';
+        flatActions.append(...[...panel.children].map(link=>link.cloneNode(true)));
+        actions.append(flatActions);
         $('#lightboxCaption').append(actions);
         imageMotion?.cancel();
         if (!reducedMotion.matches && !matchMedia('(max-width:650px)').matches && img.animate) {
