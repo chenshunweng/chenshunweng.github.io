@@ -14,3 +14,10 @@
 .language-cover{margin:0 0 55px;text-align:center}.language-cover img{width:auto;height:auto;max-width:100%;max-height:75svh;object-fit:contain}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.print-card img{transition:transform .32s cubic-bezier(.2,.7,.25,1);transform-origin:center}.print-card:hover img,.print-card:focus-within img{transform:scale(1.02);position:relative;z-index:1}}
 @media(max-width:540px){.artwork figure img{max-height:70svh}.artwork-pagination{flex-direction:column;align-items:flex-start}.artwork-actions .button{width:100%}}
+
+/* Print pricing */
+.pricing{margin:2rem 0}
+.pricing table{border-collapse:collapse;margin:1rem 0;min-width:min(560px,100%)}
+.pricing th,.pricing td{border:1px solid rgba(128,128,128,.35);padding:.55rem .8rem;text-align:left}
+.pricing th{font-weight:600}
+.price-from{font-weight:600;margin:.4rem 0}
