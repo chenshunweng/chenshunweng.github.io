@@ -41,7 +41,7 @@
   if(query.get('type')==='license')topic.value='Image licensing';
   const photoParam=(query.get('photo')||'').slice(0,240);
   if(photoParam)form.elements.photograph.value=(window.CW_TRANSLATE?window.CW_TRANSLATE(photoParam):photoParam);
-  const prices={'30x40':[39,79],'40x50':[49,95],'50x70':[59,119]};
+  const prices={'30x40':[39,79],'40x50':[49,99],'50x70':[59,119]};
   const printBlock=document.querySelector('#printOptions'), licenseBlock=document.querySelector('#licenseOptions');
   const sizeSel=form.elements.printSize, frameSel=form.elements.printFrame, finishSel=form.elements.frameFinish, matBox=form.elements.printMat;
   const priceLine=document.querySelector('#printPrice');

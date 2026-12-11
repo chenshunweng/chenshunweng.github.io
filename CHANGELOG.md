@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-11 — 首页眉题重叠修复 + 40×50 带框价格调整
+
+### 改了什么
+- 首页 hero 眉题与站名重叠修复：德语版桌面截图显示眉题「Fotografisches Archiv · Berlin」穿过站名「Chenshun Weng」。根因是 hero 文案块底部锚定且无顶部约束，矮视口下长文案（德语大标题换行、段落变长）把文案块顶进固定页眉。修复：文案块顶部钉在实测页眉高度（`--site-header-height`）+28px 之下，多余空间留在眉题上方以保持底部锚定的视觉；矮视口（高度 ≤820px）同步缩小大标题并抬高 hero 最小高度；移动端 hero 顶部间距改为按实测页眉高度计算。文案与字体层级不变。
+- prints 价格调整（用户 2026-12-11 拍板，统一 9 结尾）：40 × 50 cm 带框改为 €99，其余不变（30 × 40 €39/€79、40 × 50 无框 €49、50 × 70 €59/€119）。同步位置：prints 页价格表、联系页结构化询价实时价格（`business.js`）、装裱预览档位价（`artwork-features.js`）；词典、shipping 页与结构化数据无该价格出现，无需改动。
+- 防混版版本递增：`gallery-bundle.css?v=3`、`site-experience.css?v=4`、`business.js?v=6`、`artwork-features.js?v=5`（含生成器 `scripts/build_artwork_features.py` 同步）。
+
+### 为什么改
+用户真机截图报告德语首页眉题与站名叠在一起；价格调整为用户同日拍板的价格口径统一。
+
+### 怎么改
+基于 master ab1ed1a 修改 `gallery-bundle.css`、`site-experience.css`（德/中首页走后者）、`prints.html`、`business.js`、`artwork-features.js` 及引用页版本号（index、de/zh 首页、prints、contact、preview）。
+
+### 如何验证
+三语 × 桌面/移动视口渲染断言：眉题与站名包围盒不相交、眉题完整可见；三语 prints 页价格表显示 €99，询价与预览档位价同步；全站现行价格无旧价残留（历史 CHANGELOG 条目保留当时价格记录）；`tools/check-i18n.mjs` 全绿。未验证：合并后线上真机渲染（合并后复查）。
+
 ## 2026-12-11 — 本地化防回归源头修复（词典单一来源 + 校验脚本）
 
 ### 改了什么
