@@ -29,7 +29,17 @@
   const link = 'a:has(' + photo + ')';
   const style = document.createElement('style');
   style.textContent = photo + '{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}' +
-    link + '{-webkit-touch-callout:none;-webkit-user-drag:none}';
+    link + '{-webkit-touch-callout:none;-webkit-user-drag:none}' +
+    // On touch screens let the containing card or viewer receive the gesture.
+    // No touchstart cancellation: scrolling and two-finger zoom stay native.
+    '@media (any-pointer:coarse){' +
+      'img[src*="photos-v2/"]:not([data-allow-download]),' +
+      'img[srcset*="photos-v2/"]:not([data-allow-download]),' +
+      'img#lightboxImg:not([data-allow-download]),img.project-image:not([data-allow-download])' +
+      '{pointer-events:none!important}' +
+      'a:has(img:not([data-allow-download])),.lightbox-main,figure:has(>img:not([data-allow-download])),.photo-wrap' +
+      '{-webkit-touch-callout:none!important}' +
+    '}';
   document.head.appendChild(style);
 
   function guardPhoto(event) {
