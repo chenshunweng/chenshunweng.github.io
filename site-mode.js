@@ -21,3 +21,24 @@
   addEventListener('focus',apply);
   document.addEventListener('visibilitychange',apply);
 })();
+
+/* Discourage native save actions on portfolio photos, including lazy cards.
+   Keep image requests, taps, pinch zoom and text selection unchanged. */
+(() => {
+  const photo = 'img:not([data-allow-download])';
+  const link = 'a:has(' + photo + ')';
+  const style = document.createElement('style');
+  style.textContent = photo + '{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}' +
+    link + '{-webkit-touch-callout:none;-webkit-user-drag:none}';
+  document.head.appendChild(style);
+
+  function guardPhoto(event) {
+    const target = event.target;
+    if (!target.closest || target.closest('input,textarea,[contenteditable], [data-allow-download]')) return;
+    const anchor = target.closest('a');
+    if (target.closest(photo) || anchor?.querySelector(photo)) event.preventDefault();
+  }
+  for (const type of ['contextmenu','dragstart']) {
+    document.addEventListener(type, guardPhoto, true);
+  }
+})();
