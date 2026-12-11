@@ -8,19 +8,27 @@ from html.parser import HTMLParser
 import re
 
 root = Path(__file__).resolve().parents[1]
+# Asset versions must match the pages; tools/check-i18n.mjs enforces this.
 bundle = (
-    '<script src="/site-mode.js?v=2"></script>'
+    '<script src="/site-mode.js?v=3"></script>'
     '<link rel="stylesheet" href="/site-experience.css?v=2">'
-    '<script src="/site-locales.js?v=1" defer></script>'
+    '<script src="/site-locales.js?v=4" defer></script>'
     '<script src="/photo-locales.js?v=1" defer></script>'
-    '<script src="/site-experience.js?v=2" defer></script>'
+    '<script src="/site-experience.js?v=5" defer></script>'
 )
 for path in [*root.glob("*.html"), *root.glob("photo/*.html")]:
     html = path.read_text()
     if "site-mode.js" not in html:
         html = html.replace("</head>", bundle + "</head>", 1)
     else:
-        html = re.sub(r'(/site-mode\.js|/site-experience\.(?:css|js))\?v=\d+', r'\g<1>?v=2', html)
+        # Gallery pages must load the shared dictionaries + engine before
+        # gallery-bundle.js (single source; bundle embeds no copies).
+        if "site-locales.js" not in html:
+            html = html.replace('<script defer src="/gallery-bundle.js', bundle + '<script defer src="/gallery-bundle.js', 1)
+        html = re.sub(r'/site-mode\.js\?v=\d+', '/site-mode.js?v=3', html)
+        html = re.sub(r'/site-locales\.js\?v=\d+', '/site-locales.js?v=4', html)
+        html = re.sub(r'/photo-locales\.js\?v=\d+', '/photo-locales.js?v=1', html)
+        html = re.sub(r'/site-experience\.js\?v=\d+', '/site-experience.js?v=5', html)
     if html != path.read_text():
         path.write_text(html)
 

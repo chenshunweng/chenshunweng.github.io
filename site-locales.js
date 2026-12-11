@@ -60,8 +60,6 @@ Request a print|咨询印刷|Kunstdruck anfragen
 Collection navigation|专题导航|Seriennavigation
 Illustrative living room with a linen sofa|带亚麻沙发的客厅示意|Illustratives Wohnzimmer mit Leinensofa
 Illustrative bedroom with a natural oak headboard|带天然橡木床头的卧室示意|Illustratives Schlafzimmer mit Eichenkopfteil
-Illustrative living room with a linen sofa illuminated by warm indoor lamps at night|夜间暖灯照亮的客厅示意|Illustratives Wohnzimmer mit Leinensofa bei warmem Nachtlicht
-Illustrative bedroom with a natural oak headboard illuminated by warm indoor lamps at night|夜间暖灯照亮的卧室示意|Illustratives Schlafzimmer mit Eichenkopfteil bei warmem Nachtlicht
 Frame preview|装裱预览|Rahmenvorschau
 ♡ Save artwork|♡ 收藏作品|♡ Werk merken
 ♥ Saved|♥ 已收藏|♥ Gemerkt
@@ -156,8 +154,6 @@ Preview scene|预览场景|Raumansicht
 Living room|客厅|Wohnzimmer
 Bedroom|卧室|Schlafzimmer
 White studio|白色展厅|Weißes Studio
-Sofa width: approx. 220 cm|沙发宽度：约 220 cm|Sofabreite: ca. 220 cm
-Headboard width: approx. 180 cm|床头宽度：约 180 cm|Kopfteilbreite: ca. 180 cm
 Fixed furniture reference for every print size.|所有印刷尺寸均使用固定家具参照。|Fester Möbelmaßstab für alle Druckgrößen.
 Same furniture scale at every print size.|每种印刷尺寸均采用相同家具比例。|Gleicher Möbelmaßstab bei jeder Druckgröße.
 White studio · enlarged artwork view|白色展厅 · 放大查看作品|Weißes Studio · Vergrößerte Werkansicht
@@ -267,7 +263,7 @@ Oxford|牛津|Oxford
 London|伦敦|London
 Brussels|布鲁塞尔|Brüssel
 Print prices.|印刷价格。|Preise für Kunstdrucke.
-Every photograph is printed on demand on premium matte paper and shipped within the EU. Prices include shipping; production takes about 3–6 business days. If a print arrives damaged, it is reprinted or refunded.|每张照片均按需在高级哑光纸上印刷，并在欧盟内寄送。价格含运费；制作约需 3–6 个工作日。若印刷品送达时破损，将重新印刷或退款。|Jede Fotografie wird auf Bestellung auf hochwertigem mattem Papier gedruckt und innerhalb der EU versandt. Die Preise verstehen sich inklusive Versand; die Produktion dauert etwa 3–6 Werktage. Kommt ein Druck beschädigt an, wird er neu gedruckt oder erstattet.
+Every photograph is printed on demand on premium matte paper and shipped within the EU. Prices include shipping; production takes about 3–6 business days. If a print arrives damaged, it is reprinted or refunded. Prices are starting prices; your final price is confirmed in writing before you pay.|每张照片均按需在高级哑光纸上印刷，并在欧盟内寄送。价格含运费；制作约需 3–6 个工作日。若印刷品送达时破损，将重新印刷或退款。 价格为起价；最终价格在付款前书面确认。|Jede Fotografie wird auf Bestellung auf hochwertigem mattem Papier gedruckt und innerhalb der EU versandt. Die Preise verstehen sich inklusive Versand; die Produktion dauert etwa 3–6 Werktage. Kommt ein Druck beschädigt an, wird er neu gedruckt oder erstattet. Die Preise sind Startpreise; der endgültige Preis wird vor der Zahlung schriftlich bestätigt.
 Size|尺寸|Format
 Print only|仅印刷品|Nur Druck
 Framed (solid wood, plexiglass)|带框（实木框，有机玻璃）|Gerahmt (Massivholz, Plexiglas)
@@ -276,7 +272,6 @@ Shipping & returns.|配送与退货。|Versand & Rückgabe.
 Prints are produced on demand after your order is confirmed. Production takes about 3–6 business days; delivery within the EU usually adds 2–5 business days. Shipping is included in the print prices. You receive a confirmation when your order enters production and a tracking link once it ships.|印刷品在订单确认后按需制作。制作约需 3–6 个工作日；欧盟内配送通常再加 2–5 个工作日。印刷价格含运费。订单进入制作时你会收到确认，寄出后会收到物流追踪链接。|Drucke werden nach Bestellbestätigung auf Bestellung gefertigt. Die Produktion dauert etwa 3–6 Werktage; der Versand innerhalb der EU benötigt in der Regel weitere 2–5 Werktage. Der Versand ist in den Druckpreisen enthalten. Sie erhalten eine Bestätigung, sobald Ihre Bestellung in Produktion geht, und einen Sendungslink nach dem Versand.
 Every print is made to order in the size and finish you select. If your print arrives damaged or defective, contact me within 14 days of delivery with a photo of the damage: it will be reprinted or refunded, and you do not need to return the damaged print. Because each print is produced individually for you, change-of-mind returns are not accepted; the statutory right of withdrawal does not apply to goods made to a consumer's specifications (§ 312g Abs. 2 Nr. 1 BGB). If an order cannot be produced or delivered, you receive a full refund.|每张印刷品均按你选择的尺寸与工艺单独制作。若送达时破损或有瑕疵，请在收到后 14 天内附破损照片联系我：将重新印刷或退款，破损的印刷品无需寄回。由于每张印刷品均为你单独制作，不接受无理由退货；按消费者规格定制的商品不适用法定撤销权（《德国民法典》第 312g 条第 2 款第 1 项）。若订单无法制作或配送，你将获得全额退款。|Jeder Druck wird in dem von Ihnen gewählten Format und Finish auf Bestellung gefertigt. Kommt Ihr Druck beschädigt oder fehlerhaft an, kontaktieren Sie mich bitte innerhalb von 14 Tagen nach Lieferung mit einem Foto des Schadens: Er wird neu gedruckt oder erstattet, und Sie müssen den beschädigten Druck nicht zurücksenden. Da jeder Druck individuell für Sie gefertigt wird, sind Rückgaben aus Meinungsänderung nicht möglich; das gesetzliche Widerrufsrecht gilt nicht für Waren, die nach Kundenspezifikation gefertigt werden (§ 312g Abs. 2 Nr. 1 BGB). Kann eine Bestellung nicht gefertigt oder geliefert werden, erhalten Sie eine vollständige Erstattung.
 Questions about an order: use the|关于订单的问题：请使用|Fragen zu einer Bestellung: Nutzen Sie das
-contact form|联系表单|Kontaktformular
 and include your order confirmation details.|并附上订单确认信息。|und geben Sie die Details Ihrer Bestellbestätigung an.
 Indicative licence fees.|授权费用参考。|Richtpreise für Bildlizenzen.
 Fees are quoted per image for non-exclusive use and confirmed individually in writing before any use. The final fee depends on prominence, circulation, territory, duration and exclusivity. Fees are starting prices; your final fee is confirmed in writing before any use.|费用按每张图片、非独家使用计算，任何使用前均逐案书面确认。最终费用取决于版面位置、发行量、使用地域、期限与独家性。费用为起价，最终费用在任何使用前书面确认。|Die Gebühren gelten pro Bild für eine nicht exklusive Nutzung und werden vor jeder Verwendung individuell schriftlich bestätigt. Die endgültige Gebühr richtet sich nach Platzierung, Auflage, Gebiet, Dauer und Exklusivität. Die Gebühren sind Startpreise; Ihre endgültige Gebühr wird vor jeder Nutzung schriftlich bestätigt.
@@ -359,4 +354,17 @@ Page not found.|页面未找到。|Seite nicht gefunden.
 This page may have moved. The photographic archive, prints and licensing pages are still here.|该页面可能已移动。摄影档案、印刷品与授权页面仍可访问。|Diese Seite wurde möglicherweise verschoben. Das Fotoarchiv sowie die Druck- und Lizenzseiten sind weiterhin erreichbar.
 Back to the archive|返回摄影档案|Zurück zum Archiv
 Art prints|艺术微喷|Kunstdrucke
+Page not found|页面未找到|Seite nicht gefunden
+View photography collections|查看摄影专题|Fotografische Serien ansehen
+Frequently asked questions|常见问题|Häufige Fragen
+Print prices|印刷价格|Druckpreise
+Selected artwork|已选作品|Ausgewähltes Werk
+Illustrative light-filled living room with a linen sofa|明亮的客厅示意图，配亚麻沙发|Illustratives, lichtdurchflutetes Wohnzimmer mit Leinensofa
+Qatar|卡塔尔|Katar
+Menu|菜单|Menü
+More options|更多操作|Weitere Optionen
+Illustrative living room with a linen sofa illuminated by warm indoor lamps at night|夜间暖灯照亮的客厅示意|Illustratives Wohnzimmer mit Leinensofa bei warmem Nachtlicht
+Illustrative bedroom with a natural oak headboard illuminated by warm indoor lamps at night|夜间暖灯照亮的卧室示意|Illustratives Schlafzimmer mit Eichenkopfteil bei warmem Nachtlicht
+Sofa width: approx. 220 cm|沙发宽度：约 220 cm|Sofabreite: ca. 220 cm
+Headboard width: approx. 180 cm|床头宽度：约 180 cm|Kopfteilbreite: ca. 180 cm
 `;
