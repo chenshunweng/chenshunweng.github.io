@@ -15,15 +15,12 @@
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.print-card img{transition:transform .32s cubic-bezier(.2,.7,.25,1);transform-origin:center}.print-card:hover img,.print-card:focus-within img{transform:scale(1.02);position:relative;z-index:1}}
 @media(max-width:540px){.artwork figure img{max-height:70svh}.artwork-pagination{flex-direction:column;align-items:flex-start}.artwork-actions .button{width:100%}}
 
-/* Print pricing */
-.pricing{margin:2rem 0}
-.pricing table{border-collapse:collapse;margin:1rem 0;min-width:min(560px,100%)}
-.pricing th,.pricing td{border:1px solid rgba(128,128,128,.35);padding:.55rem .8rem;text-align:left}
-.pricing th{font-weight:600}
-.price-from{font-weight:600;margin:.4rem 0}
-
-.license-fees{margin:0 0 70px}
-.license-fees table{width:100%;border-collapse:collapse;margin:20px 0}
-.license-fees th,.license-fees td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.license-fees th{font-weight:600}
-.license-fees td:last-child{white-space:nowrap;font-weight:600}
+/* Print pricing, licence fees and shipping policy — styled to match the archive pages */
+.pricing,.license-fees,.policy{border-top:1px solid var(--line);margin-top:68px;padding-top:42px}
+.pricing p,.license-fees p,.policy p{max-width:720px;color:#55534e}
+.pricing table,.license-fees table{width:100%;border-collapse:collapse;margin:28px 0 8px}
+.pricing th,.license-fees th{font:500 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--line)}
+.pricing td,.license-fees td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pricing td:last-child,.license-fees td:last-child{white-space:nowrap}
+.price-from{font-size:14px;color:#55534e;margin:0 0 12px}
+.policy p a{text-decoration:underline;text-underline-offset:3px}
