@@ -37,8 +37,22 @@
       const topics={'Art print':'print','Image licensing':'license','Photography project':'project','General inquiry':'general'};
       const type=Object.prototype.hasOwnProperty.call(topics,topic)?topics[topic]:'general';
       emit('inquiry-success-'+type,'Successful inquiry: '+type);
-    }
+    },
+    inquiryFail(kind){
+      const kinds=['validation','network','service'];
+      emit('inquiry-fail-'+(kinds.includes(kind)?kind:'other'),'Inquiry failed: '+(kinds.includes(kind)?kind:'other'));
+    },
+    quoteClick(){emit('quote-click','Print quote click');},
+    licenseClick(){emit('license-click','Licensing click');}
   };
+  // Conversion clicks (paths only, no personal data).
+  document.addEventListener('click',e=>{
+    const link=e.target.closest?.('a[href]');
+    if(!link)return;
+    const href=link.getAttribute('href')||'';
+    if(href.includes('/contact.html')&&href.includes('type=print'))window.portfolioAnalytics?.quoteClick();
+    else if(href.includes('/contact.html')&&href.includes('type=license'))window.portfolioAnalytics?.licenseClick();
+  });
   // Count reached inquiry forms rather than clicks that may be lost during navigation.
   if(location.pathname==='/contact.html'){
     const type=new URLSearchParams(location.search).get('type');

@@ -28,6 +28,7 @@
       else if((m=s.match(/^(\d+) saved artworks?$/i)))out=choice(s,`已收藏 ${m[1]} 张作品`,`${m[1]} gemerkte${m[1]==='1'?'s':''} Werk${m[1]==='1'?'':'e'}`);
       else if((m=s.match(/^(Previous|Next): (.+)$/i)))out=choice(s,(m[1]==='Previous'?'上一张：':'下一张：')+translate(m[2]),(m[1]==='Previous'?'Zurück: ':'Weiter: ')+translate(m[2]));
       else if((m=s.match(/^Image: (.+) cm · Framed: approx\. (.+) cm$/)))out=choice(s,`画面：${m[1]} cm · 装裱后：约 ${m[2]} cm`,`Bild: ${m[1]} cm · Gerahmt: ca. ${m[2]} cm`);
+      else if((m=s.match(/^Print only €(\d+) · Framed €(\d+) — final price confirmed in writing before payment\.$/)))out=choice(s,`仅印刷品 €${m[1]} · 带框 €${m[2]}——最终价格在付款前书面确认。`,`Nur Druck €${m[1]} · Gerahmt €${m[2]} — der endgültige Preis wird vor der Zahlung schriftlich bestätigt.`);
       else if((m=s.match(/^(.+) · Photography by Chenshun Weng$/i)))out=choice(s,`${translate(m[1])} · 摄影：Chenshun Weng`,`${translate(m[1])} · Foto: Chenshun Weng`);
       else if((m=s.match(/^Photo by Chenshun Weng$/i)))out=choice(s,'摄影：Chenshun Weng','Foto: Chenshun Weng');
       else if(s.includes(' · ')||s.includes(' — ')||s.includes(' | ')){
@@ -97,6 +98,7 @@
         path:url.pathname,y:scrollY, id:card?.dataset.photoId||card?.id||null,
         offset:card?.getBoundingClientRect().top||0
       }));}catch{}
+      try{window.CW_SAVE_INQUIRY_DRAFT?.();}catch{}
       location.assign(url.href);
     });
     controls.append(language);header.append(controls);

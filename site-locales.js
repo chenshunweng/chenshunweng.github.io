@@ -308,4 +308,55 @@ Production & delivery|制作与配送|Produktion & Lieferung
 Damage, returns & refunds|破损、退货与退款|Schäden, Rückgabe & Erstattung
 Questions|疑问|Fragen
 Made to order in 3–6 business days, EU delivery included; damaged prints are reprinted or refunded.|按需制作，3–6 个工作日，含欧盟配送；破损的印刷品将重新印刷或退款。|Auf Bestellung gefertigt in 3–6 Werktagen, EU-Versand inklusive; beschädigte Drucke werden neu gedruckt oder erstattet.
+Shipping & returns|配送与退货|Versand & Rückgabe
+Fields marked * are required.|带 * 的字段为必填。|Mit * markierte Felder sind Pflichtfelder.
+Print size|印刷规格|Druckformat
+Framing|装框|Rahmung
+Framed — solid wood, plexiglass|带框——实木框，有机玻璃|Gerahmt — Massivholz, Acrylglas
+Larger size (on request)|更大尺寸（询价）|Größeres Format (auf Anfrage)
+Intended use|授权用途|Nutzung
+Territory|地域|Gebiet
+Duration|期限|Dauer
+Audience / circulation (optional)|受众 / 发行量（选填）|Publikum / Auflage (optional)
+Editorial — print|编辑类——纸质印刷|Redaktionell — Print
+Book|图书|Buch
+Commercial — website|商业类——网站|Kommerziell — Website
+Interior display|室内展示|Innenraum-Display
+One country|单个国家|Ein Land
+EU|欧盟|EU
+Worldwide|全球|Weltweit
+One edition|单个版次|Eine Auflage
+Up to 1 year|最长 1 年|Bis zu 1 Jahr
+Up to 3 years|最长 3 年|Bis zu 3 Jahre
+Perpetual|永久|Unbefristet
+e.g. print run, monthly readers|如：印刷量、月读者数|z. B. Auflage, monatliche Leser
+Your draft is saved only in this browser so you can switch language or come back later. It is cleared after sending.|草稿仅保存在本机浏览器，切换语言或稍后回来都不会丢失；发送后自动清除。|Ihr Entwurf wird nur in diesem Browser gespeichert, damit Sie die Sprache wechseln oder später zurückkehren können. Nach dem Senden wird er gelöscht.
+Prefer Instagram?|更喜欢 Instagram？|Lieber Instagram?
+Message me on Instagram|在 Instagram 上联系我|Schreiben Sie mir auf Instagram
+— inquiries are answered there as well.|——询价在那里也会回复。|— Anfragen werden dort ebenfalls beantwortet.
+Prices are starting prices; your final price is confirmed in writing before you pay.|价格为起价，最终价格在付款前书面确认。|Die Preise sind Startpreise; Ihr endgültiger Preis wird vor der Zahlung schriftlich bestätigt.
+Fees are starting prices; your final fee is confirmed in writing before any use.|费用为起价，最终费用在任何使用前书面确认。|Die Gebühren sind Startpreise; Ihre endgültige Gebühr wird vor jeder Nutzung schriftlich bestätigt.
+Frequently asked questions.|常见问题。|Häufige Fragen.
+How do I order a print?|如何订购印刷品？|Wie bestelle ich einen Druck?
+Choose a photograph and send a print inquiry with your size and framing. You receive a written confirmation with the final price and payment details; production starts after payment.|选择照片，发送带规格与装框选择的印刷询价。你会收到含最终价格与付款信息的书面确认；付款后开始制作。|Wählen Sie eine Fotografie und senden Sie eine Druckanfrage mit Format und Rahmung. Sie erhalten eine schriftliche Bestätigung mit dem endgültigen Preis und den Zahlungsdetails; die Produktion beginnt nach der Zahlung.
+How long does delivery take?|配送需要多久？|Wie lange dauert die Lieferung?
+Production takes about 3–6 business days, EU delivery usually adds 2–5 business days. Shipping is included and you receive a tracking link once your print ships.|制作约需 3–6 个工作日，欧盟配送通常再加 2–5 个工作日。价格含运费，寄出后你会收到物流追踪链接。|Die Produktion dauert etwa 3–6 Werktage, der EU-Versand in der Regel weitere 2–5 Werktage. Der Versand ist inklusive; nach dem Versand erhalten Sie einen Sendungslink.
+What if my print arrives damaged?|印刷品送达时破损怎么办？|Was ist, wenn mein Druck beschädigt ankommt?
+Contact me within 14 days of delivery with a photo of the damage: the print is reprinted or refunded, and you do not need to return the damaged print.|请在送达后 14 天内附破损照片联系我：印刷品将重新印刷或退款，破损件无需退回。|Kontaktieren Sie mich innerhalb von 14 Tagen nach Lieferung mit einem Foto des Schadens: Der Druck wird neu gedruckt oder erstattet, und Sie müssen den beschädigten Druck nicht zurücksenden.
+Can I order a different size or a photograph that is not listed here?|可以订购其他尺寸或未列出的照片吗？|Kann ich ein anderes Format oder eine hier nicht aufgeführte Fotografie bestellen?
+Yes. Larger sizes, canvas and other photographs from the archive are available on request — mention the photograph and size in your inquiry.|可以。更大尺寸、画布以及档案中的其他照片均可询价——在留言中注明照片与尺寸即可。|Ja. Größere Formate, Leinwand und andere Fotografien aus dem Archiv sind auf Anfrage erhältlich — nennen Sie Fotografie und Format in Ihrer Anfrage.
+How does licensing work?|授权流程是怎样的？|Wie funktioniert die Lizenzierung?
+Send an inquiry with the photograph and your intended use. Availability and the final fee are confirmed in writing; after agreement and payment you receive the high-resolution file.|发送询价，注明照片与用途。可提供情况与最终费用将书面确认；达成协议并付款后你会收到高清文件。|Senden Sie eine Anfrage mit der Fotografie und Ihrer geplanten Nutzung. Verfügbarkeit und endgültige Gebühr werden schriftlich bestätigt; nach Vereinbarung und Zahlung erhalten Sie die hochauflösende Datei.
+How is the final fee decided?|最终费用如何确定？|Wie wird die endgültige Gebühr festgelegt?
+The indicative fees are starting prices per image for non-exclusive use. The final fee depends on prominence, circulation, territory, duration and exclusivity, and is always confirmed in writing before use.|参考费用为单张非独家使用的起价。最终费用取决于版面位置、发行量、地域、期限与独家性，并始终在使用前书面确认。|Die Richtgebühren sind Startpreise pro Bild für nicht-exklusive Nutzung. Die endgültige Gebühr hängt von Prominenz, Auflage, Gebiet, Dauer und Exklusivität ab und wird immer vor der Nutzung schriftlich bestätigt.
+Can I use a photograph before the licence is agreed?|授权达成前可以使用照片吗？|Darf ich eine Fotografie vor der Lizenzvereinbarung verwenden?
+No. Browsing this website or sending an inquiry does not grant any right to use a photograph. Use begins only after written agreement.|不可以。浏览本网站或发送询价不授予任何照片使用权。使用只能在书面协议达成后开始。|Nein. Das Ansehen dieser Website oder das Senden einer Anfrage gewährt kein Nutzungsrecht. Die Nutzung beginnt erst nach schriftlicher Vereinbarung.
+Do I need to credit the photograph?|需要署名吗？|Muss ich die Fotografie mit einem Nachweis versehen?
+Credit requirements are stated in every licence. Editorial use normally includes a credit line; other uses are agreed per project.|每份授权都会写明署名要求。编辑类使用通常包含署名行；其他用途按项目约定。|Die Nachweispflichten stehen in jeder Lizenz. Redaktionelle Nutzung enthält in der Regel eine Quellenangabe; andere Nutzungen werden pro Projekt vereinbart.
+Frame finish is confirmed with your quote.|框色在报价时确认。|Die Rahmenfarbe wird mit Ihrem Angebot bestätigt.
+Art prints from €39|艺术微喷 €39 起|Kunstdrucke ab €39
+Page not found.|页面未找到。|Seite nicht gefunden.
+This page may have moved. The photographic archive, prints and licensing pages are still here.|该页面可能已移动。摄影档案、印刷品与授权页面仍可访问。|Diese Seite wurde möglicherweise verschoben. Das Fotoarchiv sowie die Druck- und Lizenzseiten sind weiterhin erreichbar.
+Back to the archive|返回摄影档案|Zurück zum Archiv
+Art prints|艺术微喷|Kunstdrucke
 `;

@@ -54,9 +54,11 @@
       let scene='living';
       const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
       const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
+      const tiers={'30x40':{w:30,h:40,print:39,framed:79},'40x50':{w:40,h:50,print:49,framed:95},'50x70':{w:50,h:70,print:59,framed:119}};
       function render(){
-        const work=byPath.get(photoSelect.value)||p, longest=Number(size.value), ratio=work.width/work.height;
-        const w=ratio>=1?longest:longest*ratio,h=ratio>=1?longest/ratio:longest;
+        const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height;
+        const boxW=ratio>=1?tier.h:tier.w, boxH=ratio>=1?tier.w:tier.h;
+        const w=Math.min(boxW,boxH*ratio), h=w/ratio;
         title.textContent=work.title;if(picture.getAttribute('src')!==work.src)picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
         const s=scenes[scene], outerW=w+4+(mat.checked?7:0),outerH=h+4+(mat.checked?7:0);
         frameBox.style.width=outerW*s.scale+'%';
@@ -76,7 +78,9 @@
         sceneChoices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneChoice===scene)));
         dimensions.textContent='Image: '+Math.round(w)+' × '+Math.round(h)+' cm · Framed: approx. '+Math.round(outerW)+' × '+Math.round(outerH)+' cm';
         artwork.href=work.path;save.dataset.saveArtwork=work.path;sync();
-        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&size='+encodeURIComponent(Math.round(w)+' × '+Math.round(h))+'&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
+        const priceEl=document.querySelector('#previewPrice');
+        if(priceEl)priceEl.textContent='Print only €'+tier.print+' · Framed €'+tier.framed+' — final price confirmed in writing before payment.';
+        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
         status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';
       }
       [photoSelect,size,frame,mat,light].forEach(control=>control.addEventListener('change',render));
