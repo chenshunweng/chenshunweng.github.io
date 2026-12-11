@@ -22,7 +22,7 @@ for v in volumes:
 assert len(catalog)==406 and len({p["path"] for p in catalog})==406
 (root/"artwork-catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,separators=(",",":")))
 style='<link rel="stylesheet" href="/artwork-features.css?v=1">'
-script='<script src="/artwork-features.js?v=1" defer></script>'
+script='<script src="/artwork-features.js?v=5" defer></script>'
 def shared(raw):
     if style not in raw: raw=raw.replace("</head>",style+"</head>",1)
     if script not in raw: raw=raw.replace("</body>",script+"</body>",1)

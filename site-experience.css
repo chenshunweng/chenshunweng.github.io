@@ -98,3 +98,17 @@ html[lang=zh-Hans] .project-head h1 {font-size:clamp(34px,10vw,76px)}
 }
 
 .print-intro-actions{margin:-22px 0 34px;display:flex;flex-wrap:wrap;gap:12px}.print-intro-actions .button{min-height:44px}@media(max-width:540px){.print-intro-actions{margin:-12px 0 28px}.print-intro-actions .button{flex:1 1 140px}}
+
+/* Hero overlap guard (2026-12-11): keep the eyebrow below the fixed header
+   on short viewports; spare space stays above the eyebrow. */
+.hero .hero-inner .eyebrow{line-height:1.5;overflow-wrap:anywhere}
+.hero .hero-inner{top:calc(var(--site-header-height,96px) + 28px);display:flex;flex-direction:column}
+.hero .hero-inner .eyebrow{margin-top:auto}
+@media(min-width:851px) and (max-height:820px){
+  .hero{min-height:720px}
+  .hero h1{font-size:clamp(56px,7vw,104px)}
+  .hero .hero-inner{bottom:104px}
+}
+@media(max-width:850px){
+  .hero .hero-inner{top:calc(var(--site-header-height,124px) + 20px)}
+}

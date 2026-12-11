@@ -498,3 +498,22 @@ html[lang=zh-Hans] .project-head h1 {font-size:clamp(34px,10vw,76px)}
   }
   .lightbox-more>div a{display:flex;min-height:44px;width:100%}
 }
+
+/* Hero overlap guard (2026-12-11): the bottom-anchored hero copy could rise
+   into the fixed header on short viewports (long German copy wraps the
+   headline). Pin the copy block below the measured header height; spare
+   space stays above the eyebrow, preserving the bottom-anchored look. */
+.hero .hero-inner .eyebrow{line-height:1.5;overflow-wrap:anywhere}
+@media(min-width:851px){
+  .hero .hero-inner{top:calc(var(--site-header-height,96px) + 28px);display:flex;flex-direction:column}
+  .hero .hero-inner .eyebrow{margin-top:auto}
+}
+@media(min-width:851px) and (max-height:820px){
+  .hero{min-height:720px}
+  .hero h1{font-size:clamp(52px,6vw,84px)}
+  .hero .hero-inner{bottom:104px}
+  #heroPhotos{top:calc(var(--site-header-height,96px) + 24px)}
+}
+@media(max-width:850px){
+  .hero{padding-top:calc(var(--site-header-height,124px) + 24px)}
+}

@@ -54,7 +54,7 @@
       let scene='living';
       const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
       const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
-      const tiers={'30x40':{w:30,h:40,print:39,framed:79},'40x50':{w:40,h:50,print:49,framed:95},'50x70':{w:50,h:70,print:59,framed:119}};
+      const tiers={'30x40':{w:30,h:40,print:39,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
       function render(){
         const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height;
         const boxW=ratio>=1?tier.h:tier.w, boxH=ratio>=1?tier.w:tier.h;
