@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-11 — 本地化防回归源头修复（词典单一来源 + 校验脚本）
+
+### 改了什么
+- 消除双份词典漂移：`gallery-bundle.js` 不再内嵌 `CW_LOCALES` / `CW_PHOTO_LOCALES` 快照，也不再复制一份翻译引擎（1314 → 405 行，只保留档案数据、画廊逻辑、可用性增强与移动端菜单）。词典单一来源为 `site-locales.js` / `photo-locales.js`，引擎单一来源为 `site-experience.js`；首页与 14 个专题页改为先加载两份词典与引擎、再加载 bundle。bundle 独有键 Menu / More options 已并入 `site-locales.js`。
+- 移动端菜单选择器容忍引擎改写后的链接（`a[href$="#work"]`）：引擎先运行会把 `/#work` 改写为 `/?lang=zh#work`，旧选择器会找不到 Work 链接导致菜单不生成。
+- 新增校验脚本 `tools/check-i18n.mjs`（零依赖，`node tools/check-i18n.mjs`，失败退出码非零）：①词典每行 en|zh|de 三全、去重、未译检测；②单一来源断言（bundle 不得再定义词典/引擎）；③加载契约与版本一致（全部 434 页 + 生成器脚本的 `?v=` 必须统一，词典/引擎须在 bundle 前加载）；④覆盖扫描——全部 HTML 可见文本与 placeholder/aria-label/title/alt、作品与专题数据、JS 界面文案，逐条模拟引擎翻译并扫描 zh/de 英文残留；⑤prints 与 licensing 段落命名回归用例。**以后改任何页面文案，先跑此脚本再推送。**
+- 修复脚本报出的真实缺口：prints 页价格段词典键补齐第四句（「Prices are starting prices…」与页面现行文案对齐，zh/de 同步；此前整段匹配失败、中文版整段英文）；新增词条 Page not found、View photography collections、Frequently asked questions、Print prices、Selected artwork、预览场景 alt（明亮客厅）、Qatar、Menu、More options；删除重复词条 contact form。逐段核查 prints/licensing/shipping/contact/首页/privacy/copyright 共 36 个长段落，仅 prints 段需修复，其余词典键均与现行文案对齐。
+- 版本统一：`site-mode.js?v=3`、`site-locales.js?v=4`、`site-experience.js?v=5`、`gallery-bundle.js?v=4` 全站一致（此前 406 个作品页与 zh/de 页仍引用 locales v1 / experience v2，访客可能拿到旧缓存词典）；生成器 `scripts/install_site_experience.py` 同步新版本并补齐画廊页词典标签注入。
+
+### 为什么改
+同一类问题一晚出现三次（bundle 词典快照过期、授权页词典键未跟上文案、占位符漏译），PR #9 后又发现 prints 段同类残留。逐处补丁无法防回归，需从源头消除双份词典并加自动校验。
+
+### 怎么改
+基于 master 74c8a12 修改 `gallery-bundle.js`、`site-locales.js`、全部引用页脚本标签（434 页）、`scripts/install_site_experience.py`，新增 `tools/check-i18n.mjs`；页面文案内容与价格数值未动，只补翻译与机制。
+
+### 如何验证
+`node tools/check-i18n.mjs` 全绿（773 个词典键、434 页、2753 条页面字符串 zh/de 全覆盖）；负向测试：回退 prints 词典键、给 bundle 加回内嵌词典、改乱一页版本号，脚本均正确报错。jsdom 三语渲染断言 25/25（首页/prints/licensing/contact/专题页/作品页，含移动端菜单「菜单」、prints 段 zh「按需」/de「Bestellung」）；JS 语法通过；功能标记（CW_TRANSLATE、lightbox、收藏、询价表单）不减少。未验证：合并后线上真机渲染（合并后复查）。
+
 ## 2026-12-11 — 中文残留小修复（PR #8 线上验证发现，PR 待合并）
 
 ### 改了什么
