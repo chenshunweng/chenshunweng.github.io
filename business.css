@@ -21,3 +21,9 @@
 .pricing th,.pricing td{border:1px solid rgba(128,128,128,.35);padding:.55rem .8rem;text-align:left}
 .pricing th{font-weight:600}
 .price-from{font-weight:600;margin:.4rem 0}
+
+.license-fees{margin:0 0 70px}
+.license-fees table{width:100%;border-collapse:collapse;margin:20px 0}
+.license-fees th,.license-fees td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.license-fees th{font-weight:600}
+.license-fees td:last-child{white-space:nowrap;font-weight:600}
