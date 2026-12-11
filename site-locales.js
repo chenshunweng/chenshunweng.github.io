@@ -279,7 +279,7 @@ Questions about an order: use the|关于订单的问题：请使用|Fragen zu ei
 contact form|联系表单|Kontaktformular
 and include your order confirmation details.|并附上订单确认信息。|und geben Sie die Details Ihrer Bestellbestätigung an.
 Indicative licence fees.|授权费用参考。|Richtpreise für Bildlizenzen.
-Fees are quoted per image for non-exclusive use and confirmed individually in writing before any use. The final fee depends on prominence, circulation, territory, duration and exclusivity. Prices exclude VAT where applicable.|费用按每张图片、非独家使用计算，任何使用前均逐案书面确认。最终费用取决于版面位置、发行量、使用地域、期限与独家性。价格不含可能适用的增值税。|Die Gebühren gelten pro Bild für eine nicht exklusive Nutzung und werden vor jeder Verwendung individuell schriftlich bestätigt. Die endgültige Gebühr richtet sich nach Platzierung, Auflage, Gebiet, Dauer und Exklusivität. Die Preise verstehen sich zuzüglich gegebenenfalls anfallender Mehrwertsteuer.
+Fees are quoted per image for non-exclusive use and confirmed individually in writing before any use. The final fee depends on prominence, circulation, territory, duration and exclusivity. Fees are starting prices; your final fee is confirmed in writing before any use.|费用按每张图片、非独家使用计算，任何使用前均逐案书面确认。最终费用取决于版面位置、发行量、使用地域、期限与独家性。费用为起价，最终费用在任何使用前书面确认。|Die Gebühren gelten pro Bild für eine nicht exklusive Nutzung und werden vor jeder Verwendung individuell schriftlich bestätigt. Die endgültige Gebühr richtet sich nach Platzierung, Auflage, Gebiet, Dauer und Exklusivität. Die Gebühren sind Startpreise; Ihre endgültige Gebühr wird vor jeder Nutzung schriftlich bestätigt.
 Use|用途|Verwendung
 Scope|范围|Umfang
 From|起价|Ab

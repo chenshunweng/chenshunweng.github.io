@@ -48,6 +48,12 @@
     if(translated!==original)node.nodeValue=translated;
   }
   function localizeAttributes(el){
+    // Textarea content stays untranslated, but its placeholder is UI copy and must localize.
+    if(el.tagName==='TEXTAREA'){
+      const before=el.getAttribute('placeholder'), after=translate(before);
+      if(before!==after)el.setAttribute('placeholder',after);
+      return;
+    }
     if(el.closest(ignore))return;
     for(const attr of ['alt','aria-label','title','placeholder']){
       if(!el.hasAttribute(attr))continue;
