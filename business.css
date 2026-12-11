@@ -22,5 +22,4 @@
 .pricing th,.license-fees th{font:500 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-align:left;padding:0 12px 12px 0;border-bottom:1px solid var(--line)}
 .pricing td,.license-fees td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pricing td:last-child,.license-fees td:last-child{white-space:nowrap}
-.price-from{font-size:14px;color:#55534e;margin:0 0 12px}
 .policy p a{text-decoration:underline;text-underline-offset:3px}
