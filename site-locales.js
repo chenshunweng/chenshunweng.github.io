@@ -266,4 +266,42 @@ United Kingdom|英国|Vereinigtes Königreich
 Oxford|牛津|Oxford
 London|伦敦|London
 Brussels|布鲁塞尔|Brüssel
+Print prices.|印刷价格。|Preise für Kunstdrucke.
+Every photograph is printed on demand on premium matte paper and shipped within the EU. Prices include shipping; production takes about 3–6 business days. If a print arrives damaged, it is reprinted or refunded.|每张照片均按需在高级哑光纸上印刷，并在欧盟内寄送。价格含运费；制作约需 3–6 个工作日。若印刷品送达时破损，将重新印刷或退款。|Jede Fotografie wird auf Bestellung auf hochwertigem mattem Papier gedruckt und innerhalb der EU versandt. Die Preise verstehen sich inklusive Versand; die Produktion dauert etwa 3–6 Werktage. Kommt ein Druck beschädigt an, wird er neu gedruckt oder erstattet.
+Size|尺寸|Format
+Print only|仅印刷品|Nur Druck
+Framed (solid wood, plexiglass)|带框（实木框，有机玻璃）|Gerahmt (Massivholz, Plexiglas)
+Choose a photograph below and use “Request a print quote” with your preferred size — you will receive an order confirmation with payment details. Larger sizes and canvas are available on request.|在下方选择照片，点击“咨询印刷报价”并注明尺寸——你将收到附付款信息的订单确认。更大尺寸与画布版可另行咨询。|Wählen Sie unten eine Fotografie und nutzen Sie „Druckangebot anfragen“ mit Ihrem Wunschformat — Sie erhalten eine Bestellbestätigung mit den Zahlungsdetails. Größere Formate und Leinwand sind auf Anfrage erhältlich.
+from €39 · framed from €79|€39 起 · 带框 €79 起|ab €39 · gerahmt ab €79
+Shipping & returns.|配送与退货。|Versand & Rückgabe.
+Prints are produced on demand after your order is confirmed. Production takes about 3–6 business days; delivery within the EU usually adds 2–5 business days. Shipping is included in the prices above. You receive a confirmation when your order enters production and a tracking link once it ships.|印刷品在订单确认后按需制作。制作约需 3–6 个工作日；欧盟内配送通常再加 2–5 个工作日。上述价格含运费。订单进入制作时你会收到确认，寄出后会收到物流追踪链接。|Drucke werden nach Bestellbestätigung auf Bestellung gefertigt. Die Produktion dauert etwa 3–6 Werktage; der Versand innerhalb der EU benötigt in der Regel weitere 2–5 Werktage. Der Versand ist in den oben genannten Preisen enthalten. Sie erhalten eine Bestätigung, sobald Ihre Bestellung in Produktion geht, und einen Sendungslink nach dem Versand.
+Every print is made to order in the size and finish you select. If your print arrives damaged or defective, contact me within 14 days of delivery with a photo of the damage: it will be reprinted or refunded, and you do not need to return the damaged print. Because each print is produced individually for you, change-of-mind returns are not accepted; the statutory right of withdrawal does not apply to goods made to a consumer's specifications (§ 312g Abs. 2 Nr. 1 BGB). If an order cannot be produced or delivered, you receive a full refund.|每张印刷品均按你选择的尺寸与工艺单独制作。若送达时破损或有瑕疵，请在收到后 14 天内附破损照片联系我：将重新印刷或退款，破损的印刷品无需寄回。由于每张印刷品均为你单独制作，不接受无理由退货；按消费者规格定制的商品不适用法定撤销权（《德国民法典》第 312g 条第 2 款第 1 项）。若订单无法制作或配送，你将获得全额退款。|Jeder Druck wird in dem von Ihnen gewählten Format und Finish auf Bestellung gefertigt. Kommt Ihr Druck beschädigt oder fehlerhaft an, kontaktieren Sie mich bitte innerhalb von 14 Tagen nach Lieferung mit einem Foto des Schadens: Er wird neu gedruckt oder erstattet, und Sie müssen den beschädigten Druck nicht zurücksenden. Da jeder Druck individuell für Sie gefertigt wird, sind Rückgaben aus Meinungsänderung nicht möglich; das gesetzliche Widerrufsrecht gilt nicht für Waren, die nach Kundenspezifikation gefertigt werden (§ 312g Abs. 2 Nr. 1 BGB). Kann eine Bestellung nicht gefertigt oder geliefert werden, erhalten Sie eine vollständige Erstattung.
+Questions about an order: use the|关于订单的问题：请使用|Fragen zu einer Bestellung: Nutzen Sie das
+contact form|联系表单|Kontaktformular
+and include your order confirmation details.|并附上订单确认信息。|und geben Sie die Details Ihrer Bestellbestätigung an.
+Indicative licence fees.|授权费用参考。|Richtpreise für Bildlizenzen.
+Fees are quoted per image for non-exclusive use and confirmed individually in writing before any use. The final fee depends on prominence, circulation, territory, duration and exclusivity. Prices exclude VAT where applicable.|费用按每张图片、非独家使用计算，任何使用前均逐案书面确认。最终费用取决于版面位置、发行量、使用地域、期限与独家性。价格不含可能适用的增值税。|Die Gebühren gelten pro Bild für eine nicht exklusive Nutzung und werden vor jeder Verwendung individuell schriftlich bestätigt. Die endgültige Gebühr richtet sich nach Platzierung, Auflage, Gebiet, Dauer und Exklusivität. Die Preise verstehen sich zuzüglich gegebenenfalls anfallender Mehrwertsteuer.
+Use|用途|Verwendung
+Scope|范围|Umfang
+From|起价|Ab
+Editorial — online article or blog|编辑类——网络文章或博客|Redaktionell — Online-Artikel oder Blog
+Worldwide, up to 3 years, with credit|全球，最长 3 年，需署名|Weltweit, bis zu 3 Jahre, mit Bildnachweis
+Editorial — print, inside page|编辑类——纸质内页|Redaktionell — Druck, Innenseite
+One country, one edition|单一国家，一版|Ein Land, eine Ausgabe
+Editorial — print cover|编辑类——纸质封面|Redaktionell — Druck, Titelseite
+Book — inside page|图书——内页|Buch — Innenseite
+Worldwide, print run under 5,000, edition life|全球，印数 5,000 以下，本版有效期|Weltweit, Auflage unter 5.000, Gültigkeit der Ausgabe
+Commercial — website, secondary page|商业类——网站内页|Kommerziell — Website, Unterseite
+Worldwide, 1 year|全球，1 年|Weltweit, 1 Jahr
+Commercial — website homepage or hero image|商业类——网站首页或主视觉图|Kommerziell — Website-Startseite oder Hauptbild
+Commercial — advertising campaign|商业类——广告活动|Kommerziell — Werbekampagne
+Print or digital, EU, 1 year|纸质或数字，欧盟，1 年|Print oder digital, EU, 1 Jahr
+Interior display — hotel, office, restaurant|室内展示——酒店、办公室、餐厅|Innenraumgestaltung — Hotel, Büro, Restaurant
+Single site, perpetual|单一场地，永久|Ein Standort, unbefristet
+Creative & cultural — exhibition, non-profit|创意与文化——展览、非营利|Kreativ & kulturell — Ausstellung, gemeinnützig
+Agreed per project|按项目商定|Nach Projekt vereinbart
+Exclusive use or buy-out|独家使用或买断|Exklusive Nutzung oder Buy-out
+Worldwide, perpetual|全球，永久|Weltweit, unbefristet
+On request|询价|Auf Anfrage
+Every licence states the image, permitted media, territory, duration and credit requirement. A licence never includes the right to resell the photograph as a print, poster or download. High-resolution files are delivered after the licence is agreed.|每份授权都会写明图片、允许的媒介、地域、期限与署名要求。授权从不包含将照片转售为印刷品、海报或下载文件的权利。高清文件在授权达成后交付。|Jede Lizenz benennt das Bild, die zulässigen Medien, das Gebiet, die Dauer und die Nachweispflicht. Eine Lizenz umfasst niemals das Recht, die Fotografie als Druck, Poster oder Download weiterzuverkaufen. Hochauflösende Dateien werden nach Vereinbarung der Lizenz geliefert.
 `;
