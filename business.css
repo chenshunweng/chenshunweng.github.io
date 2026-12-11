@@ -23,3 +23,27 @@
 .pricing td,.license-fees td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pricing td:last-child,.license-fees td:last-child{white-space:nowrap}
 .policy p a{text-decoration:underline;text-underline-offset:3px}
+
+/* Nielsen audit fixes 2026-12-11 */
+.req{color:#b3261e}
+.form-legend{font-size:13px;color:var(--muted);margin:0 0 6px}
+.field-error{color:#b3261e;font-size:13px;margin:6px 0 0}
+.form [aria-invalid=true]{border-color:#b3261e}
+.form-errors{border:1px solid #b3261e;color:#b3261e;padding:10px 14px;font-size:14px;margin:14px 0 0}
+.options-block{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}
+.options-block .pair{margin-top:0}
+.price-line{font-size:14px;color:#55534e;margin:14px 0 0}
+.text-link{text-decoration:underline;text-underline-offset:4px}
+.faq{border-top:1px solid var(--line);margin-top:68px;padding-top:42px;max-width:780px}
+.faq h2{margin-bottom:18px}
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--muted)}
+.faq details[open ] summary::after{content:"–"}
+.faq p{color:#55534e;max-width:640px;margin:10px 0 4px}
+.pricing td:first-child,.pricing th:first-child{white-space:nowrap}
+.pricing th{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.print-card .button,.print-card .feature-button{min-height:44px}
+.hero-commerce{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:540px){.pricing th{font-size:11px}.pricing td,.pricing th{padding:8px 6px}}
