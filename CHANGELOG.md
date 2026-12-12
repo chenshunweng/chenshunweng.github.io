@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — 全流程语言审计修复（草稿，待 Loki 检查部署）/ Chubbi
+- 改了什么：prints 价格段与 FAQ 明示仅欧盟配送；页脚 Impressum 改为 Legal notice（德语仍 Impressum、中文法律信息）；预览链接带 lang 参数（含 en）；中文「装裱」统一为「装框」；购买弹窗说明中结账字段名按语言本地化（Werktitel / Photo title / 作品标题，与 Stripe 三语标签对应）；弹窗运费说明加仅欧盟。
+- 为什么：2026-12-12 三语全流程审计发现语言断点——仅欧盟配送到 Stripe 才明确、英文页脚未译、预览 URL 缺 lang=en、中文用词不一、弹窗嵌英文栏位名。
+- 怎么改：prints.html、site-locales.js、print-order.js、artwork-features.js；版本串 site-locales v9→v10、print-order v1→v2、artwork-features v5→v6 防混版。价格与 Stripe 链接不变。
+- 如何验证：node --check 三个 JS 通过；合并后线上复查 prints 三语价格段/FAQ/页脚、预览 lang 参数、弹窗文案。Stripe 侧字段标签已三语化、木框档加框色下拉；自适应定价为账户级设置需 Dashboard 关闭。
+
 ## 2026-12-12 — 从照片直接选购 / Loki
 - 原价目表缺少作品上下文，英语页面可能进入中文结账。prints.html、print-order.js 和 site-locales.js 将 12 张精选作品置于价格表前，点击作品或按钮选择装框与规格。沿用六个现有 Stripe 链接，按页面传 locale 和作品标识 client_reference_id。标题仍需复制粘贴到 Stripe 必填栏。
 - preview.html、artwork-features.js、contact.html、business.js 同步入门木框 30×45 €79 和无框 30×40 €39。预览可带作品及木框尺寸返回，其他作品保留询价。预览环境、卡纸和颜色仅供参考。

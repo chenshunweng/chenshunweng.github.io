@@ -20,8 +20,8 @@
   frame.options[0].textContent = plain;
   frame.options[1].textContent = wood;
   el('sizeLabel').textContent = t('Print size','Druckformat','印刷尺寸');
-  el('copyHelp').textContent = t('Paste this title into “Photo title / number” at checkout.','Diesen Titel an der Kasse unter „Photo title / number“ einfügen.','结账时将下方标题粘贴到“Photo title / number”栏。');
-  el('shipNote').textContent = t('EU shipping included. Production takes 3–6 business days.','Inkl. EU-Versand. Herstellung in 3–6 Werktagen.','含欧盟运费，制作需 3–6 个工作日。');
+  el('copyHelp').textContent = t('Paste this title into the “Photo title” field at checkout.','Diesen Titel an der Kasse in das Feld „Werktitel“ einfügen.','结账时将下方标题粘贴到「作品标题」栏。');
+  el('shipNote').textContent = t('EU shipping included — delivery within the EU only. Production takes 3–6 business days.','Inkl. EU-Versand — Versand nur innerhalb der EU. Herstellung in 3–6 Werktagen.','含欧盟运费，仅配送欧盟境内，制作需 3–6 个工作日。');
   el('orderPreview').textContent=t('Frame preview','Rahmenvorschau','装框预览');
   const cards = [...grid.querySelectorAll('.print-card')];
   let active;
@@ -33,7 +33,7 @@
     pay.href = url.href;
     pay.textContent = t('Checkout','Zur Kasse','前往结账') + ' · ' + variant.price;
     const preview = new URL(active.querySelector('a[href*="preview.html"]').href);
-    preview.searchParams.set('tier',variant.size.replace(' × ','x').split(' ')[0]);
+    preview.searchParams.set('lang',lang);preview.searchParams.set('tier',variant.size.replace(' × ','x').split(' ')[0]);
     el('orderPreview').href = preview.href;
     el('orderPreview').hidden = !variant.framed;
   }
