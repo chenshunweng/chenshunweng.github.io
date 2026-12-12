@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-12 — prints 购买按钮上线（Stripe Payment Links，法务上线后合并）
+
+### 改了什么
+- prints 页价格表 6 个规格（30 × 40 / 40 × 50 / 50 × 70 × 无框/木框，€39/49/59 与 €79/99/119）各加「购买」按钮，链到已验证 active 的 Stripe 付款链接（新窗口）；结账填写照片标题/编号，收集欧盟收货地址与电话，数量 1–10，下单后跳回 prints 页。照片卡片「咨询印刷报价」入口保留。
+- 文案同步直接下单口径并保留法务句：价格段含「不另计增值税（§ 19 UStG），所示价格为最终价」+ 直接购买/先咨询报价；价格表下结账提示；FAQ「如何订购」改为直接结账流程；定制尺寸/画布版走报价确认。
+- 三语补齐 Buy / 购买 / Kaufen、6 个 aria-label 与整段文案键；样式复用 `.button`，新增 `.pricing .price`、`.buy-button`（触控高度 40px）、`.pricing-note`。
+- 防混版：`business.css?v=5` → `?v=6`（引用页同步）、`site-locales.js?v=5` → `?v=6`（全站页面 + 生成器脚本统一）。
+
+### 为什么改
+Gelato 印刷 + Stripe 收款已注册激活；法务页（Impressum/Datenschutz/Kleinunternehmer）已于今日先行上线，购买按钮按既定顺序随后合并，prints 从询价制升级为可直接下单。
+
+### 怎么改
+原待命 PR #12 基于旧 master `b2e6fa4`，法务合并后 master 前进至 `bf8efab` 且词典版本同为 v5，直接合并会冲突/覆盖法务词典；故在最新 master 上重做购买按钮增量（价格段合并法务句与购买句），未推旧包。原 PR #12 关闭，由本批取代。
+
+### 如何验证
+`tools/check-i18n.mjs` 全绿；6 个 Stripe 链接与价格档位逐一核对；本地 HTTP prints 页 200。未验证：合并后线上 390px 真机按钮布局（合并后复查）。
+
 ## 2026-12-12 — 法务页上线（Impressum + 隐私三节 + Kleinunternehmer 口径）
 
 ### 改了什么

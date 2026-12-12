@@ -47,3 +47,7 @@
 .print-card .button,.print-card .feature-button{min-height:44px}
 .hero-commerce{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:540px){.pricing th{font-size:11px}.pricing td,.pricing th{padding:8px 6px}}
+.pricing .price{display:block;font-weight:500}
+.pricing .buy-button{margin-top:10px;min-height:40px;padding:8px 16px;white-space:nowrap}
+.pricing-note{font-size:14px}
+@media(max-width:540px){.pricing .buy-button{padding:8px 12px}}
