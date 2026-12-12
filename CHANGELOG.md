@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — 从照片直接选购 / Loki
+- 原价目表缺少作品上下文，英语页面可能进入中文结账。prints.html、print-order.js 和 site-locales.js 将 12 张精选作品置于价格表前，点击作品或按钮选择装框与规格。沿用六个现有 Stripe 链接，按页面传 locale 和作品标识 client_reference_id。标题仍需复制粘贴到 Stripe 必填栏。
+- preview.html、artwork-features.js、contact.html、business.js 同步入门木框 30×45 €79 和无框 30×40 €39。预览可带作品及木框尺寸返回，其他作品保留询价。预览环境、卡纸和颜色仅供参考。
+- 校验四份 JS 语法、12 个作品标识及六个结账入口。上线后检查三语、桌面与手机；未交易，未验证履约、收款或真实转化。依赖现有 Stripe Payment Links 和浏览器原生 dialog。
+
 ## 2026-12-12 — prints 木框入门档改 30 × 45 cm（原生 2:3，€79 不变）
 
 ### 改了什么
