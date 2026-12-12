@@ -3,7 +3,7 @@
   let memory=new Set();
   function read(){try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))memory=new Set(data.filter(validPath));}catch{}return memory;}
   function write(){try{localStorage.setItem(key,JSON.stringify([...memory]));}catch{}}
-  const previewURL=path=>'/preview.html?art='+encodeURIComponent(path);
+  const previewURL=path=>'/preview.html?lang='+(window.CW_MODE?.lang||'en')+'&art='+encodeURIComponent(path);
   function toggle(path){if(!validPath(path))return;read();if(memory.has(path))memory.delete(path);else memory.add(path);write();sync();document.dispatchEvent(new Event('artwork-saved-change'));}
   function sync(){
     const saved=read();
