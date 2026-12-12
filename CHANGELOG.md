@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-12 — 法务页风格对齐（Impressum 页眉页脚 + 省饭纳入）
+
+### 改了什么
+- `impressum.html` 页眉导航补齐与 privacy/prints 页一致的 6 项（新增 About、Saved），页脚补 Shipping & returns 链接，消除旧模板残留。
+- 地址国名 Germany 单独成词走词典，中文版显示「德国」、德语版显示「Deutschland」。
+- 业务范围由两项扩为三项，新增 SparKüche 超市优惠与菜谱网站；隐私说明互链新增省饭站 Datenschutz。三语词典同步。
+- `site-locales.js` 全站 `?v=6` → `?v=7` 防混版。
+
+### 为什么改
+用户复查指出法务页应与各站风格一致：Impressum 页眉页脚落后于现行模板；省饭站此前无法务入口，共用 Impressum 未列其业务。
+
+### 怎么改
+在最新 master `7684723` 上定点修改 impressum 与词典，未推旧包。
+
+### 如何验证
+`tools/check-i18n.mjs` 全绿；本地 HTTP impressum 200。合并后线上三语复查。
+
 ## 2026-12-12 — prints 购买按钮上线（Stripe Payment Links，法务上线后合并）
 
 ### 改了什么

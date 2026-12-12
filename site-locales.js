@@ -373,7 +373,7 @@ Provider|服务提供者|Diensteanbieter
 Information under § 5 DDG (German Digital Services Act).|按德国《数字服务法》第 5 条（§ 5 DDG）提供的服务提供者信息。|Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).
 Inquiries sent through the contact forms on these websites are delivered to the email address above.|通过本站联系表单发送的询价会投递到上面的邮箱地址。|Anfragen über die Kontaktformulare dieser Websites werden an die oben genannte E-Mail-Adresse zugestellt.
 Activities|业务范围|Tätigkeiten
-This legal notice covers two activities of the same provider: the sale and licensing of photographic works (Chenshun Weng Photography, this website) and small-batch 3D printing services (Wedding 3D, chenshunweng.com/wedding-3d-print).|本法律信息涵盖同一运营者的两项业务：摄影作品的销售与授权（本站）与小批量 3D 打印服务（同域名下的 3D 打印站）。|Dieses Impressum gilt für zwei Tätigkeiten desselben Anbieters: den Verkauf und die Lizenzierung fotografischer Werke (Chenshun Weng Photography, diese Website) sowie 3D-Druck-Kleinserien (Wedding 3D, chenshunweng.com/wedding-3d-print).
+This legal notice covers three activities of the same provider: the sale and licensing of photographic works (Chenshun Weng Photography, this website), small-batch 3D printing services (Wedding 3D, chenshunweng.com/wedding-3d-print) and the SparKüche grocery-offers and recipes website (chenshunweng.com/sparkueche).|本法律信息涵盖同一运营者的三项业务：摄影作品的销售与授权（本站）、小批量 3D 打印服务（同域名下的 3D 打印站），以及超市优惠与菜谱网站「省饭」（同域名下）。|Dieses Impressum gilt für drei Tätigkeiten desselben Anbieters: den Verkauf und die Lizenzierung fotografischer Werke (Chenshun Weng Photography, diese Website), 3D-Druckdienstleistungen in Kleinserie (Wedding 3D, chenshunweng.com/wedding-3d-print) und die Website SparKüche für Supermarktangebote und Rezepte (chenshunweng.com/sparkueche).
 Responsible for content|内容负责人|Verantwortlich für den Inhalt
 Responsible for the content of these websites under § 18 para. 2 MStV: Chenshun Weng, address as above.|本站内容负责人（按德国《媒体国家条约》第 18 条第 2 款）：Chenshun Weng，地址同上。|Verantwortlich für den Inhalt dieser Websites i. S. d. § 18 Abs. 2 MStV: Chenshun Weng, Anschrift wie oben.
 Business and taxes|营业与税务|Gewerbe und Steuern
@@ -408,4 +408,5 @@ Buy 40 × 50 cm, print only|购买 40 × 50 cm，仅印刷品|40 × 50 cm kaufen
 Buy 40 × 50 cm, framed|购买 40 × 50 cm，带框|40 × 50 cm kaufen, gerahmt
 Buy 50 × 70 cm, print only|购买 50 × 70 cm，仅印刷品|50 × 70 cm kaufen, nur Druck
 Buy 50 × 70 cm, framed|购买 50 × 70 cm，带框|50 × 70 cm kaufen, gerahmt
+Privacy information for the SparKüche website (Datenschutz)|省饭站隐私说明|Datenschutzinformationen der SparKüche-Website
 `;
