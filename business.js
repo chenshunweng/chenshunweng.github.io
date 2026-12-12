@@ -41,7 +41,7 @@
   if(query.get('type')==='license')topic.value='Image licensing';
   const photoParam=(query.get('photo')||'').slice(0,240);
   if(photoParam)form.elements.photograph.value=(window.CW_TRANSLATE?window.CW_TRANSLATE(photoParam):photoParam);
-  const prices={'30x40':[39,79],'40x50':[49,99],'50x70':[59,119]};
+  const prices={'30x40':[39,null],'30x45':[null,79],'40x50':[49,99],'50x70':[59,119]};
   const printBlock=document.querySelector('#printOptions'), licenseBlock=document.querySelector('#licenseOptions');
   const sizeSel=form.elements.printSize, frameSel=form.elements.printFrame, finishSel=form.elements.frameFinish, matBox=form.elements.printMat;
   const priceLine=document.querySelector('#printPrice');
@@ -49,11 +49,17 @@
   function updatePrint(){
     if(!printBlock)return;
     const framed=frameSel&&frameSel.value==='framed';
+    if(sizeSel && sizeSel.querySelector('[value="30x45"]')){
+      if(framed&&sizeSel.value==='30x40')sizeSel.value='30x45';
+      if(!framed&&sizeSel.value==='30x45')sizeSel.value='30x40';
+      sizeSel.querySelector('[value="30x40"]').disabled=framed;
+      sizeSel.querySelector('[value="30x45"]').disabled=!framed;
+    }
     if(finishSel)finishSel.disabled=!framed;
     if(matBox)matBox.disabled=!framed;
     if(!priceLine)return;
     const tier=prices[sizeSel?sizeSel.value:''];
-    if(!tier){priceLine.textContent=t('priceRequest');return;}
+    if(!tier||!tier[framed?1:0]){priceLine.textContent=t('priceRequest');return;}
     priceLine.textContent=framed?t('framedOnly').replace('{f}',euro(tier[1])):t('printOnlyLine').replace('{p}',euro(tier[0]));
   }
   function syncBlocks(){
@@ -114,7 +120,7 @@
       lines.push((zh?'印刷规格：':de?'Druckformat: ':'Print size: ')+sizeLabel);
       lines.push((zh?'装框：':de?'Rahmung: ':'Framing: ')+(framed?(zh?'实木框 + 有机玻璃':de?'Massivholzrahmen, Acrylglas':'Solid wood frame, plexiglass'):(zh?'仅印刷品':de?'Nur Druck':'Print only')));
       if(framed&&finishLabel)lines.push((zh?'框色：':de?'Rahmenfarbe: ':'Frame finish: ')+finishLabel+(matBox&&matBox.checked?(zh?'，白色卡纸':de?', weißes Passepartout':', white mat'):''));
-      if(tier)lines.push((zh?'参考价：':de?'Richtpreis: ':'Indicative price: ')+euro(framed?tier[1]:tier[0]));
+      if(tier?.[framed?1:0])lines.push((zh?'参考价：':de?'Richtpreis: ':'Indicative price: ')+euro(framed?tier[1]:tier[0]));
     }
     if(topic.value==='Image licensing'){
       const use=form.elements.licenseUse, terr=form.elements.licenseTerritory, dur=form.elements.licenseDuration, aud=form.elements.licenseAudience;
