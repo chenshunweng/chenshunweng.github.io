@@ -404,6 +404,7 @@ Email:|邮箱：|E-Mail:
 Buy|购买|Kaufen
 Buy 30 × 40 cm, print only|购买 30 × 40 cm，仅印刷品|30 × 40 cm kaufen, nur Druck
 Buy 30 × 40 cm, framed|购买 30 × 40 cm，带框|30 × 40 cm kaufen, gerahmt
+Buy 30 × 45 cm, framed|购买 30 × 45 cm，带框|30 × 45 cm kaufen, gerahmt
 Buy 40 × 50 cm, print only|购买 40 × 50 cm，仅印刷品|40 × 50 cm kaufen, nur Druck
 Buy 40 × 50 cm, framed|购买 40 × 50 cm，带框|40 × 50 cm kaufen, gerahmt
 Buy 50 × 70 cm, print only|购买 50 × 70 cm，仅印刷品|50 × 70 cm kaufen, nur Druck
