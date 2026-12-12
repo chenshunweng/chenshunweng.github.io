@@ -54,7 +54,27 @@
       let scene='living';
       const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
       const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
-      const tiers={'30x40':{w:30,h:40,print:39,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
+      const tiers={'30x45':{w:30,h:45,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
+      const buySlugs = {
+  "/photo/coast-coast-28-islands-and-blue-water.html": "islands-and-blue-water",
+  "/photo/autumn-dscf4214-a-passage-of-light.html": "a-passage-of-light",
+  "/photo/night-night-32-the-venetian-blue-hour.html": "the-venetian-blue-hour",
+  "/photo/berlin-berlin-20-the-long-avenue.html": "the-long-avenue",
+  "/photo/coast-coast-10-turquoise-among-the-pines.html": "turquoise-among-the-pines",
+  "/photo/wild-e3d4724eca9c-a-peacock-in-profile.html": "a-peacock-in-profile",
+  "/photo/nature-ee4681ac642c-a-thousand-glimmers.html": "a-thousand-glimmers",
+  "/photo/autumn-dscf4248-rails-into-the-mist.html": "rails-into-the-mist",
+  "/photo/europe-35fc8cb5b503-the-danube-at-blue-hour.html": "the-danube-at-blue-hour",
+  "/photo/gulf-dscf9715-sculpted-by-the-desert.html": "sculpted-by-the-desert",
+  "/photo/berlin-berlin-22-a-pink-horizon.html": "a-pink-horizon",
+  "/photo/china-dscf0904-a-village-aglow.html": "a-village-aglow"
+};
+      const buy = document.createElement('a');
+      buy.className='button';
+      buy.dataset.noLocalize='';
+      quote.before(buy);
+      const initialTier=new URLSearchParams(location.search).get('tier');
+      if(Object.hasOwn(tiers,initialTier))size.value=initialTier;
       function render(){
         const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height;
         const boxW=ratio>=1?tier.h:tier.w, boxH=ratio>=1?tier.w:tier.h;
@@ -79,7 +99,14 @@
         dimensions.textContent='Image: '+Math.round(w)+' × '+Math.round(h)+' cm · Framed: approx. '+Math.round(outerW)+' × '+Math.round(outerH)+' cm';
         artwork.href=work.path;save.dataset.saveArtwork=work.path;sync();
         const priceEl=document.querySelector('#previewPrice');
-        if(priceEl)priceEl.textContent='Print only €'+tier.print+' · Framed €'+tier.framed+' — final price confirmed in writing before payment.';
+        const slug=buySlugs[work.path], lang=window.CW_MODE?.lang||'en';
+        const label=lang==='de'?'Gerahmt':lang==='zh'?'带框':'Framed';
+        if(priceEl)priceEl.textContent=slug?label+' · €'+tier.framed:'';
+        buy.hidden=!slug;
+        buy.style.display=slug?'inline-flex':'none';
+        buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
+        if(slug)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value;
+        else buy.removeAttribute('href');
         quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
         status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';
       }
