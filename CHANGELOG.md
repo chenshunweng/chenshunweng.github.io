@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — 撤回告知修复（草稿，待 Loki 检查部署）/ Chubbi
+- 改了什么：shipping 页「Damage, returns & refunds」段改为「Withdrawal, returns & refunds」14 天无理由撤回告知（退货运费买家承担、退款含标准配送费、破损件重印/退款无需退回），三语词典同步；删除「按需印刷无撤回权 §312g」口径。站内无 ready-to-hang 承诺（仅 Stripe 描述，已另行修正）。
+- 为什么：欧委会指南 §5.11.2：从预设选项选作品/尺寸/框色不构成个性化定制，原无撤回权口径站不住；owner 已批准 14 天撤回、退货运费买家承担。
+- 怎么改：shipping.html、site-locales.js、prints.html（仅版本串）；site-locales 版本串 shipping v7→v11、prints v10→v11 防混版。价格与链接不变。
+- 如何验证：node --check site-locales.js 通过；合并后线上复查 shipping 三语撤回段。退货地址以邮件联系后告知为准（Impressum 为 c/o 收信地址）。
+
 ## 2026-12-12 — 全流程语言审计修复（草稿，待 Loki 检查部署）/ Chubbi
 - 改了什么：prints 价格段与 FAQ 明示仅欧盟配送；页脚 Impressum 改为 Legal notice（德语仍 Impressum、中文法律信息）；预览链接带 lang 参数（含 en）；中文「装裱」统一为「装框」；购买弹窗说明中结账字段名按语言本地化（Werktitel / Photo title / 作品标题，与 Stripe 三语标签对应）；弹窗运费说明加仅欧盟。
 - 为什么：2026-12-12 三语全流程审计发现语言断点——仅欧盟配送到 Stripe 才明确、英文页脚未译、预览 URL 缺 lang=en、中文用词不一、弹窗嵌英文栏位名。
