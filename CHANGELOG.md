@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-12 — 法务页上线（Impressum + 隐私三节 + Kleinunternehmer 口径）
+
+### 改了什么
+- 新增 `impressum.html`（共用法务页，覆盖摄影站与 Wedding 3D Print）：服务提供者 Chenshun Weng, c/o Adressgeber #2457, An der Alten Ziegelei 38, 48157 Münster（Adressgeber Premium，2026-12-12 编号释放、ladungsfähig；该 c/o 地址仅用于 Impressum/收信，不作 Gewerbe/Finanzamt 注册地址）；对外邮箱 chenshunweng.1999@gmail.com，暂无电话（运营者决定，第一单后补）；Kleinunternehmer § 19 UStG 不另计增值税；价格为估算、询价不构成订单；§ 36 VSBG 消费者仲裁声明；责任与著作权说明；双站隐私说明互链。
+- 全站根目录 24 页页脚新增 Impressum 链接（404 页一并补齐）。
+- `privacy.html` 新增三节：数据责任方与联系（指向 Impressum）、网站托管（GitHub Pages，美国传输与 EU-U.S. Data Privacy Framework）、保存期限与权利（未成交询价最迟 6 个月删除、法定保存期、访问/更正/删除等权利与柏林监管机构投诉权），并互链 3D 站 Datenschutz。
+- 价格口径统一为 Kleinunternehmer：prints / licensing / shipping 三段文案加入「不另计增值税（§ 19 UStG）」句，保留既有「起价、最终价书面确认」句；三语词典同步合并文案。
+- 词典新增法务词条 34 条（impressum 全文、隐私三节、页脚链接）；地址块标记 `data-no-localize`（专有名词不翻译）；校验脚本白名单补德国法规缩写（UStG/DDG/MStV）、GitHub Pages 与德语同形词（Impressum/Hosting），均注明理由。
+- `sitemap.xml` 新增 impressum 条目；`site-locales.js` 版本全站 `?v=4` → `?v=5`（435 页 + 生成器脚本，防新 HTML 配旧词典混版）。
+
+### 为什么改
+Adressgeber 专属编号 #2457 已于 2026-12-12 释放可用，法务页此前因编号未到一直未上线；上线后 prints 购买按钮才可合并（法务先行顺序）。增值税口径为运营者选定的 Kleinunternehmer（§ 19 UStG）。
+
+### 怎么改
+在最新 master `b2e6fa4` 上重做法务增量（法务包 v7 基线 `4f5b372` 已落后，未推旧包）：页脚链接、隐私三节、价格句与词典键逐项叠加到现行文案，保留 PR #8–#11 的新功能与文案（起价句、Instagram 入口、€99 价格等）。
+
+### 如何验证
+`node tools/check-i18n.mjs` 全绿（807 词条、435 页、三语覆盖无残留）；全文搜索无 `{{NUMMER}}` 等占位残留；本地 HTTP 检查 impressum/privacy/prints/licensing/shipping 均 200。未验证：合并后线上真机三语切换与 390px 渲染（合并后复查）。
+
 ## 2026-12-11 — 首页眉题重叠修复 + 40×50 带框价格调整
 
 ### 改了什么

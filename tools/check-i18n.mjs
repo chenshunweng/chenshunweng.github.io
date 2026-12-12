@@ -63,6 +63,8 @@ const ZH_OK_WORDS = new Set([
   'x-t5', 'x-t10', // camera models (proper nouns)
   'ip', 'cookie', // technical loanwords used in the zh privacy text
   'chenshun', 'weng', // brand name split across <br> text nodes
+  'ustg', 'ddg', 'mstv', // German statute abbreviations kept in zh legal text
+  'github', 'pages', // hosting provider name in zh privacy text
 ]);
 // Dictionary rows whose German legitimately equals the English (proper nouns).
 const DE_IDENTICAL_OK = new Set([
@@ -74,6 +76,7 @@ const DE_IDENTICAL_OK = new Set([
   'Chenshun Weng', // brand name
   'Instagram', // platform name
   'Fujifilm', // camera brand
+  'Impressum', 'Hosting', // German legal/loan words identical to the English key
 ]);
 // Dictionary rows whose Chinese legitimately equals the English.
 const ZH_IDENTICAL_OK = new Set([
