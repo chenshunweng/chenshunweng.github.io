@@ -54,6 +54,7 @@ Jump to a collection|前往专题|Zu einer Serie springen
 No matching collections.|未找到匹配的专题。|Keine passenden Serien gefunden.
 Selected photographs · For your space|精选摄影 · 为你的空间而作|Ausgewählte Fotografien · Für Ihr Zuhause
 Art prints.|艺术微喷。|Kunstdrucke.
+Choose a photograph, then select a size and frame. Prints from €39, framed prints from €79. EU shipping included.|选一张喜欢的照片，再选尺寸和装框。无框 €39 起，带框 €79 起，含欧盟运费。|Wählen Sie Ihr Motiv und anschließend Format und Rahmen. Drucke ab 39 €, gerahmt ab 79 €. EU-Versand inklusive.
 A selection of quiet moments, landscapes and architectural studies to live with. Enquire about a photograph, your preferred size and presentation. Every print preserves the original composition.|将静谧时刻、风光与建筑之美带入日常。欢迎咨询作品、印刷尺寸及装裱方式，每幅艺术微喷均保留原始构图。|Ausgewählte stille Momente, Landschaften und Architekturmotive für Ihr Zuhause. Fragen Sie nach Ihrem Wunschmotiv, Format und der Präsentation. Jeder Druck bewahrt die ursprüngliche Komposition.
 Request a print quote|咨询印刷报价|Druckangebot anfragen
 Request a print|咨询印刷|Kunstdruck anfragen
@@ -333,6 +334,7 @@ Prices are starting prices; your final price is confirmed in writing before you 
 Fees are starting prices; your final fee is confirmed in writing before any use.|费用为起价，最终费用在任何使用前书面确认。|Die Gebühren sind Startpreise; Ihre endgültige Gebühr wird vor jeder Nutzung schriftlich bestätigt.
 Frequently asked questions.|常见问题。|Häufige Fragen.
 How do I order a print?|如何订购印刷品？|Wie bestelle ich einen Druck?
+Select Buy print under your photograph. Choose the finish and size, copy the title and paste it into the photo field at checkout. For custom sizes, request a quote.|在照片下方点“购买作品”，选择装框和尺寸，复制标题后粘贴到结账页的作品名栏。定制尺寸请询价。|Klicken Sie unter dem Foto auf „Druck kaufen“. Wählen Sie Ausführung und Format. Kopieren Sie den Titel und fügen Sie ihn an der Kasse ins Fotofeld ein. Für Sonderformate können Sie ein Angebot anfragen.
 Choose a size and framing in the price table and use the Buy button — at checkout you enter the photo title or number and your delivery address, and pay securely by card. Production starts after payment. For larger sizes, canvas or a personal quote, send a print inquiry instead.|在价格表中选择尺寸与装裱，点击「购买」——结账时填写照片标题或编号与收货地址，安全刷卡付款。付款后开始制作。更大尺寸、画布版或想先咨询报价，可改发印刷询价。|Wählen Sie Format und Rahmung in der Preistabelle und nutzen Sie die Kaufen-Schaltfläche — an der Kasse geben Sie Fototitel oder Bildnummer und Ihre Lieferadresse an und zahlen sicher per Karte. Die Produktion beginnt nach der Zahlung. Für größere Formate, Leinwand oder ein persönliches Angebot senden Sie stattdessen eine Druckanfrage.
 How long does delivery take?|配送需要多久？|Wie lange dauert die Lieferung?
 Production takes about 3–6 business days, EU delivery usually adds 2–5 business days. Shipping is included and you receive a tracking link once your print ships.|制作约需 3–6 个工作日，欧盟配送通常再加 2–5 个工作日。价格含运费，寄出后你会收到物流追踪链接。|Die Produktion dauert etwa 3–6 Werktage, der EU-Versand in der Regel weitere 2–5 Werktage. Der Versand ist inklusive; nach dem Versand erhalten Sie einen Sendungslink.
