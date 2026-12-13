@@ -605,3 +605,19 @@ body:has(.hero) header.nav.solid{background:#1b1b18;color:#fff;border-bottom:1px
     @keyframes hero-parallax{from{transform:translateY(0)}to{transform:translateY(7svh)}}
   }
 }
+
+/* Hero CTA underline + title safe margin (2026-12-13, owner desktop screenshot):
+   .hero-inner is a flex column, so CTA links stretched to the full left
+   column and their border-bottom underline ran onto the photo (photo starts
+   at left:44%, column was gutter + 39%). Underline now hugs the text, the
+   desktop column ends 40px before the photo edge, and the display title is
+   sized so the longest trilingual line (DE "Stille Momente.") keeps a safe
+   margin from the photo at every desktop width. */
+.hero .hero-inner{align-items:flex-start}
+.hero .line-link{align-self:flex-start;width:fit-content;max-width:100%}
+.hero .hero-commerce{align-self:flex-start;max-width:100%}
+.hero h1{max-width:100%}
+@media(min-width:851px){
+  .hero .hero-inner{width:calc(44% - var(--gutter) - 40px)}
+  .hero h1{font-size:clamp(44px,4.8vw,78px);overflow-wrap:anywhere}
+}
