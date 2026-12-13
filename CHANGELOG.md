@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-13 — 首页黑白连贯（owner 追加）
-- 改了什么：有 hero 的页面固定导航滚动后保持黑底白字与 hero 一体（不再变白条）；hero 底部 72px 渐变过渡到正文纸色，移动端 hero 底部留白加大避开渐变区。版本串 bump gallery-bundle.css v6→v7、site-experience.css v5→v6。
+- 改了什么：有 hero 的页面固定导航滚动后保持黑底白字与 hero 一体（不再变白条）；hero 底部 72px 渐变过渡到正文纸色，移动端 hero 底部留白加大避开渐变区；正文区块滚动淡入动效（scroll-timeline，克制无弹跳，reduced-motion 关闭）。版本串 bump gallery-bundle.css v6→v8、site-experience.css v5→v7。
 - 为什么：owner 指首页白导航+黑 hero+白正文断层感、不连贯。
 - 怎么改：两份 CSS 末尾追加定版块，三语共用，无文案变更。
 - 如何验证：CSS 括号平衡；线上版本串与定版块抓取确认；owner 手机真机看首屏与滚动导航（未验证项）。
