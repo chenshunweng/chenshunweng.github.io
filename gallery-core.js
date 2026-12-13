@@ -16,7 +16,7 @@ function buyRow(path,title){
   buy.href='/prints.html?lang='+buyLang+'&buy='+encodeURIComponent(slug)+(hero?'&tier=30x45':'');
   buy.textContent=buyT('Buy print','Druck kaufen','购买作品')+' · '+buyT('from €39','ab 39 €','€39 起');
   buy.setAttribute('aria-label',buy.textContent+' — '+title);
-  row.append(dl,buy);return row;
+  const bundle=document.createElement('a');bundle.className='bundle-link';bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+buyLang;bundle.textContent=buyT('3 for €14.90','3 für 14,90 €','3 张 €14.90')+(hero?buyT(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）'):'');row.append(dl,buy,bundle);return row;
 }
 function addCardBuyRow(card,i){
   if(card.parentElement?.classList.contains('photo-card-wrap'))return;

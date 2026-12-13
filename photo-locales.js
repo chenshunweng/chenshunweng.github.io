@@ -24,7 +24,6 @@ The Tower Above the Wall|墙头楼阁|Der Turm über der Mauer
 Traditional Rooflines|古建檐线|Traditionelle Dachlinien
 Guardians of the Eaves|檐角守护者|Wächter der Dachtraufe
 The Imperial Gate|皇城之门|Das kaiserliche Tor
-A Figure in the Courtyard|庭院中的身影|Eine Gestalt im Innenhof
 The Pagoda Beyond the Trees|树外塔影|Die Pagode hinter den Bäumen
 A Wisteria Canopy|紫藤花荫|Ein Dach aus Blauregen
 Through the Courtyard Door|穿过庭院之门|Durch das Hoftor
@@ -240,11 +239,9 @@ A Valley Below|脚下山谷|Ein Tal zu Füßen
 Among the Standing Stones|立石之间|Zwischen den stehenden Steinen
 Vaulted Light|拱顶之光|Licht unter Gewölben
 Inside the Sanctuary|圣殿之内|Im Heiligtum
-Street in Motion|流动街景|Straße in Bewegung
 A Golden Halo|金色光环|Ein goldener Heiligenschein
 A Distant Spire|远处尖塔|Ein ferner Kirchturm
 A Crown of Stars|星光之冠|Eine Krone aus Sternen
-An Afternoon in the Square|广场午后|Ein Nachmittag auf dem Platz
 The City Below|俯瞰城市|Die Stadt unter uns
 The Evening Tram|晚间电车|Die Abendstraßenbahn
 The Castle on the Hill|山丘上的城堡|Die Burg auf dem Hügel
@@ -381,7 +378,6 @@ An Oxford Street|牛津街巷|Eine Straße in Oxford
 The Gothic Nave|哥特式中殿|Das gotische Kirchenschiff
 The Great Dining Hall|宏伟餐厅|Der große Speisesaal
 A Spire at the Street's End|街道尽头的尖塔|Ein Turm am Straßenende
-The Royal Guard|皇家卫兵|Die königliche Garde
 A Visitor of Wings|有翼来客|Ein gefiederter Besucher
 Buckingham Palace|白金汉宫|Buckingham Palace
 A Classical Facade|古典立面|Eine klassische Fassade
@@ -396,7 +392,6 @@ A Gothic Spire|哥特尖塔|Ein gotischer Turm
 An Ornate Tower|华饰塔楼|Ein verzierter Turm
 Gilded Rooftops|鎏金屋顶|Vergoldete Dächer
 A Street of Facades|立面成街|Eine Straße voller Fassaden
-The Crowded Promenade|熙攘步道|Die belebte Promenade
 A Small Stone Figure|小小石雕|Eine kleine Steinfigur
 Under the Grand Place Sky|大广场的天空下|Unter dem Himmel der Grand Place
 The Octagonal Skylight|八角天窗|Das achteckige Oberlicht

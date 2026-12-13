@@ -56,11 +56,15 @@
     dl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
     const previewLink=actionsEl.querySelector('a[href*="/preview.html"]');
     if(previewLink&&safeUtm())previewLink.href=previewURL(location.pathname);
+    const bundle=document.createElement('a');
+    bundle.className='bundle-link'; bundle.dataset.noLocalize='';
+    bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+lang;
+    bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90')+(hero?(lang==='de'?' (ohne The Long Avenue)':lang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):'');
     if(quote){
       quote.className='feature-button';
-      quote.before(dl,buy);
+      quote.before(dl,buy,bundle);
       actionsEl.append(quote);
-    }else actionsEl.prepend(dl,buy);
+    }else actionsEl.prepend(dl,buy,bundle);
   }
   const relLang=window.CW_MODE?.lang||'en';
   document.querySelectorAll('.related-grid > a[href^="/photo/"]').forEach(a=>{
@@ -73,7 +77,7 @@
     const buy=document.createElement('a');buy.className='buy-btn print-btn';
     buy.href='/prints.html?lang='+relLang+'&buy='+encodeURIComponent(rSlug)+(hero?'&tier=30x45':'');
     buy.textContent=(relLang==='de'?'Druck kaufen':relLang==='zh'?'购买作品':'Buy print')+' · '+(relLang==='de'?'ab 39 €':relLang==='zh'?'€39 起':'from €39');
-    row.append(dl,buy);a.after(row);
+    const bundle=document.createElement('a');bundle.className='bundle-link';bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+relLang;bundle.textContent=(relLang==='de'?'3 für 14,90 €':relLang==='zh'?'3 张 €14.90':'3 for €14.90')+(hero?(relLang==='de'?' (ohne The Long Avenue)':relLang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):'');row.append(dl,buy,bundle);a.after(row);
   });
   const savedGrid=document.querySelector('#savedGrid'), preview=document.querySelector('#printPreview');
   if(!savedGrid&&!preview)return;
@@ -81,7 +85,7 @@
   function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
   function link(text,href,cls='feature-button'){const a=el('a',cls,text);a.href=href;return a;}
   function image(p){const img=el('img');img.src=p.thumb;img.alt=p.title;img.width=p.width;img.height=p.height;img.loading='lazy';return img;}
-  fetch('/artwork-catalog.json?v=1').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
+  fetch('/artwork-catalog.json?v=2').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
     const byPath=new Map(list.map(p=>[p.path,p]));
     if(savedGrid){
       function render(){
@@ -92,7 +96,7 @@
         const sSlug=p.path.split('/').pop().replace(/\.html$/,'');const sHero=sSlug.endsWith('the-long-avenue');
         const sRow=el('div','card-buy-row');sRow.dataset.noLocalize='';
         sRow.append(link((relLang==='de'?'JPEG herunterladen':relLang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(sHero?'€12.90':'€6.90'),(sHero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+relLang+'&client_reference_id='+encodeURIComponent(sSlug),'buy-btn download-btn'),link((relLang==='de'?'Druck kaufen':relLang==='zh'?'购买作品':'Buy print')+' · '+(relLang==='de'?'ab 39 €':relLang==='zh'?'€39 起':'from €39'),'/prints.html?lang='+relLang+'&buy='+encodeURIComponent(sSlug)+(sHero?'&tier=30x45':''),'buy-btn print-btn'));
-        card.append(sRow);savedGrid.append(card);}
+        const sBundle=link((relLang==='de'?'3 für 14,90 €':relLang==='zh'?'3 张 €14.90':'3 for €14.90')+(sHero?(relLang==='de'?' (ohne The Long Avenue)':relLang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):''),'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+relLang,'bundle-link');sRow.append(sBundle);card.append(sRow);savedGrid.append(card);}
       }
       render();document.addEventListener('artwork-saved-change',render);
     }
