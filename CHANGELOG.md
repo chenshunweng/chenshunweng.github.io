@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 — 作品详情直购入口与结账点击统计（本地草稿，待 Loki 检查部署）/ Lulu
+- 改了什么：
+  1. `artwork-features.js` 将 12 张精选作品的 `buySlugs` 映射提到顶层复用；当访客打开任一精选作品详情页（如 `/photo/berlin-berlin-20-the-long-avenue.html`）时，将主按钮升级为直达选购弹窗的 `Buy print / Druck kaufen / 购买作品`（其中 `the-long-avenue` 预选 `tier=30x45` 对应 €79 木框），原 `Request a print quote` 保留为次级 `.feature-button`。
+  2. `analytics.js` 新增 Stripe 结账点击事件（`checkout-click-<slug>`）与 `prints.html` 下单弹窗打开事件（`print-order-open-<slug>`），仅传作品 slug、不传任何个人数据或查询串；`sourceNames` 补充 `reddit`、`nebenan`、`sparkuche`、`kleinanzeigen` 渠道归因。
+  3. 同步更新 `prints.html` 与 `photo/berlin-berlin-20-the-long-avenue.html` 的脚本版本串（`analytics.js?v=3`、`artwork-features.js?v=7`）；其余 11 个精选作品页仍带旧版本串，如全量清缓存可通过 `build_artwork_features.py` 统一刷新。
+- 为什么：1) BIBI 与 Loki 复核指出《The Long Avenue》等精选作品页仍只导流到慢速询价表，会漏掉 Pinterest / 站内浏览的即时购买流量；2) 原 `analytics.js` 只记询价点击、不记 Stripe 结账点击，无法在 GoatCounter 验证「出现结账点击」目标，也漏掉新引流渠道 `utm_source` 归因。
+- 怎么改：基于最新 `master (4533114)` 新建本地分支 `lulu/conversion-and-checkout-tracking`，未修改价格、Stripe 链接或摄影作品展示，未推送远端。
+- 如何验证：`node --check artwork-features.js` 与 `node --check analytics.js` 通过；本地脚本模拟点击/DOM 验证 CTA 替换与结账事件触发；真实线上行为与 GoatCounter 统计待合并部署后验证。
+
 ## 2026-12-12 — 撤回告知修复（草稿，待 Loki 检查部署）/ Chubbi
 - 改了什么：shipping 页「Damage, returns & refunds」段改为「Withdrawal, returns & refunds」14 天无理由撤回告知（退货运费买家承担、退款含标准配送费、破损件重印/退款无需退回），三语词典同步；删除「按需印刷无撤回权 §312g」口径。站内无 ready-to-hang 承诺（仅 Stripe 描述，已另行修正）。
 - 为什么：欧委会指南 §5.11.2：从预设选项选作品/尺寸/框色不构成个性化定制，原无撤回权口径站不住；owner 已批准 14 天撤回、退货运费买家承担。

@@ -16,7 +16,7 @@
   if(optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
   const queue=[];
   let ready=false;
-  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',google:'Google',bing:'Bing','500px':'500px'};
+  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',reddit:'Reddit',nebenan:'nebenan.de',sparkuche:'SparKüche',kleinanzeigen:'Kleinanzeigen',google:'Google',bing:'Bing','500px':'500px'};
   const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   let referrer='';
   if(source&&Object.prototype.hasOwnProperty.call(sourceNames,source))referrer=sourceNames[source];
@@ -43,15 +43,32 @@
       emit('inquiry-fail-'+(kinds.includes(kind)?kind:'other'),'Inquiry failed: '+(kinds.includes(kind)?kind:'other'));
     },
     quoteClick(){emit('quote-click','Print quote click');},
-    licenseClick(){emit('license-click','Licensing click');}
+    licenseClick(){emit('license-click','Licensing click');},
+    checkoutClick(slug){
+      const clean=/^[a-z0-9-]+$/i.test(slug||'')?'-'+slug.toLowerCase():'';
+      emit('checkout-click'+clean,'Stripe checkout click'+clean);
+    },
+    orderOpen(slug){
+      const clean=/^[a-z0-9-]+$/i.test(slug||'')?'-'+slug.toLowerCase():'';
+      emit('print-order-open'+clean,'Print order modal opened'+clean);
+    }
   };
   // Conversion clicks (paths only, no personal data).
   document.addEventListener('click',e=>{
+    const card=e.target.closest?.('.print-card');
+    if(card&&(e.target.closest('.order-trigger')||e.target.tagName==='IMG')){
+      window.portfolioAnalytics?.orderOpen(card.id);
+    }
     const link=e.target.closest?.('a[href]');
     if(!link)return;
     const href=link.getAttribute('href')||'';
     if(href.includes('/contact.html')&&href.includes('type=print'))window.portfolioAnalytics?.quoteClick();
     else if(href.includes('/contact.html')&&href.includes('type=license'))window.portfolioAnalytics?.licenseClick();
+    else if(href.includes('buy.stripe.com')){
+      let ref='';
+      try{ref=new URL(href,location.origin).searchParams.get('client_reference_id')||'';}catch{}
+      window.portfolioAnalytics?.checkoutClick(ref);
+    }
   });
   // Count reached inquiry forms rather than clicks that may be lost during navigation.
   if(location.pathname==='/contact.html'){
