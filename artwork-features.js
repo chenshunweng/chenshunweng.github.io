@@ -1,5 +1,19 @@
 (() => {
   const key='cw-saved-artworks-v1', validPath=p=>typeof p==='string'&&/^\/photo\/[a-z0-9_-]+\.html$/.test(p);
+  const buySlugs={
+    "/photo/coast-coast-28-islands-and-blue-water.html":"islands-and-blue-water",
+    "/photo/autumn-dscf4214-a-passage-of-light.html":"a-passage-of-light",
+    "/photo/night-night-32-the-venetian-blue-hour.html":"the-venetian-blue-hour",
+    "/photo/berlin-berlin-20-the-long-avenue.html":"the-long-avenue",
+    "/photo/coast-coast-10-turquoise-among-the-pines.html":"turquoise-among-the-pines",
+    "/photo/wild-e3d4724eca9c-a-peacock-in-profile.html":"a-peacock-in-profile",
+    "/photo/nature-ee4681ac642c-a-thousand-glimmers.html":"a-thousand-glimmers",
+    "/photo/autumn-dscf4248-rails-into-the-mist.html":"rails-into-the-mist",
+    "/photo/europe-35fc8cb5b503-the-danube-at-blue-hour.html":"the-danube-at-blue-hour",
+    "/photo/gulf-dscf9715-sculpted-by-the-desert.html":"sculpted-by-the-desert",
+    "/photo/berlin-berlin-22-a-pink-horizon.html":"a-pink-horizon",
+    "/photo/china-dscf0904-a-village-aglow.html":"a-village-aglow"
+  };
   let memory=new Set();
   function read(){try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))memory=new Set(data.filter(validPath));}catch{}return memory;}
   function write(){try{localStorage.setItem(key,JSON.stringify([...memory]));}catch{}}
@@ -19,6 +33,22 @@
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-save-artwork]');if(b){e.preventDefault();e.stopPropagation();toggle(b.dataset.saveArtwork);}});
   addEventListener('storage',e=>{if(e.key===key){sync();document.dispatchEvent(new Event('artwork-saved-change'));}});
   sync();
+  const slug=buySlugs[location.pathname];
+  const actionsEl=slug&&document.querySelector('.artwork-actions');
+  if(actionsEl){
+    const quote=actionsEl.querySelector('a[href*="/contact.html"][href*="type=print"]');
+    const lang=window.CW_MODE?.lang||'en';
+    const buy=document.createElement('a');
+    buy.className='button';
+    buy.dataset.noLocalize='';
+    buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
+    buy.href='/prints.html?lang='+lang+'&buy='+slug+(slug==='the-long-avenue'?'&tier=30x45':'');
+    if(quote){
+      quote.className='feature-button';
+      quote.before(buy);
+      actionsEl.append(quote);
+    }else actionsEl.prepend(buy);
+  }
   const savedGrid=document.querySelector('#savedGrid'), preview=document.querySelector('#printPreview');
   if(!savedGrid&&!preview)return;
   const status=document.querySelector('#featureStatus');
@@ -55,20 +85,6 @@
       const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
       const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
       const tiers={'30x45':{w:30,h:45,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
-      const buySlugs = {
-  "/photo/coast-coast-28-islands-and-blue-water.html": "islands-and-blue-water",
-  "/photo/autumn-dscf4214-a-passage-of-light.html": "a-passage-of-light",
-  "/photo/night-night-32-the-venetian-blue-hour.html": "the-venetian-blue-hour",
-  "/photo/berlin-berlin-20-the-long-avenue.html": "the-long-avenue",
-  "/photo/coast-coast-10-turquoise-among-the-pines.html": "turquoise-among-the-pines",
-  "/photo/wild-e3d4724eca9c-a-peacock-in-profile.html": "a-peacock-in-profile",
-  "/photo/nature-ee4681ac642c-a-thousand-glimmers.html": "a-thousand-glimmers",
-  "/photo/autumn-dscf4248-rails-into-the-mist.html": "rails-into-the-mist",
-  "/photo/europe-35fc8cb5b503-the-danube-at-blue-hour.html": "the-danube-at-blue-hour",
-  "/photo/gulf-dscf9715-sculpted-by-the-desert.html": "sculpted-by-the-desert",
-  "/photo/berlin-berlin-22-a-pink-horizon.html": "a-pink-horizon",
-  "/photo/china-dscf0904-a-village-aglow.html": "a-village-aglow"
-};
       const buy = document.createElement('a');
       buy.className='button';
       buy.dataset.noLocalize='';
