@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — Hero 分隔线滚动压图修复（owner 批准）
+- 改了什么：桌面 hero-bottom 全宽发丝线改为只到左栏宽（::before，止于照片左边缘前 40px，与标题安全距一致）；滚动视差 7svh→4svh；≤850px 手机流式布局关闭视差，照片不再漂移压住下方文案/作品名。版本串 bump gallery-bundle.css→v11（首页+14 系列页）、site-experience.css→v10（德/中首页+根目录引用页）。
+- 为什么：桌面复查发现向下滚动较深时视差把照片下移越过全宽分隔线，线短暂横过照片下部水面；静止首屏无此问题。
+- 怎么改：两份 CSS 末尾追加同一定版块（en 走 gallery-bundle、de/zh 走 site-experience），基于最新 master 6cbd48f，无在开 PR；克隆触发执行风险检查，改走 GitHub API 文本编辑，未处理克隆内容。
+- 如何验证：CSS 括号平衡；几何核算分隔线右端恒在照片左缘前 40px（851/1024/1440/1920px）；合并后线上抓取 CSS 确认新定版块与版本串。未验证：真机滚动手感（owner 刷新确认）。
+
 ## 2026-12-13 — Hero CTA 下划线压图 + 标题贴图修复（owner 桌面截图）
 - 改了什么：CTA 下划线只随文字宽度（align-self:flex-start + width:fit-content），不再被 flex column 拉满左栏伸到照片上；桌面左栏宽度改为 calc(44% - gutter - 40px)，与照片左边缘留 40px 安全距；标题字号 clamp(44px,4.8vw,78px)，三语最长标题（德语 Stille Momente.）不溢出不贴图。版本串 bump gallery-bundle.css v9→v10（首页）、site-experience.css v7→v9（德/中首页）。
 - 为什么：owner 桌面截图指出 CTA 横线覆盖照片、标题字体马上溢出贴图边；上线前未做桌面视觉复查。

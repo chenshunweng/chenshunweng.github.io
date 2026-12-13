@@ -621,3 +621,22 @@ body:has(.hero) header.nav.solid{background:#1b1b18;color:#fff;border-bottom:1px
   .hero .hero-inner{width:calc(44% - var(--gutter) - 40px)}
   .hero h1{font-size:clamp(44px,4.8vw,78px);overflow-wrap:anywhere}
 }
+
+/* Hero divider vs parallax (2026-12-13, owner approved fix): the full-width
+   hero-bottom hairline sat ~12px below the photo, so the 7svh scroll
+   parallax pushed the photo across the line. Desktop rule now ends with
+   the left copy column (40px before the photo edge at left:44%), parallax
+   eases to 4svh, and mobile flow disables parallax so the photo cannot
+   drift over the copy/meta stacked below it. */
+@media(min-width:851px){
+  .hero-bottom{border-top:0}
+  .hero-bottom::before{content:'';position:absolute;top:0;left:0;width:calc(44vw - var(--gutter) - 40px);border-top:1px solid #ffffff55}
+}
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:scroll()){
+    @keyframes hero-parallax{from{transform:translateY(0)}to{transform:translateY(4svh)}}
+  }
+}
+@media(max-width:850px){
+  #heroPhotos{animation:none}
+}
