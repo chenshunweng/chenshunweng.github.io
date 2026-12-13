@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — Hero CTA 下划线压图 + 标题贴图修复（owner 桌面截图）
+- 改了什么：CTA 下划线只随文字宽度（align-self:flex-start + width:fit-content），不再被 flex column 拉满左栏伸到照片上；桌面左栏宽度改为 calc(44% - gutter - 40px)，与照片左边缘留 40px 安全距；标题字号 clamp(44px,4.8vw,78px)，三语最长标题（德语 Stille Momente.）不溢出不贴图。版本串 bump gallery-bundle.css v9→v10（首页）、site-experience.css v7→v9（德/中首页）。
+- 为什么：owner 桌面截图指出 CTA 横线覆盖照片、标题字体马上溢出贴图边；上线前未做桌面视觉复查。
+- 怎么改：两份 CSS 末尾追加同一定版块，基于最新 master 55b9d8a；克隆触发执行风险检查，改走 GitHub API 文本编辑推送，未处理克隆内容。
+- 如何验证：几何核算 851/1024/1440/1920px 四档桌面宽度左栏右缘与照片左缘间距恒为 40px、标题估算宽小于栏宽；CSS 括号平衡；合并后线上抓取 CSS 确认新定版块与版本串。未验证：截图自检（克隆内容风险检查禁止本地渲染，owner 刷新桌面+手机确认）。
+
 ## 2026-12-13 — Hero 动效重做（owner 同意本批，frontend-design）
 - 设计计划：色彩只用站内墨黑 #1b1b18 与纸色 #f5f4f0；字体沿用现有衬线大标题，逐行揭示如排版落纸；布局不动；原则是一个编排好的时刻——动效由照片本身承担，其余保持安静，不做模板式到处淡入。
 - 改了什么：删 72px 渐变叠化带，hero 改纯墨黑底，黑白过渡靠照片边缘、hero-bottom 发丝线与下一节纸色留白（移动端 hero 底部留白 84px→28px）；hero 照片 22 秒缓慢推镜（scale 1→1.07）；滚动轻视差（scroll-timeline，100svh 内下移 7svh，不支持的浏览器静止）；文案逐行揭示（eyebrow→标题→说明→链接→作品名，clip-path+上移，间隔 0.12–0.66s）。全部动效仅在 prefers-reduced-motion:no-preference 下启用。版本串 bump gallery-bundle.css v8→v9、site-experience.css v7→v8。
