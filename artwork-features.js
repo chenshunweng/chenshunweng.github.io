@@ -48,13 +48,18 @@
     buy.dataset.noLocalize='';
     buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
     buy.href='/prints.html?lang='+lang+'&buy='+slug+(slug==='the-long-avenue'?'&tier=30x45':'')+safeUtm();
+    const dl=document.createElement('a');
+    dl.className='button'; dl.dataset.noLocalize='';
+    const hero=slug==='the-long-avenue';
+    dl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?'€12.90':'€6.90');
+    dl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
     const previewLink=actionsEl.querySelector('a[href*="/preview.html"]');
     if(previewLink&&safeUtm())previewLink.href=previewURL(location.pathname);
     if(quote){
       quote.className='feature-button';
-      quote.before(buy);
+      quote.before(dl,buy);
       actionsEl.append(quote);
-    }else actionsEl.prepend(buy);
+    }else actionsEl.prepend(dl,buy);
   }
   const savedGrid=document.querySelector('#savedGrid'), preview=document.querySelector('#printPreview');
   if(!savedGrid&&!preview)return;
@@ -95,7 +100,7 @@
       const buy = document.createElement('a');
       buy.className='button';
       buy.dataset.noLocalize='';
-      quote.before(buy);
+      quote.before(dl,buy);
       const initialTier=new URLSearchParams(location.search).get('tier');
       if(Object.hasOwn(tiers,initialTier))size.value=initialTier;
       function render(){

@@ -70,16 +70,28 @@
     dialog.showModal();
   }
   for(const card of cards) {
+    const hero = card.id === 'the-long-avenue';
+    const dl = document.createElement('a');
+    dl.className = 'button download-trigger';
+    const dlUrl = new URL(hero ? 'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07' : 'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08');
+    dlUrl.searchParams.set('locale', lang);
+    dlUrl.searchParams.set('client_reference_id', card.id);
+    dl.href = dlUrl.href;
+    dl.textContent = t('Download JPEG','JPEG herunterladen','下载 JPEG') + ' · ' + (hero ? '€12.90' : '€6.90');
+    dl.setAttribute('aria-label',dl.textContent+' — '+card.querySelector('h3').textContent);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'button order-trigger';
     btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
     btn.setAttribute('aria-haspopup','dialog');
     btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
     btn.onclick = () => openOrder(card);
+    const row = document.createElement('div');
+    row.className = 'card-buy-row';
+    row.append(dl, btn);
     const quote = card.querySelector('a[href*="contact.html"]');
     quote.className = 'feature-button';
     card.querySelector('.feature-actions').append(quote);
-    card.querySelector('.feature-actions').before(btn);
+    card.querySelector('.feature-actions').before(row);
     card.querySelector('img').onclick = () => btn.click();
   }
   const params = new URLSearchParams(location.search);
