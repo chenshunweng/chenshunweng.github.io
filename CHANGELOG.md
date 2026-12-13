@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — DIG-01 JPEG 数字下载上线（owner 批准，Loki token 耗尽由 Chubbi 接手部署）
+- 改了什么：prints.html 价格表下方新增 JPEG 下载小节（三按钮：The Long Avenue €12.90 / 单张 €6.90 / 三张 €14.90 不含主推，长边 3000px 个人使用）；shipping.html 新增「Digital downloads (JPEG)」条款节（24h 邮件交付、7 天链接、个人授权、§356 Abs.5 撤回权消灭、损坏免费重发、§19 口径）；site-locales.js 同步三语词典并 bump prints/shipping 的 `site-locales.js?v=12`。3 条 Stripe 链接为 Chubbi 连接器直建（buy.stripe.com/4gMaEX4xTgavczpfmEbjW07、cNi9ATe8tf6rarh6Q8bjW08、8x2aEXe8t1fB8j95M4bjW09）。
+- 为什么：Projekt-25 DIG-01 验证值得小试，owner 定版全图可卖、主推溢价保护 €79 木框锚点。
+- 怎么改：基于最新 master 11f89f6，攒批 PR 合并。
+- 如何验证：合并后线上核 prints/shipping 三语与 3 链接可达。
+
 ## 2026-12-13 — 修复跨页归因与事件 referrer（采纳 BIBI 复核）/ Lulu
 - 改了什么：
   1. `artwork-features.js` 新增允许列表 `allowedSources` 与 `safeUtm()`，在作品详情页直购按钮、`Frame preview` 跳转链接及 `preview.html` 返回选购链接中保留允许的 `utm_source`（仅限白名单渠道值，忽略其他参数）。
