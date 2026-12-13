@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 全站每张照片双入口：下载 JPEG + 购买作品（owner 要求全站）
+- 改了什么：14 个系列页全部 406 张照片卡下方、灯箱内、406 个作品详情页（含相关作品）与收藏页，每张都有并排等宽双按钮「Download JPEG · €6.90（The Long Avenue €12.90）」直达对应 Stripe 链接（带 locale 与 client_reference_id 作品 slug）与「Buy print · from €39」跳 prints 并自动打开该作品购买弹窗（print-order.js 新增按 artwork-catalog 通用开弹窗，不再限精选 12 张）。三语文案随站语言切换，手机端等宽并排。
+- 为什么：owner 指出精选 12 张不够，要求全站每张照片下面都有下载和购买。
+- 怎么改：gallery-core/gallery-enhancements 源文件与 gallery-bundle 同步（卡片包一层 wrap 放双按钮行、灯箱 caption 加双按钮）、artwork-features.js 放开全部作品页并覆盖相关/收藏、print-order.js 通用弹窗；CSS 双按钮行样式；bump gallery-bundle.js?v=5、gallery-bundle.css?v=4、artwork-features.js?v=10、artwork-features.css?v=2、print-order.js?v=4（系列页/首页/406 作品页/prints/preview/saved 等）。基于最新 master 5916b40 攒批 PR 合并。
+- 如何验证：node --check 五脚本；合并后线上抽查多个系列页、作品页、灯箱与 prints 通用弹窗链接。
+
 ## 2026-12-13 — 每张作品卡双入口：下载 JPEG + 购买作品（owner 改逻辑）
 - 改了什么：prints.html 每张精选卡下方并排两个按钮「Download JPEG · €6.90（The Long Avenue €12.90）」直达对应 Stripe 链接（带 locale 与 client_reference_id 作品 slug）与「Buy print · from €39」打开现有购买弹窗；作品详情页（artwork-features.js 精选 12 张）同样并排下载与购买按钮。三语文案随站语言切换，手机端两按钮等宽并排。弹窗 Finish 不加电子版。
 - 为什么：owner 手机实测弹窗里找不到电子版，指出太复杂不符合逻辑，要求每张照片下面直接有下载和购买两个入口。

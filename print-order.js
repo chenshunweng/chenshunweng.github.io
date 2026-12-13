@@ -32,7 +32,8 @@
     url.searchParams.set('client_reference_id', active.id);
     pay.href = url.href;
     pay.textContent = t('Checkout','Zur Kasse','前往结账') + ' · ' + variant.price;
-    const preview = new URL(active.querySelector('a[href*="preview.html"]').href);
+    const previewLink = active.querySelector?.('a[href*="preview.html"]');
+    const preview = new URL(previewLink ? previewLink.href : '/preview.html?art=' + encodeURIComponent('/photo/' + active.id + '.html'), location.href);
     preview.searchParams.set('lang',lang);preview.searchParams.set('tier',variant.size.replace(' × ','x').split(' ')[0]);
     el('orderPreview').href = preview.href;
     el('orderPreview').hidden = !variant.framed;
@@ -64,6 +65,17 @@
     photo.src = card.querySelector('img').src;
     photo.alt = title.textContent;
     code.value = card.dataset.title;
+    openDialog(tier);
+  }
+  function openOrderData(data,tier) {
+    active = {id:data.slug};
+    title.textContent = data.title;
+    photo.src = data.thumb || data.src;
+    photo.alt = data.title;
+    code.value = data.title;
+    openDialog(tier);
+  }
+  function openDialog(tier) {
     copy.textContent = copyText;
     frame.value = tier ? 'wood' : 'plain';
     formats(['30x45','40x50','50x70'].indexOf(tier));
@@ -97,4 +109,10 @@
   const params = new URLSearchParams(location.search);
   const selected = cards.find(c => c.id === params.get('buy'));
   if(selected) openOrder(selected,params.get('tier'));
+  else if(params.get('buy')) {
+    fetch('/artwork-catalog.json?v=1').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+      const work=list.find(w=>w.path==='/photo/'+params.get('buy')+'.html');
+      if(work) openOrderData({slug:params.get('buy'),title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
+    }).catch(()=>{});
+  }
 })();

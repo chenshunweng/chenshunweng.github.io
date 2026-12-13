@@ -38,7 +38,8 @@
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-save-artwork]');if(b){e.preventDefault();e.stopPropagation();toggle(b.dataset.saveArtwork);}});
   addEventListener('storage',e=>{if(e.key===key){sync();document.dispatchEvent(new Event('artwork-saved-change'));}});
   sync();
-  const slug=buySlugs[location.pathname];
+  const pageSlug=validPath(location.pathname)?location.pathname.split('/').pop().replace(/\.html$/,''):null;
+  const slug=buySlugs[location.pathname]||pageSlug;
   const actionsEl=slug&&document.querySelector('.artwork-actions');
   if(actionsEl){
     const quote=actionsEl.querySelector('a[href*="/contact.html"][href*="type=print"]');
@@ -61,6 +62,19 @@
       actionsEl.append(quote);
     }else actionsEl.prepend(dl,buy);
   }
+  const relLang=window.CW_MODE?.lang||'en';
+  document.querySelectorAll('.related-grid > a[href^="/photo/"]').forEach(a=>{
+    const rSlug=a.getAttribute('href').split('/').pop().replace(/\.html$/,'');
+    const hero=rSlug.endsWith('the-long-avenue');
+    const row=document.createElement('div');row.className='card-buy-row';row.dataset.noLocalize='';
+    const dl=document.createElement('a');dl.className='buy-btn download-btn';
+    dl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+relLang+'&client_reference_id='+encodeURIComponent(rSlug);
+    dl.textContent=(relLang==='de'?'JPEG herunterladen':relLang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?'€12.90':'€6.90');
+    const buy=document.createElement('a');buy.className='buy-btn print-btn';
+    buy.href='/prints.html?lang='+relLang+'&buy='+encodeURIComponent(rSlug)+(hero?'&tier=30x45':'');
+    buy.textContent=(relLang==='de'?'Druck kaufen':relLang==='zh'?'购买作品':'Buy print')+' · '+(relLang==='de'?'ab 39 €':relLang==='zh'?'€39 起':'from €39');
+    row.append(dl,buy);a.after(row);
+  });
   const savedGrid=document.querySelector('#savedGrid'), preview=document.querySelector('#printPreview');
   if(!savedGrid&&!preview)return;
   const status=document.querySelector('#featureStatus');
@@ -74,7 +88,11 @@
         savedGrid.replaceChildren();const saved=[...read()].map(p=>byPath.get(p)).filter(Boolean);
         status.textContent=saved.length?saved.length+' saved artwork'+(saved.length===1?'':'s'):'Your collection is empty.';
         document.querySelector('#savedEmpty').hidden=Boolean(saved.length);
-        for(const p of saved){const card=el('article','saved-card');const a=link('',p.path,'');a.append(image(p),el('h3','',p.title));card.append(a,el('p','',p.location||p.collection));const actions=el('div','feature-actions');actions.append(link('Frame preview',previewURL(p.path)),saveButton(p.path));card.append(actions);savedGrid.append(card);}
+        for(const p of saved){const card=el('article','saved-card');const a=link('',p.path,'');a.append(image(p),el('h3','',p.title));card.append(a,el('p','',p.location||p.collection));const actions=el('div','feature-actions');actions.append(link('Frame preview',previewURL(p.path)),saveButton(p.path));card.append(actions);
+        const sSlug=p.path.split('/').pop().replace(/\.html$/,'');const sHero=sSlug.endsWith('the-long-avenue');
+        const sRow=el('div','card-buy-row');sRow.dataset.noLocalize='';
+        sRow.append(link((relLang==='de'?'JPEG herunterladen':relLang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(sHero?'€12.90':'€6.90'),(sHero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+relLang+'&client_reference_id='+encodeURIComponent(sSlug),'buy-btn download-btn'),link((relLang==='de'?'Druck kaufen':relLang==='zh'?'购买作品':'Buy print')+' · '+(relLang==='de'?'ab 39 €':relLang==='zh'?'€39 起':'from €39'),'/prints.html?lang='+relLang+'&buy='+encodeURIComponent(sSlug)+(sHero?'&tier=30x45':''),'buy-btn print-btn'));
+        card.append(sRow);savedGrid.append(card);}
       }
       render();document.addEventListener('artwork-saved-change',render);
     }
