@@ -124,6 +124,9 @@
         originalOpen(index,trigger);
         p.src=full;
         window.portfolioAnalytics?.photo(p,project);
+        const buyActions=buyRow(photoLink(project.id,p),p.title);
+        buyActions.classList.add('lightbox-buy-row');
+        $('#lightboxCaption').append(buyActions);
         const actions=document.createElement('div');
         actions.className='photo-inquiry-actions';
         const artwork=document.createElement('a');
