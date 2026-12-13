@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — prints 页删通用单张按钮 + 交付文案补齐（owner 同意本批）
+- 改了什么：prints.html JPEG 小节删通用「Buy JPEG — 1 photo €6.90」按钮（无 slug、单张结账已去标题字段，无法识别买哪张），只留主推 €12.90 与三张包 €14.90 入口；单张改为引导句「在任意作品页点 Download 购买」（作品页按钮带 client_reference_id slug）。说明文案补约 2000×3000px/长边 3000px/推荐至 20×30cm、付款后 24 小时内邮件发链接、链接 7 天有效；填标题只约束三张包。site-locales.js 三语词典同步，prints bump site-locales.js?v=13。
+- 为什么：通用按钮履约盲区——买家可付款但卖家不知买哪张；页面文案与单张免填标题的实际流程对不上，交付窗口/有效期/像素规格缺失。
+- 怎么改：基于最新 master 7d57995，攒批 PR 合并。
+- 如何验证：node --check site-locales.js；合并后线上核 prints 无通用 €6.90 直达链接、主推/三张包按钮在、三语文案切换。
+
 ## 2026-12-13 — 删除 5 张肖像权高风险作品 + 三张包入口（owner 拍板，两批合并）
 - 改了什么：删除 An Afternoon in the Square、Street in Motion、The Crowded Promenade、The Royal Guard、A Figure in the Courtyard 共 5 张作品，全站不可见不可售：作品页删除，系列页卡片与 JSON-LD、volume 数据、artwork-catalog、相关作品引用、photo-locales 词条、sitemap 同步清除，作品计数 406→401（china 43→42、europe 52→50、britain 18→17、brussels 15→14）。同时每张照片 Download 按钮下方加小字三张包入口「3 for €14.90 / 3 für 14,90 € / 3 张 €14.90」直达三张包 Stripe 链接（系列卡、灯箱、作品详情、相关作品、收藏页、prints 精选卡），The Long Avenue 处注明不含主推。
 - 为什么：肖像权审计 5 张前景人物突出、面孔可识别、无授权记录，owner 拍板直接删、不出现在站里；owner 实测三张包没有购买提示，要求入口可见。
