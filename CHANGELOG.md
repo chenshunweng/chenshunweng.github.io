@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 — 修复跨页归因与事件 referrer（采纳 BIBI 复核）/ Lulu
+- 改了什么：
+  1. `artwork-features.js` 新增允许列表 `allowedSources` 与 `safeUtm()`，在作品详情页直购按钮、`Frame preview` 跳转链接及 `preview.html` 返回选购链接中保留允许的 `utm_source`（仅限白名单渠道值，忽略其他参数）。
+  2. `analytics.js` 将白名单内的 `utm_source` 存入会话级 `sessionStorage`（`cw-utm-source`），并在 `emit()` 中保留解析后的 `referrer`（渠道名或外站 origin），使 `checkout-click-<slug>`、`print-order-open-<slug>` 等事件均可按渠道归因，不传完整 URL 或表单数据。
+  3. 更新 `prints.html`、`preview.html` 与 `photo/berlin-berlin-20-the-long-avenue.html` 脚本版本串至 `analytics.js?v=4`、`artwork-features.js?v=8`。
+- 为什么：BIBI 01:31 独立复核指出直购 CTA 丢失入口 UTM，且 `emit()` 原先显式清空 `referrer: ''` 导致无法按渠道统计结账点击。
+- 怎么改：基于最新 `master (7c91284)` 修改并测试通过后推送上线（可随时回滚至 `backup/pre-lulu-20261213-4533114`）。
+- 如何验证：`node --check` 与本地 Node 模拟测试（含白名单保留、非法 `utm_source` 过滤、跨页 `sessionStorage` 会话归因与 `emit` referrer）通过；上线后 `curl` 验证正式站文件生效。
+
 ## 2026-12-13 — 作品详情直购入口与结账点击统计（owner 授权合并上线）/ Lulu
 - 改了什么：
   1. `artwork-features.js` 将 12 张精选作品的 `buySlugs` 映射提到顶层复用；当访客打开任一精选作品详情页（如 `/photo/berlin-berlin-20-the-long-avenue.html`）时，将主按钮升级为直达选购弹窗的 `Buy print / Druck kaufen / 购买作品`（其中 `the-long-avenue` 预选 `tier=30x45` 对应 €79 木框），原 `Request a print quote` 保留为次级 `.feature-button`。

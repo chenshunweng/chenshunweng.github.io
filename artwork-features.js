@@ -1,5 +1,10 @@
 (() => {
   const key='cw-saved-artworks-v1', validPath=p=>typeof p==='string'&&/^\/photo\/[a-z0-9_-]+\.html$/.test(p);
+  const allowedSources=new Set(['instagram','ig','pinterest','xiaohongshu','rednote','wechat','weixin','facebook','linkedin','reddit','nebenan','sparkuche','kleinanzeigen','google','bing','500px']);
+  function safeUtm(){
+    const s=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+    return s&&allowedSources.has(s)?'&utm_source='+encodeURIComponent(s):'';
+  }
   const buySlugs={
     "/photo/coast-coast-28-islands-and-blue-water.html":"islands-and-blue-water",
     "/photo/autumn-dscf4214-a-passage-of-light.html":"a-passage-of-light",
@@ -17,7 +22,7 @@
   let memory=new Set();
   function read(){try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))memory=new Set(data.filter(validPath));}catch{}return memory;}
   function write(){try{localStorage.setItem(key,JSON.stringify([...memory]));}catch{}}
-  const previewURL=path=>'/preview.html?lang='+(window.CW_MODE?.lang||'en')+'&art='+encodeURIComponent(path);
+  const previewURL=path=>'/preview.html?lang='+(window.CW_MODE?.lang||'en')+'&art='+encodeURIComponent(path)+safeUtm();
   function toggle(path){if(!validPath(path))return;read();if(memory.has(path))memory.delete(path);else memory.add(path);write();sync();document.dispatchEvent(new Event('artwork-saved-change'));}
   function sync(){
     const saved=read();
@@ -42,7 +47,9 @@
     buy.className='button';
     buy.dataset.noLocalize='';
     buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
-    buy.href='/prints.html?lang='+lang+'&buy='+slug+(slug==='the-long-avenue'?'&tier=30x45':'');
+    buy.href='/prints.html?lang='+lang+'&buy='+slug+(slug==='the-long-avenue'?'&tier=30x45':'')+safeUtm();
+    const previewLink=actionsEl.querySelector('a[href*="/preview.html"]');
+    if(previewLink&&safeUtm())previewLink.href=previewURL(location.pathname);
     if(quote){
       quote.className='feature-button';
       quote.before(buy);
@@ -121,7 +128,7 @@
         buy.hidden=!slug;
         buy.style.display=slug?'inline-flex':'none';
         buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
-        if(slug)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value;
+        if(slug)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value+safeUtm();
         else buy.removeAttribute('href');
         quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
         status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';

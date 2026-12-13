@@ -17,15 +17,25 @@
   const queue=[];
   let ready=false;
   const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',reddit:'Reddit',nebenan:'nebenan.de',sparkuche:'SparKüche',kleinanzeigen:'Kleinanzeigen',google:'Google',bing:'Bing','500px':'500px'};
+  const sourceKey='cw-utm-source';
   const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
-  let referrer='';
-  if(source&&Object.prototype.hasOwnProperty.call(sourceNames,source))referrer=sourceNames[source];
-  else if(document.referrer){try{const r=new URL(document.referrer);if(r.origin!==location.origin&&['http:','https:'].includes(r.protocol))referrer=r.origin;}catch{}}
+  let channel='';
+  if(source&&Object.prototype.hasOwnProperty.call(sourceNames,source)){
+    channel=sourceNames[source];
+    try{sessionStorage.setItem(sourceKey,source);}catch{}
+  }else{
+    try{
+      const saved=sessionStorage.getItem(sourceKey);
+      if(saved&&Object.prototype.hasOwnProperty.call(sourceNames,saved))channel=sourceNames[saved];
+    }catch{}
+  }
+  let referrer=channel;
+  if(!referrer&&document.referrer){try{const r=new URL(document.referrer);if(r.origin!==location.origin&&['http:','https:'].includes(r.protocol))referrer=r.origin;}catch{}}
   // Never include query strings, free-form input, full referrer URLs or email addresses.
   window.goatcounter={no_onload:true,path:()=>location.pathname==='/index.html'?'/':location.pathname,referrer};
   function count(data){try{window.goatcounter.count(data);}catch{}}
   function emit(path,title){
-    const data={path,title,event:true,referrer:''};
+    const data={path,title,event:true,referrer};
     if(ready)count(data);else if(queue.length<40)queue.push(data);
   }
   window.portfolioAnalytics={
