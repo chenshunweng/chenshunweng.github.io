@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 首页黑白连贯（owner 追加）
+- 改了什么：有 hero 的页面固定导航滚动后保持黑底白字与 hero 一体（不再变白条）；hero 底部 72px 渐变过渡到正文纸色，移动端 hero 底部留白加大避开渐变区。版本串 bump gallery-bundle.css v6→v7、site-experience.css v5→v6。
+- 为什么：owner 指首页白导航+黑 hero+白正文断层感、不连贯。
+- 怎么改：两份 CSS 末尾追加定版块，三语共用，无文案变更。
+- 如何验证：CSS 括号平衡；线上版本串与定版块抓取确认；owner 手机真机看首屏与滚动导航（未验证项）。
+
 ## 2026-12-13 — 手机端 hero/导航重叠修复（owner 同意本批）
 - 改了什么：gallery-bundle.css 与 site-experience.css 末尾加移动端流式布局定版块（≤850px hero 改 flex 纵向流：图→文案→作品名依次排布，hero-inner/hero-bottom 取消绝对定位，eyebrow margin-top 归零；≤650px hero 与系列页顶部留白加 172px 下限，适配两行导航；长德语标题 overflow-wrap）。版本串 bump：gallery-bundle.css v5→v6（15 页）、site-experience.css v2/v4→v5（全站引用页）。
 - 为什么：owner 手机截图（德语版）hero 文案与作品名/地点重叠、导航第二行压 hero 图、图与标题区脱节成大黑块。根因是 2026-12-11 hero 防重叠守卫在 site-experience.css 未限定桌面端，与移动端流式布局冲突；顶部留白依赖 JS 实测的 --site-header-height，测小了就压图。

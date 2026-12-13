@@ -558,3 +558,13 @@ html[lang=zh-Hans] .project-head h1 {font-size:clamp(34px,10vw,76px)}
   .project-mode .project{padding-top:max(calc(var(--site-header-height,150px) + 16px),172px)}
   .intro h1,.project-head h1{overflow-wrap:anywhere}
 }
+
+/* Home black/white continuity (2026-12-13, owner): white nav + black hero +
+   white body read as three disconnected bands. On hero pages the fixed nav
+   stays dark (matching the hero) even in its scrolled/solid state, and the
+   hero fades into the paper body at its bottom edge instead of a hard cut. */
+body:has(.hero) header.nav.solid{background:#1b1b18;color:#fff;border-bottom:1px solid #ffffff22}
+.hero{background:linear-gradient(180deg,#1b1b18 calc(100% - 72px),var(--paper,#f5f4f0) 100%)}
+@media(max-width:850px){
+  .hero{padding-bottom:84px}
+}
