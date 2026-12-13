@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 肖像权高风险作品删除（owner 拍板）
+- 改了什么：删除 5 张肖像权高风险作品全站不可见——An Afternoon in the Square、Street in Motion（Europe）、The Crowded Promenade（Brussels）、The Royal Guard（Britain）、A Figure in the Courtyard（China）：删作品页、系列页卡片与 JSON-LD、volume 数据、artwork-catalog（406→401）、photo-locales 词条、其他作品页相关推荐引用、sitemap 条目（430→425）；系列计数同步（Europe 52→50、China 43→42、Brussels 15→14、Britain 18→17、总计 406→401）；bump gallery-bundle.js?v=6、artwork-features.js?v=11、print-order.js?v=5、photo-locales.js?v=2 及 volume/catalog 内部版本串。
+- 为什么：肖像权审计（KunstUrhG §22/23）判定 5 张前景人物突出、面孔可识别且无授权记录，owner 决定直接删除、不出现在站里。
+- 怎么改：基于最新 master 8068eb4，攒批 PR 合并。
+- 如何验证：合并后线上核 5 个作品 URL 返回 404、系列页与 catalog 不再含该 5 张、计数为 401。
+
 ## 2026-12-13 — 全站每张照片双入口：下载 JPEG + 购买作品（owner 要求全站）
 - 改了什么：14 个系列页全部 406 张照片卡下方、灯箱内、406 个作品详情页（含相关作品）与收藏页，每张都有并排等宽双按钮「Download JPEG · €6.90（The Long Avenue €12.90）」直达对应 Stripe 链接（带 locale 与 client_reference_id 作品 slug）与「Buy print · from €39」跳 prints 并自动打开该作品购买弹窗（print-order.js 新增按 artwork-catalog 通用开弹窗，不再限精选 12 张）。三语文案随站语言切换，手机端等宽并排。
 - 为什么：owner 指出精选 12 张不够，要求全站每张照片下面都有下载和购买。

@@ -81,7 +81,7 @@
   function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
   function link(text,href,cls='feature-button'){const a=el('a',cls,text);a.href=href;return a;}
   function image(p){const img=el('img');img.src=p.thumb;img.alt=p.title;img.width=p.width;img.height=p.height;img.loading='lazy';return img;}
-  fetch('/artwork-catalog.json?v=1').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
+  fetch('/artwork-catalog.json?v=2').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
     const byPath=new Map(list.map(p=>[p.path,p]));
     if(savedGrid){
       function render(){

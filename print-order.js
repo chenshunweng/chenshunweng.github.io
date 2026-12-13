@@ -110,7 +110,7 @@
   const selected = cards.find(c => c.id === params.get('buy'));
   if(selected) openOrder(selected,params.get('tier'));
   else if(params.get('buy')) {
-    fetch('/artwork-catalog.json?v=1').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+    fetch('/artwork-catalog.json?v=2').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
       const work=list.find(w=>w.path==='/photo/'+params.get('buy')+'.html');
       if(work) openOrderData({slug:params.get('buy'),title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
     }).catch(()=>{});

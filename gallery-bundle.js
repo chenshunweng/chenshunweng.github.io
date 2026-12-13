@@ -47,7 +47,7 @@ window.ARCHIVE_VOLUMES=[{"id":"china","title":"China in Frames","subtitle":"Trav
 window.PHOTO_VOLUMES=window.PHOTO_VOLUMES||{};window.PHOTO_ADDITIONS=window.PHOTO_ADDITIONS||{};
 const additions=["nature", "coast", "night", "wild", "europe", "berlin"];
 function loadPhotoScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load photographs'));document.head.appendChild(s);});}
-window.loadVolume=async function(id){if(window.PHOTO_VOLUMES[id]&&(!additions.includes(id)||window.PHOTO_ADDITIONS[id]))return [...window.PHOTO_VOLUMES[id],...(window.PHOTO_ADDITIONS[id]||[])];if(!window.ARCHIVE_VOLUMES.some(v=>v.id===id))throw new Error('Unknown collection');await Promise.all([loadPhotoScript('volume-'+id+'.js?v=20261129-captions'),...(additions.includes(id)?[loadPhotoScript('volume-'+id+'-additions.js?v=20261129-captions')]:[])]);return [...window.PHOTO_VOLUMES[id],...(window.PHOTO_ADDITIONS[id]||[])];};
+window.loadVolume=async function(id){if(window.PHOTO_VOLUMES[id]&&(!additions.includes(id)||window.PHOTO_ADDITIONS[id]))return [...window.PHOTO_VOLUMES[id],...(window.PHOTO_ADDITIONS[id]||[])];if(!window.ARCHIVE_VOLUMES.some(v=>v.id===id))throw new Error('Unknown collection');await Promise.all([loadPhotoScript('volume-'+id+'.js?v=20261213-del5'),...(additions.includes(id)?[loadPhotoScript('volume-'+id+'-additions.js?v=20261129-captions')]:[])]);return [...window.PHOTO_VOLUMES[id],...(window.PHOTO_ADDITIONS[id]||[])];};
 
 ;
 const $=s=>document.querySelector(s),volumes=window.ARCHIVE_VOLUMES||[],params=new URLSearchParams(location.search),legacy=location.hash.slice(1),id=document.body.dataset.collection||params.get('collection')||(volumes.some(v=>v.id===legacy)?legacy:null);let photos=[],lightIndex=0,project=volumes.find(v=>v.id===id),lastFocus=null;
@@ -370,7 +370,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
   function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
   function link(text,href,cls='feature-button'){const a=el('a',cls,text);a.href=href;return a;}
   function image(p){const img=el('img');img.src=p.thumb;img.alt=p.title;img.width=p.width;img.height=p.height;img.loading='lazy';return img;}
-  fetch('/artwork-catalog.json?v=1').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
+  fetch('/artwork-catalog.json?v=2').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
     const byPath=new Map(list.map(p=>[p.path,p]));
     if(savedGrid){
       function render(){
