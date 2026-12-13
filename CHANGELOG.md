@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-13 — Hero 动效重做（owner 同意本批，frontend-design）
+- 设计计划：色彩只用站内墨黑 #1b1b18 与纸色 #f5f4f0；字体沿用现有衬线大标题，逐行揭示如排版落纸；布局不动；原则是一个编排好的时刻——动效由照片本身承担，其余保持安静，不做模板式到处淡入。
+- 改了什么：删 72px 渐变叠化带，hero 改纯墨黑底，黑白过渡靠照片边缘、hero-bottom 发丝线与下一节纸色留白（移动端 hero 底部留白 84px→28px）；hero 照片 22 秒缓慢推镜（scale 1→1.07）；滚动轻视差（scroll-timeline，100svh 内下移 7svh，不支持的浏览器静止）；文案逐行揭示（eyebrow→标题→说明→链接→作品名，clip-path+上移，间隔 0.12–0.66s）。全部动效仅在 prefers-reduced-motion:no-preference 下启用。版本串 bump gallery-bundle.css v8→v9、site-experience.css v7→v8。
+- 为什么：owner 指上一版只是生硬叠化，要求按 frontend-design 技能优化 UI 与动画。
+- 怎么改：两份 CSS 末尾追加同一定版块以源顺序胜出，三语共用，无文案变更；基于最新 master fbc8947。
+- 如何验证：CSS 括号平衡；合并后线上抓取首页确认 v9 与 hero-push 定版块；owner 手机真机看推镜/揭示/视差手感（未验证项）。
+
 ## 2026-12-13 — 首页黑白连贯（owner 追加）
 - 改了什么：有 hero 的页面固定导航滚动后保持黑底白字与 hero 一体（不再变白条）；hero 底部 72px 渐变过渡到正文纸色，移动端 hero 底部留白加大避开渐变区；正文区块滚动淡入动效（scroll-timeline，克制无弹跳，reduced-motion 关闭）。版本串 bump gallery-bundle.css v6→v8、site-experience.css v5→v7。
 - 为什么：owner 指首页白导航+黑 hero+白正文断层感、不连贯。
