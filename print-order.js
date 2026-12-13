@@ -99,7 +99,11 @@
     btn.onclick = () => openOrder(card);
     const row = document.createElement('div');
     row.className = 'card-buy-row';
-    row.append(dl, btn);
+    const bundle = document.createElement('a');
+    bundle.className = 'bundle-link';
+    bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
+    bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
+    row.append(dl, btn, bundle);
     const quote = card.querySelector('a[href*="contact.html"]');
     quote.className = 'feature-button';
     card.querySelector('.feature-actions').append(quote);
@@ -110,7 +114,7 @@
   const selected = cards.find(c => c.id === params.get('buy'));
   if(selected) openOrder(selected,params.get('tier'));
   else if(params.get('buy')) {
-    fetch('/artwork-catalog.json?v=1').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+    fetch('/artwork-catalog.json?v=2').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
       const work=list.find(w=>w.path==='/photo/'+params.get('buy')+'.html');
       if(work) openOrderData({slug:params.get('buy'),title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
     }).catch(()=>{});

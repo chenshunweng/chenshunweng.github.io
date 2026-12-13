@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 删除 5 张肖像权高风险作品 + 三张包入口（owner 拍板，两批合并）
+- 改了什么：删除 An Afternoon in the Square、Street in Motion、The Crowded Promenade、The Royal Guard、A Figure in the Courtyard 共 5 张作品，全站不可见不可售：作品页删除，系列页卡片与 JSON-LD、volume 数据、artwork-catalog、相关作品引用、photo-locales 词条、sitemap 同步清除，作品计数 406→401（china 43→42、europe 52→50、britain 18→17、brussels 15→14）。同时每张照片 Download 按钮下方加小字三张包入口「3 for €14.90 / 3 für 14,90 € / 3 张 €14.90」直达三张包 Stripe 链接（系列卡、灯箱、作品详情、相关作品、收藏页、prints 精选卡），The Long Avenue 处注明不含主推。
+- 为什么：肖像权审计 5 张前景人物突出、面孔可识别、无授权记录，owner 拍板直接删、不出现在站里；owner 实测三张包没有购买提示，要求入口可见。
+- 怎么改：基于最新 master 8068eb4 一次攒批；gallery-bundle/gallery-core buyRow、artwork-features、print-order 加 bundle-link 小字行与 CSS；bump gallery-bundle.js?v=6、gallery-bundle.css?v=5、artwork-features.js?v=11、artwork-features.css?v=3、print-order.js?v=5、gallery-core.js?v=4、photo-locales.js?v=2、archive-data/volume 数据版本串与 artwork-catalog?v=2，防混版。
+- 如何验证：node --check 全部改动脚本；全仓 grep 5 张 slug/标题零残留，catalog 与 sitemap 均为 401；合并后线上验证 5 张作品页 404、系列页无此卡、三张包小字链接可达。
+
 ## 2026-12-13 — 全站每张照片双入口：下载 JPEG + 购买作品（owner 要求全站）
 - 改了什么：14 个系列页全部 406 张照片卡下方、灯箱内、406 个作品详情页（含相关作品）与收藏页，每张都有并排等宽双按钮「Download JPEG · €6.90（The Long Avenue €12.90）」直达对应 Stripe 链接（带 locale 与 client_reference_id 作品 slug）与「Buy print · from €39」跳 prints 并自动打开该作品购买弹窗（print-order.js 新增按 artwork-catalog 通用开弹窗，不再限精选 12 张）。三语文案随站语言切换，手机端等宽并排。
 - 为什么：owner 指出精选 12 张不够，要求全站每张照片下面都有下载和购买。
