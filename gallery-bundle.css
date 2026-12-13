@@ -578,3 +578,30 @@ body:has(.hero) header.nav.solid{background:#1b1b18;color:#fff;border-bottom:1px
     @keyframes home-section-fade{from{opacity:.25;transform:translateY(16px)}to{opacity:1;transform:none}}
   }
 }
+
+/* Hero motion redo (2026-12-13, owner + frontend-design): replace the stiff
+   72px gradient dissolve with one orchestrated moment built from the
+   subject itself - the photograph. Slow push-in on the active hero photo,
+   gentle scroll parallax, copy lines revealing in sequence. Black/white
+   transition is carried by the photo edge, the hairline hero-bottom rule
+   and paper whitespace of the next section, not a gradient band.
+   Design plan: colour = existing ink #1b1b18 / paper #f5f4f0 only;
+   type = existing serif display, lines revealed as set; layout unchanged;
+   principle = motion answers the photograph, everything else stays quiet. */
+.hero{background:#1b1b18}
+@media(max-width:850px){.hero{padding-bottom:28px}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-photo.active{animation:hero-push 22s cubic-bezier(.22,.61,.21,1) both}
+  @keyframes hero-push{from{transform:scale(1.001)}to{transform:scale(1.07)}}
+  .hero-inner .eyebrow,.hero h1,.hero-inner>p:not(.eyebrow),.hero-inner .line-link,.hero-inner .hero-commerce,.hero-bottom{animation:hero-line 1.1s cubic-bezier(.22,.61,.21,1) both}
+  .hero h1{animation-delay:.12s}
+  .hero-inner>p:not(.eyebrow){animation-delay:.3s}
+  .hero-inner .line-link{animation-delay:.44s}
+  .hero-inner .hero-commerce{animation-delay:.54s}
+  .hero-bottom{animation-delay:.66s}
+  @keyframes hero-line{from{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
+  @supports(animation-timeline:scroll()){
+    #heroPhotos{animation:hero-parallax linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+    @keyframes hero-parallax{from{transform:translateY(0)}to{transform:translateY(7svh)}}
+  }
+}
