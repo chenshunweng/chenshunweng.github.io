@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 每张作品卡双入口：下载 JPEG + 购买作品（owner 改逻辑）
+- 改了什么：prints.html 每张精选卡下方并排两个按钮「Download JPEG · €6.90（The Long Avenue €12.90）」直达对应 Stripe 链接（带 locale 与 client_reference_id 作品 slug）与「Buy print · from €39」打开现有购买弹窗；作品详情页（artwork-features.js 精选 12 张）同样并排下载与购买按钮。三语文案随站语言切换，手机端两按钮等宽并排。弹窗 Finish 不加电子版。
+- 为什么：owner 手机实测弹窗里找不到电子版，指出太复杂不符合逻辑，要求每张照片下面直接有下载和购买两个入口。
+- 怎么改：print-order.js 生成双按钮行、artwork-features.js 详情页加下载按钮、prints.html 双按钮样式；bump print-order.js?v=3、artwork-features.js?v=9（prints/preview/主推详情页）。基于最新 master 3ff1b88 攒批 PR 合并。
+- 如何验证：node --check 两脚本；合并后线上核 prints 卡片双按钮与链接、详情页按钮。
+
 ## 2026-12-13 — DIG-01 JPEG 数字下载上线（owner 批准，Loki token 耗尽由 Chubbi 接手部署）
 - 改了什么：prints.html 价格表下方新增 JPEG 下载小节（三按钮：The Long Avenue €12.90 / 单张 €6.90 / 三张 €14.90 不含主推，长边 3000px 个人使用）；shipping.html 新增「Digital downloads (JPEG)」条款节（24h 邮件交付、7 天链接、个人授权、§356 Abs.5 撤回权消灭、损坏免费重发、§19 口径）；site-locales.js 同步三语词典并 bump prints/shipping 的 `site-locales.js?v=12`。3 条 Stripe 链接为 Chubbi 连接器直建（buy.stripe.com/4gMaEX4xTgavczpfmEbjW07、cNi9ATe8tf6rarh6Q8bjW08、8x2aEXe8t1fB8j95M4bjW09）。
 - 为什么：Projekt-25 DIG-01 验证值得小试，owner 定版全图可卖、主推溢价保护 €79 木框锚点。
