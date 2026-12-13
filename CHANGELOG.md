@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — 手机端 hero/导航重叠修复（owner 同意本批）
+- 改了什么：gallery-bundle.css 与 site-experience.css 末尾加移动端流式布局定版块（≤850px hero 改 flex 纵向流：图→文案→作品名依次排布，hero-inner/hero-bottom 取消绝对定位，eyebrow margin-top 归零；≤650px hero 与系列页顶部留白加 172px 下限，适配两行导航；长德语标题 overflow-wrap）。版本串 bump：gallery-bundle.css v5→v6（15 页）、site-experience.css v2/v4→v5（全站引用页）。
+- 为什么：owner 手机截图（德语版）hero 文案与作品名/地点重叠、导航第二行压 hero 图、图与标题区脱节成大黑块。根因是 2026-12-11 hero 防重叠守卫在 site-experience.css 未限定桌面端，与移动端流式布局冲突；顶部留白依赖 JS 实测的 --site-header-height，测小了就压图。
+- 怎么改：不删旧规则，末尾定版块以源顺序胜出（与既有补丁式 CSS 一致）；三语共用同一套规则，无文案变更。
+- 如何验证：CSS 括号平衡与规则存在性文本校验；线上抓取首页/系列页确认新版本串与定版块生效；owner 手机真机复查德语版首屏（未验证项：真机手感与滚动时导航 solid 切换）。
+
 ## 2026-12-13 — prints 页删通用单张按钮 + 交付文案补齐（owner 同意本批）
 - 改了什么：prints.html JPEG 小节删通用「Buy JPEG — 1 photo €6.90」按钮（无 slug、单张结账已去标题字段，无法识别买哪张），只留主推 €12.90 与三张包 €14.90 入口；单张改为引导句「在任意作品页点 Download 购买」（作品页按钮带 client_reference_id slug）。说明文案补约 2000×3000px/长边 3000px/推荐至 20×30cm、付款后 24 小时内邮件发链接、链接 7 天有效；填标题只约束三张包。site-locales.js 三语词典同步，prints bump site-locales.js?v=13。
 - 为什么：通用按钮履约盲区——买家可付款但卖家不知买哪张；页面文案与单张免填标题的实际流程对不上，交付窗口/有效期/像素规格缺失。

@@ -535,3 +535,26 @@ html[lang=zh-Hans] .project-head h1 {font-size:clamp(34px,10vw,76px)}
 .photo-row>.photo-card-wrap:only-child .photo-card img{max-height:75svh;width:auto;max-width:100%;margin-inline:auto}
 
 .card-buy-row{flex-wrap:wrap}.bundle-link{flex:1 1 100%;text-align:center;font:500 11px/1.4 var(--sans,Inter,Arial,sans-serif);letter-spacing:.04em;color:var(--muted,#77756f);text-decoration:underline;text-underline-offset:3px;padding:2px 0 4px}.bundle-link:hover,.bundle-link:focus-visible{color:#8a735c}.lightbox-buy-row .bundle-link{color:#ffffffcc}.artwork-actions .bundle-link{flex:1 1 100%}
+
+/* Mobile hero flow fix (2026-12-13): owner screenshots (DE, phone) showed
+   hero copy overlapping hero-bottom and the two-row nav over the hero image.
+   Root cause: the 2026-12-11 hero overlap guard set .hero-inner top/margin
+   without a desktop scope in site-experience.css, fighting the mobile
+   flex-column flow. Definitive mobile flow below wins by source order:
+   photo, copy, meta stacked; header clearance has a floor for the
+   two-row mobile nav so an under-measured --site-header-height cannot
+   pull content under the fixed header. */
+@media(max-width:850px){
+  .hero{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;overflow:visible;padding:calc(var(--site-header-height,150px) + 16px) var(--gutter) 20px;gap:20px}
+  #heroPhotos{position:relative;inset:auto;order:1;width:100%;height:auto;aspect-ratio:3/2;flex:none}
+  .hero-inner{position:relative;inset:auto;order:2;width:100%;max-width:640px}
+  .hero .hero-inner .eyebrow{margin-top:0}
+  .hero-bottom{position:relative;inset:auto;order:3;flex-wrap:wrap}
+  .hero h1{font-size:clamp(44px,12vw,64px);line-height:.98;overflow-wrap:anywhere}
+  .project-mode .project{padding-top:calc(var(--site-header-height,150px) + 16px)}
+}
+@media(max-width:650px){
+  .hero{padding-top:max(calc(var(--site-header-height,150px) + 16px),172px)}
+  .project-mode .project{padding-top:max(calc(var(--site-header-height,150px) + 16px),172px)}
+  .intro h1,.project-head h1{overflow-wrap:anywhere}
+}
