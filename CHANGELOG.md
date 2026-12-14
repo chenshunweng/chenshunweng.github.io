@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — 法务页地址更换（待撤回确认后合并，尚未上线）
+
+- 改了什么：impressum.html 与 widerruf.html 的服务提供者地址由 Adressgeber c/o 地址换为用户确认的私人地址（柏林，地址本身只写在法务页正文，不进本记录）；impressum.html 的 site-locales.js 引用由 v7 对齐至现行 v16（widerruf.html 已为 v16），防新 HTML 配缓存旧词典的混版。
+- 为什么：用户确认改用私人地址作法务页地址；本 PR 先备好，待撤回确认后再合并，合并前线上仍为旧 c/o 地址。
+- 怎么改：基于最新 master f64255a（#36 六张包、#38 Widerruf 均已合并）、无在开 PR；全仓文本搜索旧地址关键词（编号/Adressgeber/街道/邮编/城市），仅 impressum.html、widerruf.html 两处正文命中，privacy/shipping/licensing/contact/copyright/prints/首页三语/site-locales.js 等均无命中。地址块为 data-no-localize，site-locales.js 词典无旧地址词条、无需改词典；CHANGELOG 历史条目中的旧地址为当时记录，保留不改。本仓之外的 wedding-3d-print、sparkueche 两仓法务页不在本 PR 范围。
+- 如何验证：断言两文件旧地址关键词零残留、新地址各出现一次、版本串为 v16；合并后线上抓取 impressum/widerruf 核对并等 Pages 缓存沉降，owner 手机刷新确认。
+
 ## 2026-12-14 — Widerrufsbelehrung 独立页（owner 批准）
 
 - 改了什么：新建 widerruf.html（完整 Widerrufsbelehrung + Muster-Widerrufsformular，三空填现行口径：Adressgeber c/o 地址取自 Impressum、公开邮箱、§19 Kleinunternehmer；含 §356 Abs. 5 数字下载消灭条款）；shipping.html 撤回段改为摘要+链接 widerruf 页（删旧简版全文避免冲突，损坏重印/退款保留，数字下载段不变），页脚加 Widerruf 链接；site-locales.js 新增全部新文案中/德词条，shipping/widerruf/prints 引用 bump 至 v16（与六张包 #36 三方合并后词典为新版本）；sitemap 加入 widerruf 页。
