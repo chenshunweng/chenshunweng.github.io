@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — JPEG 六张包 €27.90 上架（owner 批准「六张也上」）
+- 改了什么：prints 页 JPEG 区新增六张包 €27.90 档位与购买按钮（Stripe https://buy.stripe.com/fZudR98O90bx7f57UcbjW0a），文案与词典中/德同步，site-locales.js 版本串 v14→v15（prints 页引用）。
+- 为什么/定价分析：阶梯单价单张 €6.90、三张 €4.97/张、六张 €4.65/张，量增价降合理且不蚕食主推 €12.90；€27.90 为 soren 方案价，owner 未另定价按此执行。Stripe 自定义字段上限 3 个，六张包结账用 3 字段每填 2 个标题（不含 The Long Avenue），24h 邮件附件、§356、§19 文案与三档一致。不自购。
+- 怎么改：基于最新 master 8608c34、无在开 PR（Widerruf 并行未开 PR，本批只动 prints.html/site-locales.js/CHANGELOG.md 防覆盖）；Stripe 建产品/价格/支付链接后 GitHub API 文本编辑。
+- 如何验证：断言六张按钮与链接在位、词典三语条目齐、版本串已 bump；合并后线上抓取核对。未验证：本地无浏览器截图，owner 手机刷新 prints 页确认按钮排布。
+
 ## 2026-12-14 — 首页/prints 加载瘦身（紧急，续 Loki 系列页内联）
 
 - 改了什么：index/de/zh/prints 把同步外链 `site-mode.js` 内联（与 v4 逐字一致，文件保留）；英文首页去掉 `site-locales.js`+`photo-locales.js`（翻译引擎英文不读词典，DE/ZH 与子页保留）。
