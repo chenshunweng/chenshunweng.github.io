@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — 反向统一技术栈：DE/ZH 首页切 bundle（owner 批准）
+- 改了什么：de/index.html 与 zh/index.html 改引用与 EN 首页及 14 合集页相同的 bundle 栈（gallery-bundle.css?v=11 + gallery-bundle.js?v=7，site-mode v4 / site-locales v7 / photo-locales v2 / site-experience.js v5 不变），删除 14KB 页内内联样式与 responsive-gallery/gallery-enhancements/artwork-features/site-experience 四文件及 archive-data/gallery-core/gallery-enhancements/analytics/artwork-features 五脚本引用（旧文件保留不删，可回滚）。补齐 hero-commerce 变现行（译文取 site-locales 词典既有条目：Kunstdrucke ab €39 / Bildlizenzierung；艺术微喷 €39 起 / 图片授权）。修 DE/ZH 合集计数过期（5 张已删作品未扣：China 43→42、Europe 52→50、Britain 18→17、Brussels 15→14，合计 406→401 与 EN 一致）。
+- 为什么：G1 盘点证据 EN bundle 是超集主栈（独有 23 选择器含 lightbox 变现动作/移动菜单，DE/ZH 四文件+内联为子集），DE/ZH 首页是落后孤例；owner 批准反向统一，之后修复只改一套，不在错误基础上继续。
+- 怎么改：基于最新 master 47dcbd5，无在开 PR；GitHub API 文本编辑。只动 DE/ZH 首页，不动 EN/401 作品页/14 合集页；价格与 Stripe 链接不变。
+- 如何验证：断言三语引用集一致、旧引用零残留、计数合计 401、hero-commerce 三语在位；bundle 移动端 hero 规则核查（top 规则仅 min-width:851px，≤850px hero-inner relative/inset auto，无 PR #33 前的优先级重叠）；合并后线上抓取核对。未验证：本地无浏览器截图，owner 手机刷新 DE/ZH 首页确认首屏。
+
 ## 2026-12-14 — UI 分析师第一批：hero 重叠 + 语言 URL 权威（owner 批准）
 - 改了什么：①移动端 hero 重叠修复（建议 1.1 方案 A）：site-experience.css 移动块与 de/zh 内联样式的 .hero-inner 提升为 .hero .hero-inner 并显式 top/bottom:auto，压过此前同名高优先级 top 规则（12-13 修复因选择器优先级 0,1,0 < 0,2,0 从未生效，DE/ZH 手机重叠约 145px）。②语言偏好不覆盖 URL（建议 1.3）：site-mode.js 以 URL 为唯一权威，根路径保存偏好只跳转 /de/ 或 /zh/（保留 query/hash），不再把 / 渲染成中文/德语而 canonical 声明英文；无语言目录的子页面保留保存偏好。版本串 site-experience.css v10→v11、site-mode.js v3→v4（三语首页）。
 - 为什么：UI 分析师 2026-12-14 审计 P0/P1，owner 批准第一批。
