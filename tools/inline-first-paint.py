@@ -4,16 +4,20 @@ import re
 root = Path(__file__).resolve().parents[1]
 def read(name):
     return (root/name).read_text()
-for page in [*sorted(p.name for p in root.glob('collection-*.html'))]:
+for page in ['index.html','de/index.html','zh/index.html','prints.html', *sorted(p.name for p in root.glob('collection-*.html'))]:
     html = read(page)
     if 'gallery-bundle.css' not in html and page != 'prints.html':
         continue
     sheets = ['business.css','artwork-features.css','site-experience.css'] if page == 'prints.html' else ['gallery-bundle.css']
+    if page in ('index.html','de/index.html','zh/index.html') and 'data-inline="/gallery-bundle.css"' not in html:
+        sheets = []
     for name in ['site-mode.js', *sheets]:
         src = read(name)
         if name == 'business.css':
             fonts = read('fonts-v2/fonts.css').replace('url(', 'url(/fonts-v2/')
             src = src.replace("@import url('/fonts-v2/fonts.css');", fonts)
+        if name == 'site-mode.js' and not page.startswith('collection-'):
+            src = '/* inlined v4 2026-12-14 perf; keep in sync with /site-mode.js */\n' + src
         tag = 'script' if name.endswith('.js') else 'style'
         assert '</'+tag not in src.lower()
         url = '/' + re.escape(name)

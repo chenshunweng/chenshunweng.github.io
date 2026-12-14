@@ -1,6 +1,13 @@
 (() => {
   const mode=window.CW_MODE;
   if(!mode)return;
+  // The lean English home has no translation dictionaries.
+  if (/^\/(index\.html)?$/.test(location.pathname) && ['de','zh'].includes(mode.lang) && !window.CW_LOCALES) {
+    const target=new URL(location.href);
+    target.pathname='/'+mode.lang+'/';
+    location.replace(target.href);
+    return;
+  }
   const lang=mode.lang, zh=lang==='zh', de=lang==='de';
   const dict=new Map();
   if(lang!=='en')for(const row of [window.CW_LOCALES,window.CW_PHOTO_LOCALES].filter(Boolean).join('\n').trim().split('\n')){
@@ -94,7 +101,7 @@
     language.value=lang;
     language.addEventListener('change',()=>{
       const url=new URL(location.href);
-      if(/^\/(de|zh)\/?$/.test(url.pathname))url.pathname='/';
+      if(/^\/((de|zh)\/?|index\.html)?$/.test(url.pathname))url.pathname=language.value==='en'?'/':'/'+language.value+'/';
       url.searchParams.set('lang',language.value);
       // Restore the closest visible card, even when translated captions change height.
       const cards=[...document.querySelectorAll('.photo-card,.editorial-card')];
