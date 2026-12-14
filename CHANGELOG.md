@@ -2,10 +2,16 @@
 
 ## 2026-12-14 — Widerrufsbelehrung 独立页（owner 批准）
 
-- 改了什么：新建 widerruf.html（完整 Widerrufsbelehrung + Muster-Widerrufsformular，三空填现行口径：Adressgeber c/o 地址取自 Impressum、公开邮箱、§19 Kleinunternehmer；含 §356 Abs. 5 数字下载消灭条款）；shipping.html 撤回段改为摘要+链接 widerruf 页（删旧简版全文避免冲突，损坏重印/退款保留，数字下载段不变），页脚加 Widerruf 链接；site-locales.js 新增全部新文案中/德词条，shipping/widerruf 引用 bump v14→v15；sitemap 加入 widerruf 页。
+- 改了什么：新建 widerruf.html（完整 Widerrufsbelehrung + Muster-Widerrufsformular，三空填现行口径：Adressgeber c/o 地址取自 Impressum、公开邮箱、§19 Kleinunternehmer；含 §356 Abs. 5 数字下载消灭条款）；shipping.html 撤回段改为摘要+链接 widerruf 页（删旧简版全文避免冲突，损坏重印/退款保留，数字下载段不变），页脚加 Widerruf 链接；site-locales.js 新增全部新文案中/德词条，shipping/widerruf/prints 引用 bump 至 v16（与六张包 #36 三方合并后词典为新版本）；sitemap 加入 widerruf 页。
 - 为什么：soren 执行卡第 0 件，线上此前无完整 Belehrung（widerruf 页 404、shipping 只有简版段），法务完整性补齐。
 - 怎么改：基于最新 master 8608c34、无在开 PR，GitHub API 攒批推送开 PR，法务页待 owner 合并批准。
 - 如何验证：断言 widerruf 页三空/表格/§356 在位、shipping 链接与版本串、词典新词条齐全、sitemap 含新页；手机视口靠 business.css 既有 .wrap/.form 流式布局（与 impressum 同构），本地无浏览器截图，合并后 owner 手机刷新确认。
+
+## 2026-12-14 — JPEG 六张包 €27.90 上架（owner 批准「六张也上」）
+- 改了什么：prints 页 JPEG 区新增六张包 €27.90 档位与购买按钮（Stripe https://buy.stripe.com/fZudR98O90bx7f57UcbjW0a），文案与词典中/德同步，site-locales.js 版本串 v14→v15（prints 页引用）。
+- 为什么/定价分析：阶梯单价单张 €6.90、三张 €4.97/张、六张 €4.65/张，量增价降合理且不蚕食主推 €12.90；€27.90 为 soren 方案价，owner 未另定价按此执行。Stripe 自定义字段上限 3 个，六张包结账用 3 字段每填 2 个标题（不含 The Long Avenue），24h 邮件附件、§356、§19 文案与三档一致。不自购。
+- 怎么改：基于最新 master 8608c34、无在开 PR（Widerruf 并行未开 PR，本批只动 prints.html/site-locales.js/CHANGELOG.md 防覆盖）；Stripe 建产品/价格/支付链接后 GitHub API 文本编辑。
+- 如何验证：断言六张按钮与链接在位、词典三语条目齐、版本串已 bump；合并后线上抓取核对。未验证：本地无浏览器截图，owner 手机刷新 prints 页确认按钮排布。
 
 ## 2026-12-14 — 首页/prints 加载瘦身（紧急，续 Loki 系列页内联）
 
