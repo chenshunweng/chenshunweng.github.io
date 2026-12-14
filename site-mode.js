@@ -7,7 +7,17 @@
   const pathLang = /^\/(zh|de)(?:\/|$)/.exec(location.pathname)?.[1];
   const valid = value => ['en','de','zh'].includes(value);
   const requested = params.get('lang');
-  const lang = pathLang || (valid(requested) ? requested : (valid(read('cw-language')) ? read('cw-language') : 'en'));
+  // URL is the only authority for page language (canonical/hreflang match).
+  // A saved preference never re-languages the current page; on the root
+  // path only, it redirects once to that language's directory.
+  if (!pathLang && !valid(requested) && location.pathname === '/') {
+    const saved = read('cw-language');
+    if (valid(saved) && saved !== 'en') { location.replace('/' + saved + '/' + location.search + location.hash); return; }
+  }
+  // Subpages without a language directory keep the saved preference;
+  // only the root (which has /de/ and /zh/ twins) is URL-strict.
+  const lang = pathLang || (valid(requested) ? requested
+    : (location.pathname === '/' ? 'en' : (valid(read('cw-language')) ? read('cw-language') : 'en')));
   if (valid(requested) || pathLang) write('cw-language',lang);
   root.lang = lang === 'zh' ? 'zh-Hans' : lang;
   root.dataset.language = lang;
