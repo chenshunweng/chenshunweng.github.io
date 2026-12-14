@@ -253,7 +253,7 @@ function extractHtml(html) {
       const selfClose = VOID.has(name) || /\/>$/.test(tok);
       const skip = SKIP_TAGS.has(name) || 'data-no-localize' in attrs || (attrs.class || '').split(/\s+/).includes('site-preferences')
         || (name === 'a' && 'lang' in attrs); // language-name links are intentionally in their own language
-      if (name === 'script' && attrs.src) scripts.push(attrs.src);
+      if (name === 'script' && (attrs.src || attrs['data-inline'])) scripts.push(attrs.src || attrs['data-inline']);
       const inSkip = skipped();
       if (!inSkip) {
         for (const a of ['placeholder', 'aria-label', 'title', 'alt']) {
