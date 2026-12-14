@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — UI 分析师第一批：hero 重叠 + 语言 URL 权威（owner 批准）
+- 改了什么：①移动端 hero 重叠修复（建议 1.1 方案 A）：site-experience.css 移动块与 de/zh 内联样式的 .hero-inner 提升为 .hero .hero-inner 并显式 top/bottom:auto，压过此前同名高优先级 top 规则（12-13 修复因选择器优先级 0,1,0 < 0,2,0 从未生效，DE/ZH 手机重叠约 145px）。②语言偏好不覆盖 URL（建议 1.3）：site-mode.js 以 URL 为唯一权威，根路径保存偏好只跳转 /de/ 或 /zh/（保留 query/hash），不再把 / 渲染成中文/德语而 canonical 声明英文；无语言目录的子页面保留保存偏好。版本串 site-experience.css v10→v11、site-mode.js v3→v4（三语首页）。
+- 为什么：UI 分析师 2026-12-14 审计 P0/P1，owner 批准第一批。
+- 怎么改：基于最新 master f93f475，无在开 PR；GitHub API 文本编辑。SparKüche 与技术栈统一按 owner 决定不做。
+- 如何验证：site-mode 逻辑 stub 9 例全过（根路径三态/三语目录/子页面偏好/utm 保留）；CSS 级联核算新选择器 0,2,0 与 top 规则同级且源顺序在后、top/bottom auto；分析师已浏览器注入实测重叠消失（658<678）。未验证：本地无浏览器截图，合并后线上抓取核对版本串，owner 手机刷新 DE/ZH 首页确认。
+
 ## 2026-12-14 — GoatCounter 自测排除（owner 批准）
 - 改了什么：analytics.js 与 gallery-bundle.js 内统计块统一 opt-out：访问带 ?selftest=1 或 utm_source=selftest 时写入 localStorage 标记（gc-opt-out 及三站旧键 cw-analytics-optout/sparkueche-analytics-optout/gc-optout，同域共享），当次访问与此后页面/事件（checkout-click 等）均不发送；?selftest=0 清除恢复。隐私页开关同步写全部键。版本串 bump：gallery-bundle.js v6→v7（首页+14 系列页）、analytics.js→v5（顶层页+de/zh）。
 - 为什么：自测占流量至少 34%（2026-12-13 Linux+Chrome 45/133），真实访客拆不开。
