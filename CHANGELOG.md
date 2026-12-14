@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — Widerrufsbelehrung 独立页（owner 批准）
+
+- 改了什么：新建 widerruf.html（完整 Widerrufsbelehrung + Muster-Widerrufsformular，三空填现行口径：Adressgeber c/o 地址取自 Impressum、公开邮箱、§19 Kleinunternehmer；含 §356 Abs. 5 数字下载消灭条款）；shipping.html 撤回段改为摘要+链接 widerruf 页（删旧简版全文避免冲突，损坏重印/退款保留，数字下载段不变），页脚加 Widerruf 链接；site-locales.js 新增全部新文案中/德词条，shipping/widerruf 引用 bump v14→v15；sitemap 加入 widerruf 页。
+- 为什么：soren 执行卡第 0 件，线上此前无完整 Belehrung（widerruf 页 404、shipping 只有简版段），法务完整性补齐。
+- 怎么改：基于最新 master 8608c34、无在开 PR，GitHub API 攒批推送开 PR，法务页待 owner 合并批准。
+- 如何验证：断言 widerruf 页三空/表格/§356 在位、shipping 链接与版本串、词典新词条齐全、sitemap 含新页；手机视口靠 business.css 既有 .wrap/.form 流式布局（与 impressum 同构），本地无浏览器截图，合并后 owner 手机刷新确认。
+
 ## 2026-12-14 — 首页/prints 加载瘦身（紧急，续 Loki 系列页内联）
 
 - 改了什么：index/de/zh/prints 把同步外链 `site-mode.js` 内联（与 v4 逐字一致，文件保留）；英文首页去掉 `site-locales.js`+`photo-locales.js`（翻译引擎英文不读词典，DE/ZH 与子页保留）。
