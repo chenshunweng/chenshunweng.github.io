@@ -283,16 +283,28 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
 ;
 /* Privacy-conscious, non-blocking portfolio analytics. */
 (() => {
-  const optKey='cw-analytics-optout';
+  const optKeys=['gc-opt-out','cw-analytics-optout','sparkueche-analytics-optout','gc-optout'];
   const button=document.querySelector('#analyticsPreference');
   const status=document.querySelector('#analyticsPreferenceStatus');
-  function optedOut(){try{return localStorage.getItem(optKey)==='1';}catch{return false;}}
+  // Self-test opt-out: ?selftest=1 or utm_source=selftest marks this browser
+  // (all legacy keys, shared same-origin across the three sites) and the
+  // current visit is not counted either. ?selftest=0 clears the mark.
+  (function(){
+    try{
+      const q=new URLSearchParams(location.search);
+      if(q.get('selftest')==='1'||(q.get('utm_source')||'').toLowerCase()==='selftest')
+        optKeys.forEach(k=>localStorage.setItem(k,'1'));
+      else if(q.get('selftest')==='0')
+        optKeys.forEach(k=>localStorage.removeItem(k));
+    }catch{}
+  })();
+  function optedOut(){try{return optKeys.some(k=>localStorage.getItem(k)==='1');}catch{return false;}}
   function preference(){
     if(button)button.textContent=optedOut()?'Enable optional statistics':'Disable optional statistics';
     if(status)status.textContent=optedOut()?'Optional statistics are disabled in this browser.':'Optional statistics are enabled unless your browser requests otherwise.';
   }
   if(button){preference();button.addEventListener('click',()=>{
-    try{localStorage.setItem(optKey,optedOut()?'0':'1');location.reload();}
+    try{const v=optedOut()?'0':'1';optKeys.forEach(k=>localStorage.setItem(k,v));location.reload();}
     catch{if(status)status.textContent='Your browser does not permit saving this preference.';}
   });}
   if(!['www.chenshunweng.com','chenshunweng.com','chenshunweng.github.io'].includes(location.hostname))return;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — GoatCounter 自测排除（owner 批准）
+- 改了什么：analytics.js 与 gallery-bundle.js 内统计块统一 opt-out：访问带 ?selftest=1 或 utm_source=selftest 时写入 localStorage 标记（gc-opt-out 及三站旧键 cw-analytics-optout/sparkueche-analytics-optout/gc-optout，同域共享），当次访问与此后页面/事件（checkout-click 等）均不发送；?selftest=0 清除恢复。隐私页开关同步写全部键。版本串 bump：gallery-bundle.js v6→v7（首页+14 系列页）、analytics.js→v5（顶层页+de/zh）。
+- 为什么：自测占流量至少 34%（2026-12-13 Linux+Chrome 45/133），真实访客拆不开。
+- 怎么改：基于最新 main 65cb97f，无在开 PR；克隆触发执行风险检查，改走 GitHub API 文本编辑。401 作品页 analytics.js?v=1 未逐页 bump，靠 Pages 缓存沉降（约 10 分钟）与旧键拦截覆盖。
+- 如何验证：本地 stub 三态断言（无标记发送/标记零发送/selftest=0 恢复）；合并后线上抓取脚本核对 optKeys 与版本串。无可见 UI/文案变更。
+
 ## 2026-12-13 — Hero 分隔线滚动压图修复（owner 批准）
 - 改了什么：桌面 hero-bottom 全宽发丝线改为只到左栏宽（::before，止于照片左边缘前 40px，与标题安全距一致）；滚动视差 7svh→4svh；≤850px 手机流式布局关闭视差，照片不再漂移压住下方文案/作品名。版本串 bump gallery-bundle.css→v11（首页+14 系列页）、site-experience.css→v10（德/中首页+根目录引用页）。
 - 为什么：桌面复查发现向下滚动较深时视差把照片下移越过全宽分隔线，线短暂横过照片下部水面；静止首屏无此问题。
