@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — 首页/prints 加载瘦身（紧急，续 Loki 系列页内联）
+
+- 改了什么：index/de/zh/prints 把同步外链 `site-mode.js` 内联（与 v4 逐字一致，文件保留）；英文首页去掉 `site-locales.js`+`photo-locales.js`（翻译引擎英文不读词典，DE/ZH 与子页保留）。
+- 为什么：用户反馈加载非常慢。实测每请求 TTFB 1.1–3.3s（VM 代理口径）、Pages 缓存 max-age=600 且今日多次合并冷缓存，请求数放大延迟；英文首页白下载 88KB 词典。Loki 已先行内联 14 系列页 CSS+mode（11a05bd），本批补首页与 prints，不覆盖其改动。
+- 如何验证：断言 site-mode 外链零残留、内联一份；英文首页词典零引用、DE/ZH 保留；合并后线上计时复核。
+
 ## 2026-12-14 — 反向统一技术栈：DE/ZH 首页切 bundle（owner 批准）
 - 改了什么：de/index.html 与 zh/index.html 改引用与 EN 首页及 14 合集页相同的 bundle 栈（gallery-bundle.css?v=11 + gallery-bundle.js?v=7，site-mode v4 / site-locales v7 / photo-locales v2 / site-experience.js v5 不变），删除 14KB 页内内联样式与 responsive-gallery/gallery-enhancements/artwork-features/site-experience 四文件及 archive-data/gallery-core/gallery-enhancements/analytics/artwork-features 五脚本引用（旧文件保留不删，可回滚）。补齐 hero-commerce 变现行（译文取 site-locales 词典既有条目：Kunstdrucke ab €39 / Bildlizenzierung；艺术微喷 €39 起 / 图片授权）。修 DE/ZH 合集计数过期（5 张已删作品未扣：China 43→42、Europe 52→50、Britain 18→17、Brussels 15→14，合计 406→401 与 EN 一致）。
 - 为什么：G1 盘点证据 EN bundle 是超集主栈（独有 23 选择器含 lightbox 变现动作/移动菜单，DE/ZH 四文件+内联为子集），DE/ZH 首页是落后孤例；owner 批准反向统一，之后修复只改一套，不在错误基础上继续。
