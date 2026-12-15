@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — 法务页限制搜索收录
+
+- 仅为 Impressum 与 Widerruf 增加 `noindex` 并从 sitemap 移除这两个网址，减少地址被搜索引擎检索到的机会。
+- 保留正文、站内入口与抓取权限；首页、作品和购买页不变。
+
 ## 2026-12-14 — 法务页地址更换（待撤回确认后合并，尚未上线）
 
 - 改了什么：impressum.html 与 widerruf.html 的服务提供者地址由 Adressgeber c/o 地址换为用户确认的私人地址（柏林，地址本身只写在法务页正文，不进本记录）；impressum.html 的 site-locales.js 引用由 v7 对齐至现行 v16（widerruf.html 已为 v16），防新 HTML 配缓存旧词典的混版。
