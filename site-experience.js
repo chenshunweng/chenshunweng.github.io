@@ -156,7 +156,7 @@
   // dark pill button so it reads as an action, not legal small print.
   if(!document.getElementById('footer-ig-style')){
     const style=document.createElement('style');style.id='footer-ig-style';
-    style.textContent='.footer-ig-wrap{display:block;margin-top:20px}'
+    style.textContent='.footer-ig-wrap{display:block;flex-basis:100%;margin-top:20px}'
       +'.footer .footer-ig,footer .footer-ig{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 9px;min-height:44px;padding:10px 18px;box-sizing:border-box;max-width:100%;border:1px solid var(--ink,#1c1c19);border-radius:999px;color:var(--ink,#1c1c19);font-size:16px;font-weight:500;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
       +'.footer .footer-ig svg,footer .footer-ig svg{width:20px;height:20px;flex:none}'
       +'.footer .footer-ig .footer-ig-handle,footer .footer-ig .footer-ig-handle{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}'
