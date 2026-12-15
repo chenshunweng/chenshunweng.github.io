@@ -152,16 +152,17 @@
     if(title)new MutationObserver(()=>localize(title)).observe(title,{subtree:true,childList:true,characterData:true});
   }
 
-  // Instagram footer link on every page with a footer: separate social row,
-  // dark pill button so it reads as an action, not legal small print.
+  // Instagram footer link on every page with a footer: separate social row
+  // in the footer's own colour, no pill or underline; icon + label + 44px
+  // touch target keep it recognisable without breaking the footer calm.
   if(!document.getElementById('footer-ig-style')){
     const style=document.createElement('style');style.id='footer-ig-style';
-    style.textContent='.footer-ig-wrap{display:block;flex-basis:100%;margin-top:20px}'
-      +'.footer .footer-ig,footer .footer-ig{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 9px;min-height:44px;padding:10px 18px;box-sizing:border-box;max-width:100%;border:1px solid var(--ink,#1c1c19);border-radius:999px;color:var(--ink,#1c1c19);font-size:16px;font-weight:500;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
-      +'.footer .footer-ig svg,footer .footer-ig svg{width:20px;height:20px;flex:none}'
-      +'.footer .footer-ig .footer-ig-handle,footer .footer-ig .footer-ig-handle{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}'
-      +'.footer .footer-ig:hover,footer .footer-ig:hover{background:var(--ink,#1c1c19);color:var(--paper,#f5f4f0);text-decoration:none}'
-      +'.footer .footer-ig:focus-visible,footer .footer-ig:focus-visible{outline:2px solid var(--ink,#1c1c19);outline-offset:3px}';
+    style.textContent='.footer-ig-wrap{display:block;flex-basis:100%;margin-top:14px}'
+      +'.footer .footer-ig,footer .footer-ig{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 9px;min-height:44px;padding:10px 2px;box-sizing:border-box;max-width:100%;color:inherit;font-size:15px;font-weight:400;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
+      +'.footer .footer-ig svg,footer .footer-ig svg{width:18px;height:18px;flex:none}'
+      +'.footer .footer-ig .footer-ig-handle,footer .footer-ig .footer-ig-handle{text-decoration:none;white-space:nowrap}'
+      +'.footer .footer-ig:hover,footer .footer-ig:hover{opacity:.75;text-decoration:none}'
+      +'.footer .footer-ig:focus-visible,footer .footer-ig:focus-visible{outline:2px solid currentColor;outline-offset:3px}';
     document.head.append(style);
   }
   document.querySelectorAll('footer,.footer').forEach(f=>{
