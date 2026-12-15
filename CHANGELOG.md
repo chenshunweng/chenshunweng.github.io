@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 页脚 Instagram 入口改同色
+
+- 改了什么：site-experience.js 页脚 IG 去掉深色描边胶囊、hover 反色与 handle 下划线，颜色改为继承页脚同色（color:inherit），字号 15px、图标 18px；保留独立一行、三语文案与 44px 触控高度，靠图标+文案+间距辨识。
+- 为什么：用户手机截图反馈胶囊破坏页脚美感，要求同色、去下划线；分析后认为位置仍在页脚，只降视觉层级回页脚色系，不回退到紧贴法务链接的灰色小字。
+- 怎么改：基于 master 2af0f80、无在开 PR；只动 site-experience.js 与本文件，版本串口径同 PR #41（Pages 缓存约 10 分钟沉降）。
+- 如何验证：脚本语法、三语文案与无下划线/无边框断言、双查；合并后线上抓取核对，用户手机刷新确认。
+
 ## 2026-12-15 — 页脚 Instagram 入口改醒目
 
 - 改了什么：site-experience.js 页脚 IG 由灰色小字内联链接改为独立一行深色描边胶囊按钮（--ink 文字/边框、16px、图标 20px、最小高度 44px、handle 下划线、hover 反色、focus 可见），文案三语 Follow on Instagram / Instagram 关注 / Instagram folgen + @chenshun.weng，aria-label 三语；全站有页脚页面统一生效，深色主题靠 --ink/--paper 变量自适应。
