@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — prints FAQ 与实际结账路径对齐 + 纸张规格（转化）
+
+- 改了什么：prints FAQ「如何订购」区分两条路径——印刷品结账填作品名；JPEG 点作品下方 Download、单张直接结账不填标题、三张包/六张包结账填标题（旧文案一律「复制标题粘贴」，与单张带 slug 直达的实际路径不符，易吓退买家）。价格段补规格：200 g/m² 高级哑光纸（无反光）、带框实木+亚克力（Gelato Premium Matte 官方规格，2026-12-14 核）。三语同步 site-locales.js，prints 词典版本串 v17→v18。
+- 为什么：12-14 GoatCounter prints 6 次访问、checkout 点击 0；竞品 print 页讲清纸张规格与上墙效果，我方只写 premium matte 无克重。先把路径说明与规格补齐，不改价。
+- 怎么改：基于 master 275b2f9（PR #42 合并后，无在开 PR）；只动 prints.html + site-locales.js + 本文件；不改价格/Stripe 链接/法务。
+- 如何验证：旧 FAQ 文案三语零残留、新文案 en/zh/de 各一份、版本串 v18；合并后线上抓取 prints 核对，owner 手机 390px 刷新确认三语不溢出。
+
 ## 2026-12-15 — 页脚 Instagram 入口改同色
 
 - 改了什么：site-experience.js 页脚 IG 去掉深色描边胶囊、hover 反色与 handle 下划线，颜色改为继承页脚同色（color:inherit），字号 15px、图标 18px；保留独立一行、三语文案与 44px 触控高度，靠图标+文案+间距辨识。
