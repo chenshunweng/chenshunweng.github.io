@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 分享图 og:image 补齐（IG 链接缩略图）
+
+- 改了什么：prints.html 与 licensing.html 新增完整 Open Graph + Twitter Card 标签（og:title/description/url/image/type/alt、twitter:card/image/alt），分享图复用首页现行作品图；index.html 补 og:image:type/alt 与 twitter:image/alt。
+- 为什么：IG bio 四个链接里首页与 3D 页已有 og:image，prints/licensing 两页没有，分享/链接列表无缩略图。
+- 怎么改：基于 master db7603e、无在开 PR；只动三页 head 与本文件，不改可见文案/价格/布局，无 JS/CSS 改动故不 bump 版本串。
+- 如何验证：三页 og:image 与 twitter:image 各一份且 URL 一致；合并后线上抓取三页 head 复核，IG 链接缩略图由平台缓存刷新后显示（owner 手机确认）。
+
 ## 2026-12-15 — prints FAQ 与实际结账路径对齐 + 纸张规格（转化）
 
 - 改了什么：prints FAQ「如何订购」区分两条路径——印刷品结账填作品名；JPEG 点作品下方 Download、单张直接结账不填标题、三张包/六张包结账填标题（旧文案一律「复制标题粘贴」，与单张带 slug 直达的实际路径不符，易吓退买家）。价格段补规格：200 g/m² 高级哑光纸（无反光）、带框实木+亚克力（Gelato Premium Matte 官方规格，2026-12-14 核）。三语同步 site-locales.js，prints 词典版本串 v17→v18。
