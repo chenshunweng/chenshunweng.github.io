@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 配色系统落地（SOP v2.1 §4.1 两层 Token）
+
+- 改了什么：登记四套色阶——主色墨 --ink-50..950（12 级）+ 暖棕 --brand-50..900（10 级，500=#8a735c 基准，每级用途写死在 Token 块注释）；中性 --warm-50..950（11 级，混微暖色相）；功能色绿/红/黄/蓝各 4 级（浅底/图标边框/深文字/hover）；辅助色明确为无，暖棕面积 ≤10% 且只许 hover/focus/进度条/选中边框/链接强调。两层 Token：基础层描述颜色，语义层（--text-primary/--bg/--border/--btn-primary-bg/--focus-ring 等）描述用途，组件只调语义层；四份 CSS 中 Token 块外硬编码 hex 清零（含画框/场景物理色登记为 --frame-*/--scene-*，透明色改 color-mix）。修对比：muted #77756f（4.19:1）→ warm-700（4.99:1），accent 文字 #8a735c（4.07:1）→ brand-600（4.86:1），焦点环 #ae8758（2.98:1）→ brand-600；正文近黑 ink-900 on 纸 warm-100（15.52:1），暗区文字改近白。功能提示 .notice-* 图标+文字、表单错误加图标前缀，禁只靠颜色。
+- 为什么：SOP v2.1 §4.1 要求新状态只许从现有体系挑色、禁现编新色；此前 muted/accent 对比不达 4.5:1，硬编码 hex 散布四份 CSS 且 :root 在三处重复定义。
+- 怎么改：先删死层再改视觉——删 business.css 重复 :root、删夜色块旧变量重定义（改语义层重映射）、删 hero 渐变背景覆盖层、统一版本串（bundle/site-experience v12、business v7、artwork-features v4，saved 旧 v3 一并统一）；collection/prints 内联 CSS 由源文件重新生成（prints 字体层保留）。基于 master 96d0214、无在开 PR；保持黑白极简/直角/原布局与三语文案零改动。gallery-bundle 仍是自包含拼接副本，Token 块与 site-experience.css 逐字一致（注释已注明同步要求），拆分拼接留待下一轮。
+- 如何验证：脚本断言 Token 块外 hex=0、两份 Token 块逐字一致、内联副本与源文件一致、括号平衡、对比度逐对计算（正文 15.52 / muted 4.99 / accent 4.86 / 功能文字 5.03–8.28 / 夜色 muted 8.45，全部 ≥4.5）；390px 改前/改后内容对照图（非真机截图）存协作目录；合并后线上抓取四份 CSS 与 prints/collection 内联块复核，owner 手机三语刷新确认。
+
 ## 2026-12-15 — 分享图 og:image 补齐（IG 链接缩略图）
 
 - 改了什么：prints.html 与 licensing.html 新增完整 Open Graph + Twitter Card 标签（og:title/description/url/image/type/alt、twitter:card/image/alt），分享图复用首页现行作品图；index.html 补 og:image:type/alt 与 twitter:image/alt。
