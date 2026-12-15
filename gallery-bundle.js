@@ -292,12 +292,19 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
   (function(){
     try{
       const q=new URLSearchParams(location.search);
-      if(q.get('selftest')==='1'||(q.get('utm_source')||'').toLowerCase()==='selftest')
-        optKeys.forEach(k=>localStorage.setItem(k,'1'));
-      else if(q.get('selftest')==='0')
-        optKeys.forEach(k=>localStorage.removeItem(k));
+      const marking=q.get('selftest')==='1'||(q.get('utm_source')||'').toLowerCase()==='selftest';
+      const clearing=q.get('selftest')==='0';
+      if(marking)optKeys.forEach(k=>localStorage.setItem(k,'1'));
+      else if(clearing)optKeys.forEach(k=>localStorage.removeItem(k));
+      if(marking||clearing){
+        q.delete('selftest');
+        if((q.get('utm_source')||'').toLowerCase()==='selftest')q.delete('utm_source');
+        const rest=q.toString();
+        history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);
+      }
     }catch{}
   })();
+  const automated=navigator.webdriver===true||/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent||'');
   function optedOut(){try{return optKeys.some(k=>localStorage.getItem(k)==='1');}catch{return false;}}
   function preference(){
     if(button)button.textContent=optedOut()?'Enable optional statistics':'Disable optional statistics';
@@ -307,8 +314,8 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
     try{const v=optedOut()?'0':'1';optKeys.forEach(k=>localStorage.setItem(k,v));location.reload();}
     catch{if(status)status.textContent='Your browser does not permit saving this preference.';}
   });}
-  if(!['www.chenshunweng.com','chenshunweng.com','chenshunweng.github.io'].includes(location.hostname))return;
-  if(optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+  if(!['www.chenshunweng.com','chenshunweng.com'].includes(location.hostname))return;
+  if(automated||optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
   const queue=[];
   let ready=false;
   const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',google:'Google',bing:'Bing','500px':'500px'};
