@@ -157,11 +157,11 @@
   if(!document.getElementById('footer-ig-style')){
     const style=document.createElement('style');style.id='footer-ig-style';
     style.textContent='.footer-ig-wrap{display:block;margin-top:20px}'
-      +'.footer-ig{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;box-sizing:border-box;max-width:100%;border:1px solid var(--ink,#1c1c19);border-radius:999px;color:var(--ink,#1c1c19);font-size:16px;font-weight:500;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
-      +'.footer-ig svg{width:20px;height:20px;flex:none}'
-      +'.footer-ig .footer-ig-handle{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}'
-      +'.footer-ig:hover{background:var(--ink,#1c1c19);color:var(--paper,#f5f4f0)}'
-      +'.footer-ig:focus-visible{outline:2px solid var(--ink,#1c1c19);outline-offset:3px}';
+      +'.footer .footer-ig,footer .footer-ig{display:inline-flex;flex-wrap:wrap;justify-content:center;text-align:center;align-items:center;gap:6px 9px;min-height:44px;padding:10px 18px;box-sizing:border-box;max-width:100%;border:1px solid var(--ink,#1c1c19);border-radius:999px;color:var(--ink,#1c1c19);font-size:16px;font-weight:500;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
+      +'.footer .footer-ig svg,footer .footer-ig svg{width:20px;height:20px;flex:none}'
+      +'.footer .footer-ig .footer-ig-handle,footer .footer-ig .footer-ig-handle{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}'
+      +'.footer .footer-ig:hover,footer .footer-ig:hover{background:var(--ink,#1c1c19);color:var(--paper,#f5f4f0);text-decoration:none}'
+      +'.footer .footer-ig:focus-visible,footer .footer-ig:focus-visible{outline:2px solid var(--ink,#1c1c19);outline-offset:3px}';
     document.head.append(style);
   }
   document.querySelectorAll('footer,.footer').forEach(f=>{
@@ -171,7 +171,7 @@
     a.target='_blank';a.rel='noopener noreferrer';
     a.setAttribute('aria-label',choice('Follow on Instagram: @chenshun.weng','在 Instagram 关注 @chenshun.weng','Auf Instagram folgen: @chenshun.weng'));
     a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>'
-      +'<span>'+choice('Follow on Instagram','Instagram 关注','Instagram folgen')+'</span>'
+      +'<span style="white-space:nowrap">'+choice('Follow on Instagram','Instagram 关注','Instagram folgen')+'</span>'
       +'<span class="footer-ig-handle">@chenshun.weng</span>';
     const wrap=document.createElement('span');wrap.className='footer-ig-wrap';wrap.setAttribute('data-no-localize','');
     wrap.append(a);f.append(wrap);
