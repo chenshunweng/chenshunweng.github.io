@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 页脚 Instagram 入口改醒目
+
+- 改了什么：site-experience.js 页脚 IG 由灰色小字内联链接改为独立一行深色描边胶囊按钮（--ink 文字/边框、16px、图标 20px、最小高度 44px、handle 下划线、hover 反色、focus 可见），文案三语 Follow on Instagram / Instagram 关注 / Instagram folgen + @chenshun.weng，aria-label 三语；全站有页脚页面统一生效，深色主题靠 --ink/--paper 变量自适应。
+- 为什么：用户手机截图指出页脚最下面 IG 灰色小字看不太到；原样式继承页脚 muted 小字、无下划线无边框、紧贴法务链接，层级与对比度都弱。专业摄影站页脚社交入口通常独立成行、图标+handle、深色大触控区。
+- 怎么改：基于 master 1ac6ad2、无在开 PR；只动 site-experience.js 与本文件。引用 site-experience.js?v=6 的页面不逐页 bump，靠 Pages 缓存约 10 分钟沉降（与此前 analytics 401 页同口径）。
+- 如何验证：脚本语法与三语文案断言、双查（旧名零残留/链接/移动端宽度核算）；合并后线上抓取脚本核对，用户手机刷新确认。
+
 ## 2026-12-15 — Instagram 改名同步 @chenshun.weng
 
 - 改了什么：contact.html 旧 IG 链接换新名；site-experience.js 给全站每个页脚注入 IG 图标+@chenshun.weng 链接（作品页同走该脚本）；prints.html 结尾新增三语 IG 入口段，site-locales.js 补中/德词条；site-experience.js/css 版本串 bump v6/v11、prints 词典 v17。
