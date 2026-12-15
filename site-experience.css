@@ -217,3 +217,5 @@ body:has(.hero) header.nav.solid{background:#1b1b18;color:#fff;border-bottom:1px
 @media(max-width:850px){
   #heroPhotos{animation:none}
 }
+
+.footer-ig{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;text-decoration:none}.footer-ig:hover{text-decoration:underline}.prints-ig{margin-top:56px;padding-top:32px;border-top:1px solid var(--line,#ddd)}.prints-ig p{max-width:600px}

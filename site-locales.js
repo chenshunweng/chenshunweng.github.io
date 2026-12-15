@@ -451,4 +451,7 @@ Small-business scheme: no VAT is charged under § 19 UStG (Kleinunternehmerregel
 Withdrawal & returns|撤回与退货|Widerruf & Rückgabe
 You may withdraw within 14 days of receiving your print. Full details are in the|您可在收到印刷品后 14 天内撤回。完整说明见|Sie können binnen 14 Tagen nach Erhalt Ihres Drucks widerrufen. Alle Details stehen in der
 withdrawal policy|撤回政策|Widerrufsbelehrung
+Follow along on Instagram|在 Instagram 上关注我|Folgen Sie mir auf Instagram
+New photographs, print details and Berlin walks — follow|新作、印刷细节与柏林散步——关注|Neue Fotografien, Druckdetails und Berlin-Spaziergänge — folgen Sie
+on Instagram.|的 Instagram。|auf Instagram.
 `;

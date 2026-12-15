@@ -151,4 +151,15 @@
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','title','placeholder']});
     if(title)new MutationObserver(()=>localize(title)).observe(title,{subtree:true,childList:true,characterData:true});
   }
+
+  // Instagram footer link on every page with a footer.
+  document.querySelectorAll('footer,.footer').forEach(f=>{
+    if(f.querySelector('.footer-ig'))return;
+    const a=document.createElement('a');
+    a.className='footer-ig';a.href='https://www.instagram.com/chenshun.weng/';
+    a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-label','Instagram @chenshun.weng');
+    a.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg><span>@chenshun.weng</span>';
+    const wrap=document.createElement('span');wrap.style.cssText='display:inline-flex;align-items:center;gap:6px';a.style.cssText='display:inline-flex;align-items:center;gap:6px;text-decoration:none';wrap.append(a);f.append(wrap);
+  });
 })();
