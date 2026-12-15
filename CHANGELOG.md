@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — 紧急修复：Token 循环引用致白字浅底
+
+- 改了什么：基础层 11 个色阶改回具体色值（ink-100/400/500/850/900、warm-100/300/400/800、brand-200、error-500），不再引用语义层；gallery-bundle/site-experience 版本串 v12→v13。
+- 为什么：PR #45 基础层写成 var(--text-primary) 等语义变量，与语义层 var(--ink-900) 互相引用成环，CSS 变量失效，hero 深底消失、白字落在浅底看不见（owner 手机截图）。
+- 怎么改：17 处 Token 块（gallery-bundle.css、site-experience.css、prints 与 14 个 collection 内联副本）同步替换；基础层只许具体色值，语义层单向引用基础层。
+- 如何验证：脚本建变量引用图断言无环；合并后线上抓取 gallery-bundle.css?v=13 复核 ink-900=#1c1c19、warm-100=#f5f4f0，owner 手机刷新确认 hero 深底白字恢复。
+
 ## 2026-12-15 — 配色系统落地（SOP v2.1 §4.1 两层 Token）
 
 - 改了什么：登记四套色阶——主色墨 --ink-50..950（12 级）+ 暖棕 --brand-50..900（10 级，500=#8a735c 基准，每级用途写死在 Token 块注释）；中性 --warm-50..950（11 级，混微暖色相）；功能色绿/红/黄/蓝各 4 级（浅底/图标边框/深文字/hover）；辅助色明确为无，暖棕面积 ≤10% 且只许 hover/focus/进度条/选中边框/链接强调。两层 Token：基础层描述颜色，语义层（--text-primary/--bg/--border/--btn-primary-bg/--focus-ring 等）描述用途，组件只调语义层；四份 CSS 中 Token 块外硬编码 hex 清零（含画框/场景物理色登记为 --frame-*/--scene-*，透明色改 color-mix）。修对比：muted #77756f（4.19:1）→ warm-700（4.99:1），accent 文字 #8a735c（4.07:1）→ brand-600（4.86:1），焦点环 #ae8758（2.98:1）→ brand-600；正文近黑 ink-900 on 纸 warm-100（15.52:1），暗区文字改近白。功能提示 .notice-* 图标+文字、表单错误加图标前缀，禁只靠颜色。
