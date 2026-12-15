@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Instagram 改名同步 @chenshun.weng
+
+- 改了什么：contact.html 旧 IG 链接换新名；site-experience.js 给全站每个页脚注入 IG 图标+@chenshun.weng 链接（作品页同走该脚本）；prints.html 结尾新增三语 IG 入口段，site-locales.js 补中/德词条；site-experience.js/css 版本串 bump v6/v11、prints 词典 v17。
+- 为什么：IG 账号改名，旧名已失效，站上链接须同步且全站可达。
+- 怎么改：基于 master 0e56523、无在开 PR；全仓文本 grep 旧名仅 contact.html 与本文件历史条目。
+- 如何验证：node --check 两脚本、grep 旧名零残留（历史条目除外）、手机视口靠 flex-wrap 与内联样式防溢出、两轮独立复查；合并后线上 grep 复核。
+
 ## 2026-12-15 — 法务页限制搜索收录
 
 - 仅为 Impressum 与 Widerruf 增加 `noindex` 并从 sitemap 移除这两个网址，减少地址被搜索引擎检索到的机会。
