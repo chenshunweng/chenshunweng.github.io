@@ -460,6 +460,9 @@ withdrawal policy|撤回政策|Widerrufsbelehrung
 Follow along on Instagram|在 Instagram 上关注我|Folgen Sie mir auf Instagram
 New photographs, print details and Berlin walks — follow|新作、印刷细节与柏林散步——关注|Neue Fotografien, Druckdetails und Berlin-Spaziergänge — folgen Sie
 on Instagram.|的 Instagram。|auf Instagram.
+Featured panorama|精选全景|Ausgewähltes Panorama
+Drag sideways to see the detail|横向拖动查看细节|Seitlich ziehen, um Details zu sehen
+View panorama|查看全景|Panorama ansehen
 The Bay Below the White Village|白村下的海湾|Die Bucht unter dem weißen Dorf
 Lindos, Rhodes|林佐斯，罗得岛|Lindos, Rhodos
 Lindos, Rhodes, Greece|希腊罗得岛林佐斯|Lindos, Rhodos, Griechenland
