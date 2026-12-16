@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.chenshunweng.com/</loc>
     <image:image>
@@ -3739,5 +3739,17 @@
   </url>
   <url>
     <loc>https://www.chenshunweng.com/zh/</loc>
+  </url>
+  <url>
+    <loc>https://www.chenshunweng.com/de/prints.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chenshunweng.com/prints.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.chenshunweng.com/de/prints.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chenshunweng.com/prints.html"/>
+  </url>
+  <url>
+    <loc>https://www.chenshunweng.com/de/licensing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chenshunweng.com/licensing.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.chenshunweng.com/de/licensing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chenshunweng.com/licensing.html"/>
   </url>
 </urlset>
