@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026年12月16日 商业页结构化数据
+
+改了什么：prints 与德语 prints 加 Product 和 AggregateOffer，价格区间 39 至 119 欧元与页面一致。licensing 与德语 licensing 加 Service，价格区间 60 至 990 欧元与页面一致，服务区域写 EU。contact 加 ContactPage。首页 Person 与各商业页 Person 加 sameAs 指向 Instagram。
+为什么改：商业页此前没有结构化数据，搜索引擎读不到商品、服务和实体关系。
+怎么改：静态写入 JSON-LD，不写评价、库存和退货承诺，价格只用页面现行价。
+如何验证：逐页解析 JSON-LD，断言类型、价格区间和 sameAs。
+
 ## 2026年12月16日 德语 prints 与 licensing 搜索页
 
 改了什么：新增 /de/prints.html 与 /de/licensing.html 两个德语独立页，德语标题、描述、正文和购买入口静态写入。英文页与德语页互加 hreflang 与 x-default，各自 canonical 指向自己。德语首页内链改指德语页，sitemap 新增两条德语地址并带语言交替标记。
