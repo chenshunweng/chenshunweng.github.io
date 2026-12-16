@@ -289,7 +289,15 @@ for (const f of JS_FILES) {
 }
 const ASSETS = ['site-mode.js', 'site-locales.js', 'photo-locales.js', 'site-experience.js', 'gallery-bundle.js'];
 const versions = new Map(ASSETS.map((a) => [a, new Map()]));
-const HTML_FILES = [...list('', '.html'), ...list('photo', '.html'), ...list('zh', '.html'), ...list('de', '.html')];
+const HTML_FILES = [...list('', '.html'), ...list('photo', '.html'), ...list('zh', '.html'), ...list('de', '.html')].filter(f => {
+  // A retired artwork is a static local redirect, not a localised content page.
+  if (!f.startsWith('photo/')) return true;
+  const src = read(f);
+  const target = src.match(/<meta http-equiv="refresh" content="0;url=(\/photo\/[a-z0-9-]+\.html)">/)?.[1];
+  return !target || !existsSync(join(ROOT, target.slice(1))) ||
+    !src.includes('rel="canonical" href="https://www.chenshunweng.com' + target + '"') ||
+    !src.includes('location.replace("' + target + '"+location.search+location.hash)');
+});
 const pageScripts = new Map();
 for (const f of HTML_FILES) {
   const { scripts } = extractHtml(read(f));

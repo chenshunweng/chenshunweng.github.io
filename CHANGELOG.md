@@ -1,3 +1,11 @@
+## 2026-12-16 Gallery curation and row balance
+
+Reviewed the 422-entry catalog across collections (421 raster images plus the separate Lindos panorama), ranked 88,410 raster comparisons, then checked contact sheets for reframed or near-identical scenes that hashes do not catch. Consolidated 16 entries, including the Berlin Cathedral variations (kept *Cathedral in Evening Light*) and the cross-series stream study (kept *Water and Stone* in China). Other views were kept where they add a different subject or composition. Original source photos and existing public preview assets were not deleted; retained pages keep their existing artwork IDs and aspect ratios.
+
+Regrouped all rows in Berlin, Coast, Nature, Night and Wild, plus Autumn after curation. Full rows are balanced against natural aspect ratios, not padded with new thumbnails in an old row; the Lindos panorama remains a separate feature, outside the regular Coast lightbox sequence. Synced gallery counts, collection image schema, catalog, volumes, sitemap, navigation, and related cards. Old detail URLs redirect, and saved artwork and frame preview resolve old IDs. No prices or checkout mappings were changed.
+
+Verification: replayed all six touched collections in isolated Chromium at 1440, 900 and 390 px, across EN/DE/ZH. Checked counts, no sideways scrolling, first images, lightbox/Escape, legacy links including locale and UTM, old saved artwork resolution and frame preview. Existing translation lint warnings remain (103 versus 105 at baseline); no payment, order, original-photo upload or fulfillment test.
+
 ## 2026-12-16 Portfolio selection across five series
 
 Added 18 photographs across Berlin (4), coast (2), night (3), nature (5) and wildlife (4). Chose varied compositions and checked similar existing subjects. Added 54 sRGB WebP previews, localized titles, individual pages, adjacent navigation, related works, catalog, collection cards, image schema and sitemap. Versioned the gallery assets. Homepage counts 421 regular works, with the Lindos panorama separate. Original files stay private. Checked dimensions and references locally. Browser and payment flows unverified at commit time.

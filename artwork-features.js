@@ -20,7 +20,9 @@
     "/photo/china-dscf0904-a-village-aglow.html":"a-village-aglow"
   };
   let memory=new Set();
-  function read(){try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))memory=new Set(data.filter(validPath));}catch{}return memory;}
+  const curatedAliases={"/photo/berlin-berlin-32-a-dome-in-the-city.html":"/photo/berlin-0955fe100afd-cathedral-in-evening-light.html","/photo/berlin-d16bd8981ca1-copper-and-cloud.html":"/photo/berlin-0955fe100afd-cathedral-in-evening-light.html","/photo/berlin-854e1b85ae70-beneath-the-copper-dome.html":"/photo/berlin-0955fe100afd-cathedral-in-evening-light.html","/photo/berlin-8f1c39297049-berlin-cathedral.html":"/photo/berlin-0955fe100afd-cathedral-in-evening-light.html","/photo/berlin-a3f0771be48d-across-museum-island.html":"/photo/berlin-0955fe100afd-cathedral-in-evening-light.html","/photo/berlin-ad98be45e858-above-the-red-tiles.html":"/photo/berlin-0e93efa64eec-a-crown-of-copper.html","/photo/coast-539dbbf7bfc6-lighthouse-and-meadow.html":"/photo/coast-96795d584ea4-a-distant-lighthouse.html","/photo/wild-dscf0524-in-the-canopy.html":"/photo/wild-dscf0446-a-curious-gaze.html","/photo/wild-d7e6836c73c8-a-perch-above-the-city.html":"/photo/wild-71064c9866a5-a-feathered-companion.html","/photo/wild-e3d4724eca9c-a-peacock-in-profile.html":"/photo/wild-237389bf11ad-the-peacock-s-gaze.html","/photo/nature-30cb9662e382-a-cluster-of-pink.html":"/photo/nature-612a2335fc3c-blossoms-in-soft-focus.html","/photo/nature-7830bfcee776-petals-and-shadows.html":"/photo/nature-612a2335fc3c-blossoms-in-soft-focus.html","/photo/nature-4a73f6335ba2-between-moss-and-stone.html":"/photo/china-dscf0780-water-and-stone.html","/photo/autumn-dscf4243-among-the-autumn-trees.html":"/photo/autumn-dscf4185-the-forest-tram.html","/photo/autumn-dscf4161-a-distant-arrival.html":"/photo/autumn-dscf4185-the-forest-tram.html","/photo/autumn-dscf4238-the-long-way-home.html":"/photo/autumn-dscf4248-rails-into-the-mist.html"};
+  const canonicalArtwork=path=>Object.hasOwn(curatedAliases,path)?curatedAliases[path]:path;
+  function read(){try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))memory=new Set(data.filter(validPath).map(canonicalArtwork));}catch{}return memory;}
   function write(){try{localStorage.setItem(key,JSON.stringify([...memory]));}catch{}}
   const previewURL=path=>'/preview.html?lang='+(window.CW_MODE?.lang||'en')+'&art='+encodeURIComponent(path)+safeUtm();
   function toggle(path){if(!validPath(path))return;read();if(memory.has(path))memory.delete(path);else memory.add(path);write();sync();document.dispatchEvent(new Event('artwork-saved-change'));}
@@ -109,7 +111,7 @@
   function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
   function link(text,href,cls='feature-button'){const a=el('a',cls,text);a.href=href;return a;}
   function image(p){const img=el('img');img.src=p.thumb;img.alt=p.title;img.width=p.width;img.height=p.height;img.loading='lazy';return img;}
-  fetch('/artwork-catalog.json?v=2').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
+  fetch('/artwork-catalog.json?v=20261216-curated').then(r=>{if(!r.ok)throw Error();return r.json();}).then(list=>{
     const byPath=new Map(list.map(p=>[p.path,p]));
     if(savedGrid){
       function render(){
@@ -123,7 +125,7 @@ savedGrid.append(card);}
     }
     if(preview){
       const requested=new URLSearchParams(location.search).get('art');
-      const p=byPath.get(requested)||list.find(x=>requested&&x.path.endsWith('-'+requested.replace(/^\/photo\//,'').replace(/\.html$/,'')+'.html'))||list.find(x=>x.title==='Islands and blue water')||list[0];
+      const p=byPath.get(canonicalArtwork(requested))||list.find(x=>requested&&x.path.endsWith('-'+requested.replace(/^\/photo\//,'').replace(/\.html$/,'')+'.html'))||list.find(x=>x.title==='Islands and blue water')||list[0];
       const photoSelect=document.querySelector('#previewArtwork');for(const work of list){const o=el('option','',work.title+' — '+work.collection);o.value=work.path;photoSelect.append(o);}
       photoSelect.value=p.path;
       const size=document.querySelector('#previewSize'), frame=document.querySelector('#previewFrame'), mat=document.querySelector('#previewMat');
