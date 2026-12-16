@@ -130,17 +130,38 @@
 .editorial-card:hover .card-title{color:var(--text-accent)}
 .editorial-card,.photo-card{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.editorial-card:hover,.photo-card:hover{transform:translateY(-4px)}}
-/* Orientation aware mosaic: portrait covers take the narrow column, landscape the wide one, heights stay balanced. */
-.editorial-grid{grid-auto-flow:dense}
+/* Homepage series hybrid: desktop editorial rows, mobile uniform capped cards. No photographic cropping. */
+#work .editorial-grid{grid-auto-flow:row}
+#work .editorial-card .card-note{font-size:12px}
+#work .card-view{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 13px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-accent);text-decoration:underline;text-underline-offset:4px}
 @media(min-width:861px){
-.editorial-card.is-landscape{grid-column:span 8}
-.editorial-card.is-portrait{grid-column:span 4}
-.editorial-card.is-portrait .photo-wrap img{width:auto;max-width:100%;max-height:600px;margin-inline:auto}
-.editorial-card.is-landscape .photo-wrap img{max-height:600px}
+#work .editorial-grid:not(.filtered){grid-template-columns:minmax(0,1fr);gap:64px}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(n){display:grid;grid-column:1/-1;margin:0;max-width:none;column-gap:48px;align-items:center}
+#work .editorial-card.is-landscape{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+#work .editorial-card.is-portrait{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#work .editorial-card.is-landscape:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#work .editorial-card.is-portrait:nth-child(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+#work .editorial-card:nth-child(even) .photo-wrap{order:2}
+#work .editorial-card:nth-child(even) .card-bottom{order:1;justify-self:end;width:100%}
+#work .editorial-card .photo-wrap img{width:auto;max-width:100%;max-height:560px}
+#work .editorial-card.is-landscape .photo-wrap img{width:100%}
+#work .editorial-card.is-portrait .photo-wrap{display:flex}
+#work .editorial-card.is-portrait:nth-child(odd) .photo-wrap{justify-content:flex-end}
+#work .editorial-card.is-portrait:nth-child(even) .photo-wrap{justify-content:flex-start}
+#work .editorial-card .card-bottom{border-bottom:0;padding:0;max-width:480px}
 }
 @media(max-width:860px){
-.editorial-card.is-portrait{max-width:320px}
-.editorial-card.is-portrait .photo-wrap img{max-height:480px}
+#work .editorial-grid:not(.filtered){grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;align-items:start}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(n){display:block;grid-column:auto;margin:0;max-width:none}
+#work .editorial-card .photo-wrap{display:flex;justify-content:center}
+#work .editorial-card .photo-wrap img{width:auto;max-width:100%;max-height:360px}
+#work .editorial-card.is-landscape .photo-wrap img{width:100%}
+#work .editorial-card .card-bottom{padding:16px 0 0;border-bottom:0}
+}
+@media(max-width:600px){
+#work .editorial-grid:not(.filtered){grid-template-columns:minmax(0,1fr);gap:48px}
+#work .editorial-card .photo-wrap img{max-height:440px}
+}
 }
 .project-image{display:block;margin:0 auto;width:auto;max-width:calc(100% - 2*var(--gutter));height:auto;max-height:68vh;min-height:0;object-fit:contain}
 .photo-grid{columns:auto;display:grid;gap:34px}
