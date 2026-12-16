@@ -1,3 +1,7 @@
+## 2026-12-16 Trust copy at decision points
+
+What: buy modal now states 14 day withdrawal and damaged or wrong print remedy before checkout; prints FAQ covers wrong print and missing or wrong JPEG; licensing FAQ covers no obligation inquiry, scope change re quote, wrong file resend, personal reply timing; contact form repeats no obligation and reply timing. Why: three pre payment doubts, exit, remedy, fallback, were answered only on policy pages. How: concise copy near decision points, three languages via existing locale dictionary and modal language function, no price or checkout link changes, version strings bumped. Verify: modal and FAQ text present in EN DE ZH, links unchanged.
+
 # Changelog
 
 ## 2026年12月16日 打散首页连续双图
