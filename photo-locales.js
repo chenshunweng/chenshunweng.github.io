@@ -401,4 +401,12 @@ A Wheel Against Blue|蓝天下的轮|Ein Rad vor blauem Himmel
 Sculpture in the Sanctuary|圣殿雕塑|Skulptur im Heiligtum
 Light Through Colored Glass|彩窗透光|Licht durch buntes Glas
 Carved in Stone|镌刻于石|In Stein gemeißelt
+The Bay Below the White Village|白村下的海湾|Die Bucht unter dem weißen Dorf
+Lindos, Rhodes|林佐斯，罗得岛|Lindos, Rhodos
+Lindos, Rhodes, Greece|希腊罗得岛林佐斯|Lindos, Rhodos, Griechenland
+Panorama edition by inquiry|全景版询价|Panorama Edition auf Anfrage
+Request panorama print|询价全景打印|Panorama Druck anfragen
+Ask about download|询问下载|Download anfragen
+A wide panorama of the bay at Lindos, Rhodes. Drag sideways to explore the detail.|希腊罗得岛林佐斯海湾宽幅全景。横向拖动查看细节。|Ein weites Panorama der Bucht von Lindos, Rhodos. Seitlich ziehen, um Details zu sehen.
+Panorama print and download are offered by inquiry while wide formats are prepared.|宽幅规格准备期间，全景打印与下载通过询价提供。|Panorama Druck und Download gibt es auf Anfrage, solange die breiten Formate vorbereitet werden.
 `;
