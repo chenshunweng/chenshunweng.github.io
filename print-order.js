@@ -92,7 +92,7 @@
       btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
       btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
       btn.onclick = e => { e.preventDefault(); openOrder(card); };
-      const bundle = staticRow.querySelector('.bundle-link');
+      const bundle = card.querySelector('.bundle-link');
       bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
       bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
       card.querySelector('img').onclick = () => btn.click();
@@ -118,10 +118,10 @@
     bundle.className = 'bundle-link';
     bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
     bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
-    row.append(dl, btn, bundle);
+    row.append(dl, btn);
     const quote = card.querySelector('a[href*="contact.html"]');
     quote.className = 'feature-button';
-    card.querySelector('.feature-actions').append(quote);
+    card.querySelector('.feature-actions').prepend(bundle);card.querySelector('.feature-actions').append(quote);
     card.querySelector('.feature-actions').before(row);
     card.querySelector('img').onclick = () => btn.click();
   }
