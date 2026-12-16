@@ -130,29 +130,40 @@
 .editorial-card:hover .card-title{color:var(--text-accent)}
 .editorial-card,.photo-card{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.editorial-card:hover,.photo-card:hover{transform:translateY(-4px)}}
-/* Homepage series paired mosaic: desktop landscape portrait pairs, mobile uniform capped cards. No photographic cropping. */
+/* Homepage series paired mosaic: desktop landscape portrait pairs with breathing room, mobile uniform capped cards. No photographic cropping. */
 #work .editorial-grid{grid-auto-flow:row}
 #work .editorial-card .card-note{font-size:12px}
 #work .card-view{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 13px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-accent);text-decoration:underline;text-underline-offset:4px}
 @media(min-width:861px){
-#work .editorial-grid:not(.filtered){grid-template-columns:repeat(13,minmax(0,1fr));gap:64px 16px;align-items:start;max-width:1280px;margin-inline:auto}
+#work{padding-top:clamp(96px,9vw,160px);padding-bottom:clamp(80px,9vw,160px)}
+#work .collection-header{margin-bottom:64px}
+#work .editorial-grid:not(.filtered){display:flex;flex-wrap:wrap;gap:80px 32px;align-items:flex-start;max-width:1280px;margin-inline:auto}
 #work .editorial-grid:not(.filtered) .editorial-card:nth-child(n){display:block;margin:0;max-width:none}
+#work .editorial-grid:not(.filtered) .editorial-card.is-landscape{flex:0 0 calc((100% - 32px)*9/13)}
+#work .editorial-grid:not(.filtered) .editorial-card.is-portrait{flex:0 0 calc((100% - 32px)*4/13)}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(1){order:1}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(2){order:2}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(3){order:4}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(4){order:3}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(5){order:6}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(6){order:5}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(7){order:7}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(8){order:8}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(9){order:10}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(10){order:9}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(11){order:12}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(12){order:11}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(13){order:13}
+#work .editorial-grid:not(.filtered) .editorial-card:nth-child(14){order:14}
 #work .editorial-card .photo-wrap img{width:100%;height:auto}
-#work .editorial-card .card-bottom{border-bottom:0;padding:16px 0 0}
-#work .editorial-card:nth-child(1){grid-column:1/10;grid-row:1}
-#work .editorial-card:nth-child(2){grid-column:10/14;grid-row:1}
-#work .editorial-card:nth-child(3){grid-column:5/14;grid-row:2}
-#work .editorial-card:nth-child(4){grid-column:1/5;grid-row:2}
-#work .editorial-card:nth-child(5){grid-column:10/14;grid-row:3}
-#work .editorial-card:nth-child(6){grid-column:1/10;grid-row:3}
-#work .editorial-card:nth-child(7){grid-column:5/14;grid-row:4}
-#work .editorial-card:nth-child(8){grid-column:1/5;grid-row:4}
-#work .editorial-card:nth-child(9){grid-column:10/14;grid-row:5}
-#work .editorial-card:nth-child(10){grid-column:1/10;grid-row:5}
-#work .editorial-card:nth-child(11){grid-column:1/5;grid-row:6}
-#work .editorial-card:nth-child(12){grid-column:5/14;grid-row:6}
-#work .editorial-card:nth-child(13){grid-column:1/10;grid-row:7}
-#work .editorial-card:nth-child(14){grid-column:10/14;grid-row:7}
+#work .editorial-card .card-bottom{border-bottom:0;padding:24px 0 0}
+#work .editorial-card .card-title{margin-bottom:8px}
+#work .card-view{margin-top:12px}
+}
+@media(min-width:981px){
+#work .editorial-grid:not(.filtered){gap:96px 40px}
+#work .editorial-grid:not(.filtered) .editorial-card.is-landscape{flex-basis:calc((100% - 40px)*9/13)}
+#work .editorial-grid:not(.filtered) .editorial-card.is-portrait{flex-basis:calc((100% - 40px)*4/13)}
 }
 @media(max-width:860px){
 #work .editorial-grid:not(.filtered){grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;align-items:start}
@@ -808,3 +819,29 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
   .lightbox-panel{grid-area:panel;overflow:visible}
   .lightbox-panel .lightbox-caption{font-size:24px}
 }
+
+/* Lindos panorama feature: whole strip full bleed, mobile pan detail */
+.pano-feature{background:var(--bg-inverse);color:var(--text-inverse)}
+.pano-feature .pano-whole{display:block;width:100%;height:auto}
+.pano-feature .pano-pan{display:none}
+.pano-feature .pano-caption{display:flex;flex-wrap:wrap;align-items:end;gap:16px 32px;padding:24px var(--gutter) 32px}
+.pano-feature .pano-caption .section-label{color:var(--accent-on-dark)}
+.pano-feature h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:8px 0 4px;color:var(--text-inverse-strong)}
+.pano-feature .pano-loc{color:var(--text-inverse);font-size:14px}
+.pano-feature .pano-actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+.pano-feature .pano-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-inverse-strong);text-decoration:none;border-bottom:1px solid var(--accent-on-dark);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pano-feature .pano-actions a:focus-visible{outline:3px solid var(--accent-on-dark);outline-offset:2px}
+.pano-feature--hero{padding-top:48px}
+.pano-feature--banner{margin:0}
+.pano-feature--prints{margin:0 calc(-1*var(--gutter)) 48px}
+@media(max-width:860px){
+.pano-feature--hero{padding-top:32px}
+.pano-feature .pano-pan{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:16px}
+.pano-feature .pano-pan::-webkit-scrollbar{display:none}
+.pano-feature .pano-pan img{display:block;height:280px;width:auto;max-width:none}
+.pano-feature--banner .pano-pan img,.pano-feature--prints .pano-pan img{height:240px}
+.pano-feature .pano-hint{padding:12px var(--gutter) 0;font-size:13px;color:var(--text-inverse)}
+.pano-feature .pano-caption{padding:16px var(--gutter) 24px}
+.pano-feature .pano-actions{margin-left:0}
+}
+@media(min-width:861px){.pano-feature .pano-hint{display:none}}
