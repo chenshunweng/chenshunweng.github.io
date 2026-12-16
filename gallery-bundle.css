@@ -804,3 +804,29 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
   .lightbox-panel{grid-area:panel;overflow:visible}
   .lightbox-panel .lightbox-caption{font-size:24px}
 }
+
+/* Lindos panorama feature: whole strip full bleed, mobile pan detail */
+.pano-feature{background:var(--bg-inverse);color:var(--text-inverse)}
+.pano-feature .pano-whole{display:block;width:100%;height:auto}
+.pano-feature .pano-pan{display:none}
+.pano-feature .pano-caption{display:flex;flex-wrap:wrap;align-items:end;gap:16px 32px;padding:24px var(--gutter) 32px}
+.pano-feature .pano-caption .section-label{color:var(--accent-on-dark)}
+.pano-feature h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:8px 0 4px;color:var(--text-inverse-strong)}
+.pano-feature .pano-loc{color:var(--text-inverse);font-size:14px}
+.pano-feature .pano-actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+.pano-feature .pano-actions a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-inverse-strong);text-decoration:none;border-bottom:1px solid var(--accent-on-dark);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pano-feature .pano-actions a:focus-visible{outline:3px solid var(--accent-on-dark);outline-offset:2px}
+.pano-feature--hero{padding-top:48px}
+.pano-feature--banner{margin:0}
+.pano-feature--prints{margin:0 calc(-1*var(--gutter)) 48px}
+@media(max-width:860px){
+.pano-feature--hero{padding-top:32px}
+.pano-feature .pano-pan{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:16px}
+.pano-feature .pano-pan::-webkit-scrollbar{display:none}
+.pano-feature .pano-pan img{display:block;height:280px;width:auto;max-width:none}
+.pano-feature--banner .pano-pan img,.pano-feature--prints .pano-pan img{height:240px}
+.pano-feature .pano-hint{padding:12px var(--gutter) 0;font-size:13px;color:var(--text-inverse)}
+.pano-feature .pano-caption{padding:16px var(--gutter) 24px}
+.pano-feature .pano-actions{margin-left:0}
+}
+@media(min-width:861px){.pano-feature .pano-hint{display:none}}
