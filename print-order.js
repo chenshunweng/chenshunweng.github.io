@@ -57,7 +57,9 @@
       copy.textContent = t('Copy manually','Manuell kopieren','手动复制');
     }
   };
+  let lastFocus = null;
   el('orderClose').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => { lastFocus?.focus?.(); });
   dialog.onclick = e => { if(e.target === dialog) dialog.close(); };
   function openOrder(card,tier) {
     active = card;
@@ -79,23 +81,34 @@
     copy.textContent = copyText;
     frame.value = tier ? 'wood' : 'plain';
     formats(['30x45','40x50','50x70'].indexOf(tier));
-    dialog.showModal();
+    lastFocus = document.activeElement;
+    if(!dialog.open) dialog.showModal();
+    el('orderClose').focus();
   }
   for(const card of cards) {
     const hero = card.id === 'the-long-avenue';
     const staticRow = card.querySelector('.card-buy-row');
     if(staticRow) {
+      // Quiet prints cards carry only the Buy print action. Download and
+      // bundle live once in the pricing area, so both may be absent here.
       const dl = staticRow.querySelector('.download-trigger');
-      const dlUrl = new URL(dl.href); dlUrl.searchParams.set('locale', lang); dl.href = dlUrl.href;
-      dl.textContent = t('Download JPEG','JPEG herunterladen','下载 JPEG') + ' · ' + (hero ? '€12.90' : '€6.90');
+      if(dl) {
+        const dlUrl = new URL(dl.href); dlUrl.searchParams.set('locale', lang); dl.href = dlUrl.href;
+        dl.textContent = t('Download JPEG','JPEG herunterladen','下载 JPEG') + ' · ' + (hero ? '€12.90' : '€6.90');
+      }
       const btn = staticRow.querySelector('.order-trigger');
-      btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
-      btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
-      btn.onclick = e => { e.preventDefault(); openOrder(card); };
+      if(btn) {
+        btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
+        btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
+        const tier = new URL(btn.href, location.href).searchParams.get('tier');
+        btn.onclick = e => { e.preventDefault(); openOrder(card, tier); };
+        card.querySelector('img').onclick = () => btn.click();
+      }
       const bundle = card.querySelector('.bundle-link');
-      bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
-      bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
-      card.querySelector('img').onclick = () => btn.click();
+      if(bundle) {
+        bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
+        bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
+      }
       continue;
     }
     const dl = document.createElement('a');
