@@ -157,13 +157,13 @@
 #work .editorial-grid:not(.filtered) .editorial-card:nth-child(14){order:14}
 #work .editorial-card .photo-wrap img{width:100%;height:auto}
 #work .editorial-card .card-bottom{border-bottom:0;padding:32px 0 0}
-#work .editorial-card .card-title{margin-bottom:12px}
+#work .editorial-card .card-title{margin-bottom:12px;font-size:clamp(25px,2.7vw,41px)}
 #work .card-view{margin-top:16px}
 }
 @media(min-width:981px){
-#work .editorial-grid:not(.filtered){gap:128px 64px}
-#work .editorial-grid:not(.filtered) .editorial-card.is-landscape{flex-basis:calc((100% - 64px)*9/13)}
-#work .editorial-grid:not(.filtered) .editorial-card.is-portrait{flex-basis:calc((100% - 64px)*4/13)}
+#work .editorial-grid:not(.filtered){gap:112px 56px}
+#work .editorial-grid:not(.filtered) .editorial-card.is-landscape{flex-basis:calc((100% - 56px)*9/13)}
+#work .editorial-grid:not(.filtered) .editorial-card.is-portrait{flex-basis:calc((100% - 56px)*4/13)}
 }
 @media(max-width:860px){
 #work .editorial-grid:not(.filtered){grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px;align-items:start}
@@ -845,3 +845,25 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
 .pano-feature .pano-actions{margin-left:0}
 }
 @media(min-width:861px){.pano-feature .pano-hint{display:none}}
+
+/* Home series: stagger the smaller print without cropping either frame. */
+@media(min-width:861px){
+ #work #collections:not(.filtered) .editorial-card.is-portrait{margin-top:clamp(84px,9vw,144px)}
+ #work #collections:not(.filtered) .editorial-card.is-portrait:nth-child(4n){margin-top:clamp(60px,6vw,96px)}
+}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+ #work .editorial-card:not(:hover):not(:focus-within) .card-view{opacity:0}
+}
+#work .pano-feature--closing{background:transparent;color:var(--text-primary);max-width:1080px;width:80%;margin:clamp(80px,10vw,160px) auto 0}
+#work .pano-caption{padding:24px 0 0}
+#work .pano-caption h2,#work .pano-actions a{color:var(--text-primary);border-color:var(--text-accent)}
+#work .pano-loc,#work .pano-hint{color:var(--text-secondary)}
+#work .pano-caption .section-label{color:var(--text-accent)}
+#work .pano-open{display:block}
+@media(max-width:860px){
+ #work .pano-feature--closing{width:100%;margin-top:56px}
+ #work .pano-open{display:none}
+ #work .pano-pan{margin:0}
+ #work .pano-pan img{height:220px}
+ #work .pano-hint{padding:12px 0 0}
+}
