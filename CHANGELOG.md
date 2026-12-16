@@ -1,3 +1,7 @@
+## 2026-12-16 Wild Encounters — two winter studies
+
+Selected one frame per motif. Added six metadata-free WebP derivatives, two detail pages, adjacent navigation, archive and catalog records, sitemap entries, gallery counts and title translations. Kept the homepage cover and existing titles. Omitted direct JPEG checkout on new detail pages pending fulfillment mapping. Verified local dimensions, links and data consistency. Live mobile, favorites persistence and checkout untested at commit time. No originals uploaded.
+
 ## 2026-12-16 Trust copy at decision points
 
 What: buy modal now states 14 day withdrawal and damaged or wrong print remedy before checkout; prints FAQ covers wrong print and missing or wrong JPEG; licensing FAQ covers no obligation inquiry, scope change re quote, wrong file resend, personal reply timing; contact form repeats no obligation and reply timing. Why: three pre payment doubts, exit, remedy, fallback, were answered only on policy pages. How: concise copy near decision points, three languages via existing locale dictionary and modal language function, no price or checkout link changes, version strings bumped. Verify: modal and FAQ text present in EN DE ZH, links unchanged.

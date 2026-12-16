@@ -1,5 +1,7 @@
 /* Original titles remain canonical; these are their editorial localisations. */
 window.CW_PHOTO_LOCALES = `
+The Shape of Water|水的轮廓|Die Form des Wassers
+Winter Perch|冬栖|Winterruhe
 Under the Imperial Sky|皇城之下|Unter dem Himmel der Kaiser
 Above the Clouds|云端之上|Über den Wolken
 Water and Stone|水与石|Wasser und Stein
