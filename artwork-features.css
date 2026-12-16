@@ -88,3 +88,5 @@
 .artwork-actions .artwork-quiet-link{border:0;background:transparent;min-height:44px;padding:8px 4px;font:500 13px/1.5 var(--sans,Inter,Arial,sans-serif);color:var(--text-secondary);text-decoration:underline;text-underline-offset:4px;overflow-wrap:break-word;hyphens:auto}
 .artwork-actions .artwork-quiet-link:hover,.artwork-actions .artwork-quiet-link:focus-visible{color:var(--text-accent)}
 @media(max-width:600px){.artwork-actions{max-width:100%;margin-top:16px}.artwork-quiet-links{gap:4px 12px}}
+
+.pano-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.pano-scroll img{width:100%;height:auto;max-width:none}@media(max-width:860px){.pano-scroll img{width:1600px}}
