@@ -56,6 +56,12 @@ Selected photographs · For your space|精选摄影 · 为你的空间而作|Aus
 Art prints.|艺术微喷。|Kunstdrucke.
 Choose a photograph, then select a size and frame. Prints from €39, framed prints from €79. EU shipping included.|选一张喜欢的照片，再选尺寸和装框。无框 €39 起，带框 €79 起，含欧盟运费。|Wählen Sie Ihr Motiv und anschließend Format und Rahmen. Drucke ab 39 €, gerahmt ab 79 €. EU-Versand inklusive.
 A selection of quiet moments, landscapes and architectural studies to live with. Enquire about a photograph, your preferred size and presentation. Every print preserves the original composition.|将静谧时刻、风光与建筑之美带入日常。欢迎咨询作品、印刷尺寸及装框方式，每幅艺术微喷均保留原始构图。|Ausgewählte stille Momente, Landschaften und Architekturmotive für Ihr Zuhause. Fragen Sie nach Ihrem Wunschmotiv, Format und der Präsentation. Jeder Druck bewahrt die ursprüngliche Komposition.
+Shop art prints|选购艺术微喷|Kunstdrucke kaufen
+Buy print · from €39|购买作品 · €39 起|Druck kaufen · ab 39 €
+Download JPEG · €6.90|下载 JPEG · €6.90|JPEG herunterladen · 6,90 €
+Download JPEG · €12.90|下载 JPEG · €12.90|JPEG herunterladen · 12,90 €
+3 for €14.90|3 张 €14.90|3 für 14,90 €
+3 for €14.90 (excl. The Long Avenue)|3 张 €14.90（不含主推）|3 für 14,90 € (ohne The Long Avenue)
 Request a print quote|咨询印刷报价|Druckangebot anfragen
 Request a print|咨询印刷|Kunstdruck anfragen
 Collection navigation|专题导航|Seriennavigation
