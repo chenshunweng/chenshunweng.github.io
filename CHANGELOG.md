@@ -1,3 +1,7 @@
+## 2026-12-16 Portfolio selection across five series
+
+Added 18 photographs across Berlin (4), coast (2), night (3), nature (5) and wildlife (4). Chose varied compositions and checked similar existing subjects. Added 54 sRGB WebP previews, localized titles, individual pages, adjacent navigation, related works, catalog, collection cards, image schema and sitemap. Versioned the gallery assets. Homepage counts 421 regular works, with the Lindos panorama separate. Original files stay private. Checked dimensions and references locally. Browser and payment flows unverified at commit time.
+
 ## 2026-12-16 Wild Encounters — two winter studies
 
 Selected one frame per motif. Added six metadata-free WebP derivatives, two detail pages, adjacent navigation, archive and catalog records, sitemap entries, gallery counts and title translations. Kept the homepage cover and existing titles. Omitted direct JPEG checkout on new detail pages pending fulfillment mapping. Verified local dimensions, links and data consistency. Live mobile, favorites persistence and checkout untested at commit time. No originals uploaded.

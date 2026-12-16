@@ -1,5 +1,23 @@
 /* Original titles remain canonical; these are their editorial localisations. */
 window.CW_PHOTO_LOCALES = `
+Yellow Above the Street|高架上的黄线|Gelb über der Straße
+Brick by Brick|砖墙与台阶|Stufe für Stufe
+A Tree in Shadow|白墙树影|Ein Baum aus Schatten
+Last Sun over Berlin|柏林落日|Letzte Sonne über Berlin
+A Tower in the Blue Hour|蓝调时分的塔楼|Ein Turm zur blauen Stunde
+The Bridge at Dusk|暮色中的桥|Die Brücke in der Dämmerung
+Violet over the Elbe|易北河上的紫霞|Violett über der Elbe
+Pillars in the Mist|雾中石峰|Felstürme im Dunst
+Between Moss and Stone|苔石之间|Zwischen Moos und Stein
+Poised on a Leaf|停在叶尖|Auf der Blattspitze
+The Woodland Floor|林间落叶|Waldboden
+One Lit Branch|一枝向光|Ein Ast im Licht
+At the End of the Pier|栈桥尽头|Am Ende des Stegs
+Beyond the Rocks|礁石之外|Hinter den Felsen
+Under Cover|母亲的怀抱|Geborgen
+Just Above the Waves|离水一枝|Knapp über den Wellen
+The Still Heron|静立的苍鹭|Der reglose Reiher
+Liquid Gold|流金|Flüssiges Gold
 The Shape of Water|水的轮廓|Die Form des Wassers
 Winter Perch|冬栖|Winterruhe
 Under the Imperial Sky|皇城之下|Unter dem Himmel der Kaiser
