@@ -68,20 +68,16 @@ function buyRow(path,title){
   buy.href='/prints.html?lang='+buyLang+'&buy='+encodeURIComponent(slug)+(hero?'&tier=30x45':'');
   buy.textContent=buyT('Buy print','Druck kaufen','购买作品')+' · '+buyT('from €39','ab 39 €','€39 起');
   buy.setAttribute('aria-label',buy.textContent+' — '+title);
-  const bundle=document.createElement('a');bundle.className='bundle-link';bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+buyLang;bundle.textContent=buyT('3 for €14.90','3 für 14,90 €','3 张 €14.90')+(hero?buyT(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）'):'');row.append(dl,buy,bundle);return row;
+  const bundle=document.createElement('a');bundle.className='bundle-link';bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+buyLang;bundle.textContent=buyT('3 for €14.90','3 für 14,90 €','3 张 €14.90')+(hero?buyT(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）'):'');row.append(buy,dl,bundle);return row;
 }
-function addCardBuyRow(card,i){
-  if(card.parentElement?.classList.contains('photo-card-wrap'))return;
-  const p=photos[i]; if(!p)return;
-  const wrap=document.createElement('div');wrap.className='photo-card-wrap';
-  wrap.style.setProperty('--ratio',card.style.getPropertyValue('--ratio')||p.ratio);
-  card.before(wrap);wrap.append(card,buyRow(photoLink(id,p),p.title));
-}
-function bindPhotoCard(card,i){addCardBuyRow(card,i);card.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openPhoto(i,card);});}
+function bindPhotoCard(card,i){card.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openPhoto(i,card);});}
 if(!project){
  if(!$('#collections').children.length){const order=volumes.map(v=>v.id);for(const key of order){const v=volumes.find(v=>v.id===key);if(!v)continue;const a=document.createElement('a');a.className='editorial-card';a.href=link(key);a.innerHTML=`<div class="photo-wrap"><img src="${v.coverThumb}" srcset="${v.coverSrcset}" sizes="(max-width: 850px) 90vw, 58vw" alt="${v.title}" loading="lazy" decoding="async" style="aspect-ratio:${v.ratio}"></div><div class="card-bottom"><div><h3 class="card-title">${v.title}</h3><div class="card-note">${v.subtitle} · ${v.count} photographs</div></div><span class="card-index">View project</span></div>`;$('#collections').append(a);}}$('#collectionTotal').textContent=`${volumes.length} photographic series · ${volumes.reduce((n,v)=>n+v.count,0)} photographs`;
  function header(){ $('#header').classList.toggle('solid',scrollY>90); }header();addEventListener('scroll',header,{passive:true});if(legacy==='work'||legacy==='about')requestAnimationFrame(()=>document.getElementById(legacy)?.scrollIntoView());
-}else{document.body.classList.add('project-mode');document.title=project.title+' | Chenshun Weng Photography';document.querySelector('link[rel=canonical]').href="https://www.chenshunweng.com"+link(id);$('#projectLabel').textContent=project.subtitle+' · Photography';$('#projectTitle').textContent=project.title+'.';$('#projectNote').textContent=project.note;const cover=$('#projectCover');if(!cover.hasAttribute('srcset')){cover.sizes='90vw';cover.srcset=project.coverSrcset;cover.src=project.coverThumb;cover.width=project.coverWidth;cover.height=project.coverHeight;cover.fetchPriority='high';}$('#projectCover').alt=project.title;$('#projectCount').textContent=project.count+' selected photographs';const next=volumes[(volumes.indexOf(project)+1)%volumes.length];$('#nextProject').href=link(next.id);$('#nextProjectTitle').textContent=next.title;window.loadVolume(id).then(list=>{photos=list;const existing=[...document.querySelectorAll('#photoGrid .photo-card')];if(existing.length===photos.length&&existing.every((card,i)=>card.dataset.photoId===photos[i].id)){existing.forEach(bindPhotoCard);return;}$('#photoGrid').replaceChildren();let row=[],total=0;function flush(){if(!row.length)return;const el=document.createElement('div');el.className='photo-row';el.style.setProperty('--row-fill',Math.min(100,total/2.8*100)+'%');for(const [p,i] of row){const b=document.createElement('a');b.className='photo-card';b.href=photoLink(id,p);b.dataset.photoId=p.id;b.style.setProperty('--ratio',p.ratio);b.innerHTML=`<img loading="lazy" decoding="async" src="${p.thumb}" srcset="${p.srcset}" sizes="(max-width: 540px) 90vw, (max-width: 850px) 45vw, 42vw" width="${p.width}" height="${p.height}" alt="${p.title} — ${p.location||project.title} | Chenshun Weng Photography" style="aspect-ratio:${p.ratio}"><div class="photo-caption"><span>${p.title}</span><small>${p.location&&p.location!==p.title?p.location:String(i+1).padStart(2,'0')}</small></div>`;el.append(b);bindPhotoCard(b,i);}$('#photoGrid').append(el);row=[];total=0;}photos.forEach((p,i)=>{row.push([p,i]);total+=p.ratio;if(total>=2.8||row.length>=4)flush();});flush();}).catch(()=>{if($('#photoGrid').querySelector('.photo-card'))return;$('#photoGrid').innerHTML='<p class="loading">The collection could not be loaded. Please refresh.</p>';});}
+}else{document.body.classList.add('project-mode');document.title=project.title+' | Chenshun Weng Photography';document.querySelector('link[rel=canonical]').href="https://www.chenshunweng.com"+link(id);$('#projectLabel').textContent=project.subtitle+' · Photography';$('#projectTitle').textContent=project.title+'.';$('#projectNote').textContent=project.note;const cover=$('#projectCover');if(!cover.hasAttribute('srcset')){cover.sizes='90vw';cover.srcset=project.coverSrcset;cover.src=project.coverThumb;cover.width=project.coverWidth;cover.height=project.coverHeight;cover.fetchPriority='high';}$('#projectCover').alt=project.title;$('#projectCount').textContent=project.count+' selected photographs';const next=volumes[(volumes.indexOf(project)+1)%volumes.length];
+const commerceLine=document.createElement('p');commerceLine.className='collection-commerce';commerceLine.dataset.noLocalize='';
+commerceLine.textContent=buyT('Every photograph is available as a print from \u20ac39 or a JPEG download for \u20ac6.90. Open a work to see sizes and buy.','Jedes Foto ist als Druck ab 39 \u20ac oder als JPEG Download f\u00fcr 6,90 \u20ac erh\u00e4ltlich. \u00d6ffnen Sie ein Werk f\u00fcr Gr\u00f6\u00dfen und Kauf.','每件作品都可购买 \u20ac39 起的印刷品，或 \u20ac6.90 的 JPEG 下载。打开作品查看尺寸并购买。');
+$('#projectNote')?.after(commerceLine);$('#nextProject').href=link(next.id);$('#nextProjectTitle').textContent=next.title;window.loadVolume(id).then(list=>{photos=list;const existing=[...document.querySelectorAll('#photoGrid .photo-card')];if(existing.length===photos.length&&existing.every((card,i)=>card.dataset.photoId===photos[i].id)){existing.forEach(bindPhotoCard);return;}$('#photoGrid').replaceChildren();let row=[],total=0;function flush(){if(!row.length)return;const el=document.createElement('div');el.className='photo-row';el.style.setProperty('--row-fill',Math.min(100,total/2.8*100)+'%');for(const [p,i] of row){const b=document.createElement('a');b.className='photo-card';b.href=photoLink(id,p);b.dataset.photoId=p.id;b.style.setProperty('--ratio',p.ratio);b.innerHTML=`<img loading="lazy" decoding="async" src="${p.thumb}" srcset="${p.srcset}" sizes="(max-width: 540px) 90vw, (max-width: 850px) 45vw, 42vw" width="${p.width}" height="${p.height}" alt="${p.title} — ${p.location||project.title} | Chenshun Weng Photography" style="aspect-ratio:${p.ratio}"><div class="photo-caption"><span>${p.title}</span><small>${p.location&&p.location!==p.title?p.location:String(i+1).padStart(2,'0')}</small></div>`;el.append(b);bindPhotoCard(b,i);}$('#photoGrid').append(el);row=[];total=0;}photos.forEach((p,i)=>{row.push([p,i]);total+=p.ratio;if(total>=2.8||row.length>=4)flush();});flush();}).catch(()=>{if($('#photoGrid').querySelector('.photo-card'))return;$('#photoGrid').innerHTML='<p class="loading">The collection could not be loaded. Please refresh.</p>';});}
 function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFocus;lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];$('#lightboxImg').src=p.src;$('#lightboxImg').alt=p.title;$('#lightboxSeries').textContent=project.title;$('#lightboxCaption').innerHTML=`${p.title}<small>${lightIndex+1} / ${photos.length}</small>`;$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#lightboxClose').focus();}function closePhoto(){$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus();}$('#lightboxClose').onclick=closePhoto;$('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);$('#lightboxNext').onclick=()=>openPhoto(lightIndex+1);addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')openPhoto(lightIndex-1);if(e.key==='ArrowRight')openPhoto(lightIndex+1);});
 
 ;
@@ -175,6 +171,40 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
   }
   // On narrow screens a deliberate horizontal swipe changes the open photograph.
   const viewer = $('#lightbox');
+
+    function ensureLightboxStage(){
+      let stage=viewer.querySelector('.lightbox-stage');
+      if(stage)return stage;
+      stage=document.createElement('div');stage.className='lightbox-stage';
+      const rail=document.createElement('nav');rail.className='lightbox-rail';
+      rail.setAttribute('aria-label',buyT('Photographs in this series','Fotos dieser Serie','本系列作品'));
+      const main=viewer.querySelector('.lightbox-main');
+      const panel=document.createElement('aside');panel.className='lightbox-panel';
+      viewer.append(stage);
+      stage.append(rail,main,panel);
+      return stage;
+    }
+    function syncLightboxRail(stage){
+      const rail=stage.querySelector('.lightbox-rail');
+      if(rail.childElementCount!==photos.length){
+        rail.replaceChildren();
+        photos.forEach((item,i)=>{
+          const b=document.createElement('button');b.type='button';b.className='lightbox-thumb';
+          b.setAttribute('aria-label',item.title);
+          const im=document.createElement('img');im.src=item.thumb;im.alt='';im.loading='lazy';im.decoding='async';
+          if(item.width&&item.height){im.width=item.width;im.height=item.height;}
+          b.append(im);
+          b.addEventListener('click',()=>openPhoto(i));
+          rail.append(b);
+        });
+      }
+      [...rail.children].forEach((b,i)=>{
+        const active=i===lightIndex;
+        b.classList.toggle('is-current',active);
+        if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+      });
+      rail.children[lightIndex]?.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
   if (viewer) {
     let start = null;
     viewer.addEventListener('touchstart', e => {
@@ -221,41 +251,44 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
         originalOpen(index,trigger);
         p.src=full;
         window.portfolioAnalytics?.photo(p,project);
+        // Three zone artwork view: series rail, photograph, information panel.
+        const stage=ensureLightboxStage();
+        const panel=stage.querySelector('.lightbox-panel');
+        const caption=$('#lightboxCaption');
+        caption.replaceChildren();
+        const titleEl=document.createElement('span');titleEl.className='lightbox-title';titleEl.textContent=p.title;
+        const placeEl=document.createElement('small');placeEl.className='lightbox-place';placeEl.textContent=p.location||project.title;
+        const counterEl=document.createElement('small');counterEl.className='lightbox-counter';counterEl.textContent=(lightIndex+1)+' / '+photos.length;
+        const priceEl=document.createElement('p');priceEl.className='lightbox-price';priceEl.dataset.noLocalize='';
+        const heroWork=photoLink(project.id,p).endsWith('the-long-avenue.html');
+        priceEl.textContent=buyT('Print from \u20ac39 \u00b7 JPEG '+(heroWork?'\u20ac12.90':'\u20ac6.90'),'Druck ab 39 \u20ac \u00b7 JPEG '+(heroWork?'12,90 \u20ac':'6,90 \u20ac'),'印刷品 \u20ac39 起 \u00b7 JPEG '+(heroWork?'\u20ac12.90':'\u20ac6.90'));
+        caption.append(titleEl,placeEl,counterEl,priceEl);
         const buyActions=buyRow(photoLink(project.id,p),p.title);
         buyActions.classList.add('lightbox-buy-row');
-        $('#lightboxCaption').append(buyActions);
+        caption.append(buyActions);
         const actions=document.createElement('div');
-        actions.className='photo-inquiry-actions';
+        actions.className='photo-inquiry-actions lightbox-secondary';
         const artwork=document.createElement('a');
         artwork.href=photoLink(project.id,p);
         artwork.textContent='Artwork page';
-        actions.append(artwork);
         if(window.portfolioFeatures){
           const path=photoLink(project.id,p);
-          actions.prepend(window.portfolioFeatures.saveButton(path));
+          actions.append(window.portfolioFeatures.saveButton(path));
+          actions.append(artwork);
           const previewLink=document.createElement('a');
           previewLink.href=window.portfolioFeatures.previewURL(path);
           previewLink.textContent='Frame preview';
           actions.append(previewLink);
-        }
+        }else actions.append(artwork);
         for(const [type,label] of [['print','Request a print'],['license','License this photograph']]){
           const a=document.createElement('a');
           a.href='/contact.html?type='+type+'&photo='+encodeURIComponent(p.title);
           a.textContent=label;
           actions.append(a);
         }
-        const more=document.createElement('details');
-        more.className='lightbox-more';
-        const summary=more.appendChild(document.createElement('summary'));
-        summary.textContent='More options';
-        const panel=more.appendChild(document.createElement('div'));
-        panel.append(...actions.querySelectorAll('a'));
-        actions.append(more);
-        const flatActions=document.createElement('div');
-        flatActions.className='lightbox-inline-links';
-        flatActions.append(...[...panel.children].map(link=>link.cloneNode(true)));
-        actions.append(flatActions);
-        $('#lightboxCaption').append(actions);
+        caption.append(actions);
+        panel.replaceChildren(caption);
+        syncLightboxRail(stage);
         imageMotion?.cancel();
         if (!reducedMotion.matches && !matchMedia('(max-width:650px)').matches && img.animate) {
           imageMotion=img.animate([{opacity:.58,transform:wasOpen?'scale(.99)':'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:wasOpen?180:280,easing:'cubic-bezier(.2,.7,.25,1)'});
