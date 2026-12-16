@@ -608,7 +608,7 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
 }
 
 .footer-ig{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;text-decoration:none}.footer-ig:hover{text-decoration:underline}.prints-ig{margin-top:56px;padding-top:32px;border-top:1px solid var(--border)}.prints-ig p{max-width:600px}
-</style><script src="/site-locales.js?v=19" defer></script><script src="/photo-locales.js?v=2" defer></script><script src="/site-experience.js?v=6" defer></script><style>
+</style><script src="/site-locales.js?v=20" defer></script><script src="/photo-locales.js?v=2" defer></script><script src="/site-experience.js?v=6" defer></script><style>
 .print-card img{cursor:pointer}
 .print-card{scroll-margin-top:24px}
 .card-buy-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bundle-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:0;color:var(--muted,#77756f);text-decoration:underline;text-underline-offset:4px;padding:8px 0}.bundle-link:hover,.bundle-link:focus-visible{color:#8a735c}.card-buy-row .button{flex:1 1 0;min-width:0;min-height:48px;padding:12px 8px;text-align:center;font-size:12px;line-height:1.45;overflow-wrap:break-word}.print-card .download-trigger{background:transparent}.print-card .order-trigger,#payPrint{background:var(--ink);color:var(--paper);font-weight:700;min-height:48px}#payPrint{width:100%}
@@ -625,13 +625,9 @@ body:has(#printOrder[open]){overflow:hidden}
 #orderImage{width:100%;max-height:64vh;object-fit:contain}
 #orderTitle{font:400 30px/1.1 var(--serif);margin:8px 26px 18px 0}
 #orderClose{position:absolute;right:4px;top:4px;font-size:25px;border:0;background:transparent;cursor:pointer;width:44px;height:44px}
-#printOrder label,#copyHelp,#shipNote{display:block;font:400 14px/1.45 var(--sans);margin:12px 0 5px}
-#printOrder select,.order-ref{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--muted);padding:8px;min-height:44px;font-size:16px}
-.order-ref{display:flex;padding:0;margin-bottom:16px}
-#orderCode{min-width:0;flex:1;background:transparent;border:0;padding:8px;font-size:16px}
-#copyTitle{background:transparent;border:0;border-left:1px solid var(--line);font-size:13px;padding:8px;cursor:pointer}
-#orderPreview[hidden]{display:none}
-#orderPreview:not([hidden]){display:inline-block;margin-top:8px;text-decoration:underline;font-size:14px}
+#printOrder label,#shipNote{display:block;font:400 14px/1.45 var(--sans);margin:12px 0 5px}
+#printOrder select{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--muted);padding:8px;min-height:44px;font-size:16px}
+#orderPreview{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:underline;font-size:14px}
 @media(max-width:680px){.order-body{display:block;padding:18px}#orderImage{height:17dvh}#orderTitle{margin:8px 0;font-size:24px;text-align:center}.pricing th:first-child{width:36%}.pricing td{font-size:14px}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.chenshunweng.com/#person","name":"Chenshun Weng","url":"https://www.chenshunweng.com/","sameAs":["https://www.instagram.com/chenshun.weng/"]},{"@type":"Product","@id":"https://www.chenshunweng.com/prints.html#product","name":"Fine art prints by Chenshun Weng","description":"Fine art prints by Chenshun Weng from €39, framed from €79. Printed on demand on premium matte paper, EU shipping included.","url":"https://www.chenshunweng.com/prints.html","image":"https://www.chenshunweng.com/photos-v2/62ff696d937e74d7feb7.webp","brand":{"@id":"https://www.chenshunweng.com/#person"},"inLanguage":"en","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"39","highPrice":"119","url":"https://www.chenshunweng.com/prints.html","seller":{"@id":"https://www.chenshunweng.com/#person"}}}]}</script></head>
 <body><header><a class="brand" href="/">Chenshun Weng<small>PHOTOGRAPHY</small></a><nav aria-label="Main navigation"><a href="/#work">Work</a><a aria-current="page" href="/prints.html">Prints</a><a href="/licensing.html">Licensing</a><a href="/#about">About</a><a href="/saved.html" data-saved-count>Saved</a><a href="/contact.html">Contact</a></nav></header>
@@ -675,22 +671,20 @@ body:has(#printOrder[open]){overflow:hidden}
 <p>No withdrawal after the download is provided (§ 356 para. 5 BGB), see <a href="/shipping.html">terms</a>. No VAT under § 19 UStG.</p>
 </section>
 <div class="details"><div><h2>Made for your space.</h2><p>Tell me your preferred dimensions, framing needs and delivery country. For custom sizes and canvas, formats and a personalised quotation will be confirmed before any purchase.</p><a class="button" href="/contact.html?type=print">Ask about a print</a></div><div><h2>Beyond this selection.</h2><p>Interested in another work from the archive? Include its title in your inquiry and we can discuss whether a print is available.</p><a class="button" href="/#work">Explore the archive</a></div></div><p class="rights">Print inquiries do not constitute an order. Image copyright remains with the photographer.</p><section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions.</h2>
-<details><summary>How do I order a print?</summary><p>For a print: select Buy print under your photograph, choose the finish and size, and enter the photo title at checkout. For a JPEG download: use the Download button under the artwork — single photos check out directly, with no title to enter; for the 3- and 6-photo packs, enter the titles at checkout. For custom sizes, request a quote.</p></details>
+<details><summary>How do I order a print?</summary><p>For a print: select Buy print under your photograph, choose the finish and size, and check out. The artwork is carried into checkout automatically, so there is no title to enter. For a JPEG download: use the Download button under the artwork — single photos check out directly, with no title to enter; for the 3- and 6-photo packs, enter the titles at checkout. For custom sizes, request a quote.</p></details>
 <details><summary>How long does delivery take?</summary><p>Production takes about 3–6 business days, EU delivery usually adds 2–5 business days. Delivery is available within the EU only. Shipping is included and you receive a tracking link once your print ships.</p></details>
 <details><summary>What if my print arrives damaged?</summary><p>Contact me within 14 days of delivery with a photo of the damage: the print is reprinted or refunded, and you do not need to return the damaged print.</p></details>
 <details><summary>Can I order a different size or a photograph that is not listed here?</summary><p>Yes. Larger sizes, canvas and other photographs from the archive are available on request — mention the photograph and size in your inquiry.</p></details>
 </section>
 <section class="prints-ig" style="margin-top:56px;padding-top:32px;border-top:1px solid var(--line,#ddd)"><h2>Follow along on Instagram</h2><p>New photographs, print details and Berlin walks — follow <a href="https://www.instagram.com/chenshun.weng/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">@chenshun.weng</a> on Instagram.</p></section>
-</main><footer>© Chenshun Weng · All rights reserved. <a href="/copyright.html">Copyright &amp; permissions</a> <a href="/privacy.html">Privacy</a> <a href="/impressum.html">Legal notice</a> <a href="/shipping.html">Shipping &amp; returns</a></footer><script src="/business.js?v=6" defer></script><script src="/analytics.js?v=6" defer></script><script src="/artwork-features.js?v=15" defer></script><dialog id="printOrder" aria-labelledby="orderTitle" data-no-localize>
+</main><footer>© Chenshun Weng · All rights reserved. <a href="/copyright.html">Copyright &amp; permissions</a> <a href="/privacy.html">Privacy</a> <a href="/impressum.html">Legal notice</a> <a href="/shipping.html">Shipping &amp; returns</a></footer><script src="/business.js?v=6" defer></script><script src="/analytics.js?v=6" defer></script><script src="/artwork-features.js?v=16" defer></script><dialog id="printOrder" aria-labelledby="orderTitle" data-no-localize>
 <div class="order-body">
 <button id="orderClose" type="button" aria-label="Close">×</button>
 <img id="orderImage" alt="">
 <div><h2 id="orderTitle"></h2>
 <label id="frameLabel" for="orderFrame"></label><select id="orderFrame"><option value="plain"></option><option value="wood"></option></select>
 <label id="sizeLabel" for="orderSize"></label><select id="orderSize"></select>
-<a id="orderPreview" hidden>Frame preview</a>
-<label id="copyHelp" for="orderCode"></label>
-<div class="order-ref"><input readonly id="orderCode"><button id="copyTitle" type="button" aria-live="polite"></button></div>
+<a id="orderPreview">Frame preview</a>
 <a id="payPrint" class="button" target="_blank" rel="noopener"></a>
 <p id="shipNote"></p></div></div></dialog>
-<script src="/print-order.js?v=8" defer></script></body></html>
+<script src="/print-order.js?v=9" defer></script></body></html>

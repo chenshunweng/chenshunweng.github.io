@@ -123,7 +123,7 @@ savedGrid.append(card);}
     }
     if(preview){
       const requested=new URLSearchParams(location.search).get('art');
-      const p=byPath.get(requested)||list.find(x=>x.title==='Islands and blue water')||list[0];
+      const p=byPath.get(requested)||list.find(x=>requested&&x.path.endsWith('-'+requested.replace(/^\/photo\//,'').replace(/\.html$/,'')+'.html'))||list.find(x=>x.title==='Islands and blue water')||list[0];
       const photoSelect=document.querySelector('#previewArtwork');for(const work of list){const o=el('option','',work.title+' — '+work.collection);o.value=work.path;photoSelect.append(o);}
       photoSelect.value=p.path;
       const size=document.querySelector('#previewSize'), frame=document.querySelector('#previewFrame'), mat=document.querySelector('#previewMat');
@@ -173,7 +173,7 @@ savedGrid.append(card);}
         dimensions.textContent='Image: '+Math.round(w)+' × '+Math.round(h)+' cm · Framed: approx. '+Math.round(outerW)+' × '+Math.round(outerH)+' cm';
         artwork.href=work.path;save.dataset.saveArtwork=work.path;sync();
         const priceEl=document.querySelector('#previewPrice');
-        const slug=buySlugs[work.path], lang=window.CW_MODE?.lang||'en';
+        const slug=buySlugs[work.path]||work.path.split('/').pop().replace(/\.html$/,''), lang=window.CW_MODE?.lang||'en';
         const label=lang==='de'?'Gerahmt':lang==='zh'?'带框':'Framed';
         if(priceEl)priceEl.textContent=slug?label+' · €'+tier.framed:'';
         buy.hidden=!slug;
