@@ -30,7 +30,6 @@
     'the-venetian-blue-hour':'/photo/night-night-32-the-venetian-blue-hour.html',
     'the-long-avenue':'/photo/berlin-berlin-20-the-long-avenue.html',
     'turquoise-among-the-pines':'/photo/coast-coast-10-turquoise-among-the-pines.html',
-    'a-peacock-in-profile':'/photo/wild-e3d4724eca9c-a-peacock-in-profile.html',
     'a-thousand-glimmers':'/photo/nature-ee4681ac642c-a-thousand-glimmers.html',
     'rails-into-the-mist':'/photo/autumn-dscf4248-rails-into-the-mist.html',
     'the-danube-at-blue-hour':'/photo/europe-35fc8cb5b503-the-danube-at-blue-hour.html',
@@ -143,12 +142,31 @@
     card.querySelector('img').onclick = () => btn.click();
   }
   const params = new URLSearchParams(location.search);
-  const selected = cards.find(c => c.id === params.get('buy'));
-  if(selected) openOrder(selected,params.get('tier'));
-  else if(params.get('buy')) {
-    fetch('/artwork-catalog.json?v=2').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-      const work=list.find(w=>w.path==='/photo/'+params.get('buy')+'.html');
-      if(work) openOrderData({slug:params.get('buy'),title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
+  const requested = params.get('buy');
+  const selected = cards.find(c => c.id === requested);
+  // A retired print must never turn into a different artwork at preview or checkout.
+  const retired = ['a-peacock-in-profile','wild-e3d4724eca9c-a-peacock-in-profile'].includes(requested);
+  if(retired || requested === 'coast-lindos-pano-the-bay-below-the-white-village') {
+    const original = retired ? 'A Peacock in Profile' : 'The Bay Below the White Village';
+    const note = document.createElement('aside');
+    note.className = 'feature-actions';
+    note.dataset.noLocalize = '';
+    note.setAttribute('role','status');
+    const copy = document.createElement('p');
+    copy.textContent = original + ' · ' + (retired
+      ? t('No longer available for direct purchase.','Nicht mehr direkt erhältlich.','已下架，无法直接购买。')
+      : t('Panorama prints are quoted individually.','Panoramadrucke auf Anfrage.','全景作品单独报价。'));
+    const ask = document.createElement('a');
+    ask.className = 'button';
+    ask.textContent = t('Ask about this print','Diesen Druck anfragen','咨询这张作品');
+    ask.href = '/contact.html?type=print&photo=' + encodeURIComponent(original) + '&lang=' + lang;
+    note.append(copy,ask);
+    (document.querySelector('main .intro') || grid).before(note);
+  } else if(selected) openOrder(selected,params.get('tier'));
+  else if(requested) {
+    fetch('/artwork-catalog.json?v=20261216-curated').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+      const work=list.find(w=>w.path==='/photo/'+requested+'.html');
+      if(work) openOrderData({slug:requested,title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
     }).catch(()=>{});
   }
 })();

@@ -856,3 +856,18 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
  #work .pano-pan img{height:220px}
  #work .pano-hint{padding:12px 0 0}
 }
+
+/* Compact mobile dialog: keep image height independent of the rail and details. */
+@media(max-width:860px) {
+  .lightbox-stage { grid-template-rows:max-content 62px max-content; align-content:start; }
+  .lightbox-stage .lightbox-main { height:calc(min(62svh, 520px) + 56px); }
+  .lightbox-stage #lightboxImg { min-height:0; max-height:62svh; }
+  .lightbox.is-pano .lightbox-main { height:auto; }
+  .lightbox-panel { height:max-content; }
+  .lightbox-top { position:sticky; top:0; z-index:5; background:var(--bg-inverse); }
+}
+@media(max-width:600px) {
+  .project-mode .project { padding-top:calc(var(--site-header-height,150px) + 16px); }
+  .project-head { padding-top:24px; padding-bottom:16px; }
+  .project-head p:not(.section-label) { font-size:17px; }
+}

@@ -62,15 +62,16 @@
     root.querySelector('.card-buy-row')?.remove();
     root.replaceChildren(price,buy,dl,...(bundle?[bundle]:[]),quiet);
   }
+  const inquiryOnlyPath='/photo/coast-lindos-pano-the-bay-below-the-white-village.html';
   const pageSlug=validPath(location.pathname)?location.pathname.split('/').pop().replace(/\.html$/,''):null;
   const slug=buySlugs[location.pathname]||pageSlug;
-  const actionsEl=slug&&document.querySelector('.artwork-actions');
+  const actionsEl=slug&&location.pathname!==inquiryOnlyPath&&document.querySelector('.artwork-actions');
   const staticDl=actionsEl&&actionsEl.querySelector('.download-trigger');
   const staticBuy=actionsEl&&actionsEl.querySelector('.order-trigger');
   if(actionsEl&&staticDl&&staticBuy){
     const lang=window.CW_MODE?.lang||'en';
     const hero=slug==='the-long-avenue';
-    staticDl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?'€12.90':'€6.90');
+    staticDl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?(lang==='de'?'12,90 €':'€12.90'):(lang==='de'?'6,90 €':'€6.90'));
     staticDl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
     staticBuy.textContent=(lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print')+' · '+(lang==='de'?'ab 39 €':lang==='zh'?'€39 起':'from €39');
     staticBuy.href='/prints.html?lang='+lang+'&buy='+slug+(hero?'&tier=30x45':'')+safeUtm();
@@ -80,20 +81,20 @@
   }else if(actionsEl){
     const quote=actionsEl.querySelector('a[href*="/contact.html"][href*="type=print"]');
     const lang=window.CW_MODE?.lang||'en';
-    const buy=document.createElement('a');
-    buy.className='button';
+    const buy=staticBuy&&staticBuy!==quote?staticBuy:document.createElement('a');
+    buy.classList.add('button');
     buy.dataset.noLocalize='';
     buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
     buy.href='/prints.html?lang='+lang+'&buy='+slug+(slug==='the-long-avenue'?'&tier=30x45':'')+safeUtm();
-    const dl=document.createElement('a');
-    dl.className='button'; dl.dataset.noLocalize='';
+    const dl=staticDl||document.createElement('a');
+    dl.classList.add('button'); dl.dataset.noLocalize='';
     const hero=slug==='the-long-avenue';
-    dl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?'€12.90':'€6.90');
+    dl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(hero?(lang==='de'?'12,90 €':'€12.90'):(lang==='de'?'6,90 €':'€6.90'));
     dl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
     const previewLink=actionsEl.querySelector('a[href*="/preview.html"]');
     if(previewLink&&safeUtm())previewLink.href=previewURL(location.pathname);
-    const bundle=document.createElement('a');
-    bundle.className='bundle-link'; bundle.dataset.noLocalize='';
+    const bundle=actionsEl.querySelector('.bundle-link')||document.createElement('a');
+    bundle.classList.add('bundle-link'); bundle.dataset.noLocalize='';
     bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+lang;
     bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90')+(hero?(lang==='de'?' (ohne The Long Avenue)':lang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):'');
     if(quote){
@@ -153,6 +154,7 @@ savedGrid.append(card);}
       if(Object.hasOwn(tiers,initialTier))size.value=initialTier;
       function render(){
         const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height;
+        const inquiryOnly=work.path===inquiryOnlyPath;
         const boxW=ratio>=1?tier.h:tier.w, boxH=ratio>=1?tier.w:tier.h;
         const w=Math.min(boxW,boxH*ratio), h=w/ratio;
         title.textContent=work.title;if(picture.getAttribute('src')!==work.src)picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
@@ -177,18 +179,19 @@ savedGrid.append(card);}
         const priceEl=document.querySelector('#previewPrice');
         const slug=buySlugs[work.path]||work.path.split('/').pop().replace(/\.html$/,''), lang=window.CW_MODE?.lang||'en';
         const label=lang==='de'?'Gerahmt':lang==='zh'?'带框':'Framed';
-        if(priceEl)priceEl.textContent=slug?label+' · €'+tier.framed:'';
-        buy.hidden=!slug;
-        buy.style.display=slug?'inline-flex':'none';
-        dl.hidden=!slug;
-        dl.style.display=slug?'inline-flex':'none';
-        dl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(slug==='the-long-avenue'?'€12.90':'€6.90');
-        if(slug)dl.href=(slug==='the-long-avenue'?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
+        if(priceEl)priceEl.textContent=inquiryOnly?(lang==='de'?'Panorama auf Anfrage':lang==='zh'?'全景版询价':'Panorama by inquiry'):slug?label+' · €'+tier.framed:'';
+        const direct=Boolean(slug&&!inquiryOnly);
+        buy.hidden=!direct;
+        buy.style.display=direct?'inline-flex':'none';
+        dl.hidden=!direct;
+        dl.style.display=direct?'inline-flex':'none';
+        dl.textContent=(lang==='de'?'JPEG herunterladen':lang==='zh'?'下载 JPEG':'Download JPEG')+' · '+(slug==='the-long-avenue'?(lang==='de'?'12,90 €':'€12.90'):(lang==='de'?'6,90 €':'€6.90'));
+        if(direct)dl.href=(slug==='the-long-avenue'?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
         else dl.removeAttribute('href');
         buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
-        if(slug)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value+safeUtm();
+        if(direct)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value+safeUtm();
         else buy.removeAttribute('href');
-        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':'');
+        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&lang='+lang+safeUtm()+(inquiryOnly?'':'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':''));
         status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';
       }
       [photoSelect,size,frame,mat,light].forEach(control=>control.addEventListener('change',render));

@@ -6,10 +6,11 @@
   // Self-test opt-out: ?selftest=1 or utm_source=selftest marks this browser
   // (all legacy keys, shared same-origin across the three sites) and the
   // current visit is not counted either. ?selftest=0 clears the mark.
+  const query=new URLSearchParams(location.search);
+  const marking=query.get('selftest')==='1'||(query.get('utm_source')||'').toLowerCase()==='selftest';
   (function(){
     try{
-      const q=new URLSearchParams(location.search);
-      const marking=q.get('selftest')==='1'||(q.get('utm_source')||'').toLowerCase()==='selftest';
+      const q=new URLSearchParams(query);
       const clearing=q.get('selftest')==='0';
       if(marking)optKeys.forEach(k=>localStorage.setItem(k,'1'));
       else if(clearing)optKeys.forEach(k=>localStorage.removeItem(k));
@@ -32,7 +33,7 @@
     catch{if(status)status.textContent='Your browser does not permit saving this preference.';}
   });}
   if(!['www.chenshunweng.com','chenshunweng.com'].includes(location.hostname))return;
-  if(automated||optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+  if(marking||automated||optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
   const queue=[];
   let ready=false;
   const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',reddit:'Reddit',nebenan:'nebenan.de',sparkuche:'SparKüche',kleinanzeigen:'Kleinanzeigen',google:'Google',bing:'Bing','500px':'500px'};

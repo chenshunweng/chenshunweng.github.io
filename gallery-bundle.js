@@ -56,13 +56,14 @@ const photoLink=(collection,p)=>'/photo/'+collection+'-'+p.id.toLowerCase()+'-'+
 
 const buyLang=window.CW_MODE?.lang||'en';
 const buyT=(en,de,zh)=>buyLang==='de'?de:buyLang==='zh'?zh:en;
+const downloadPrice=hero=>hero?buyT('€12.90','12,90 €','€12.90'):buyT('€6.90','6,90 €','€6.90');
 function buyRow(path,title){
   const slug=path.split('/').pop().replace(/\.html$/,'');
   const hero=slug.endsWith('the-long-avenue');
   const row=document.createElement('div');row.className='card-buy-row';row.dataset.noLocalize='';
   const dl=document.createElement('a');dl.className='buy-btn download-btn';
   dl.href=(hero?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+buyLang+'&client_reference_id='+encodeURIComponent(slug);
-  dl.textContent=buyT('Download JPEG','JPEG herunterladen','下载 JPEG')+' · '+(hero?'€12.90':'€6.90');
+  dl.textContent=buyT('Download JPEG','JPEG herunterladen','下载 JPEG')+' · '+downloadPrice(hero);
   dl.setAttribute('aria-label',dl.textContent+' — '+title);
   const buy=document.createElement('a');buy.className='buy-btn print-btn';
   buy.href='/prints.html?lang='+buyLang+'&buy='+encodeURIComponent(slug)+(hero?'&tier=30x45':'');
@@ -76,9 +77,11 @@ if(!project){
  function header(){ $('#header').classList.toggle('solid',scrollY>90); }header();addEventListener('scroll',header,{passive:true});if(legacy==='work'||legacy==='about')requestAnimationFrame(()=>document.getElementById(legacy)?.scrollIntoView());
 }else{document.body.classList.add('project-mode');document.title=project.title+' | Chenshun Weng Photography';document.querySelector('link[rel=canonical]').href="https://www.chenshunweng.com"+link(id);$('#projectLabel').textContent=project.subtitle+' · Photography';$('#projectTitle').textContent=project.title+'.';$('#projectNote').textContent=project.note;const cover=$('#projectCover');if(cover&&!cover.hasAttribute('srcset')){cover.sizes='90vw';cover.srcset=project.coverSrcset;cover.src=project.coverThumb;cover.width=project.coverWidth;cover.height=project.coverHeight;cover.fetchPriority='high';}if(cover)cover.alt=project.title;$('#projectCount').textContent=project.count+' selected photographs';const next=volumes[(volumes.indexOf(project)+1)%volumes.length];
 const commerceLine=document.createElement('p');commerceLine.className='collection-commerce';commerceLine.dataset.noLocalize='';
-commerceLine.textContent=buyT('Most photographs are available as a print from \u20ac39 or a JPEG download for \u20ac6.90. The Lindos panorama is offered by inquiry. Open a work to see sizes and buy.','Die meisten Fotos sind als Druck ab 39 \u20ac oder als JPEG Download f\u00fcr 6,90 \u20ac erh\u00e4ltlich. Das Lindos Panorama gibt es auf Anfrage. \u00d6ffnen Sie ein Werk f\u00fcr Gr\u00f6\u00dfen und Kauf.','大多数作品可购买 \u20ac39 起的印刷品，或 \u20ac6.90 的 JPEG 下载。Lindos 全景通过询价提供。打开作品查看尺寸并购买。');
-$('#projectNote')?.after(commerceLine);$('#nextProject').href=link(next.id);$('#nextProjectTitle').textContent=next.title;window.loadVolume(id).then(list=>{photos=document.querySelector('.pano-feature--hero')?list.filter(p=>p.id!=='lindos-pano'):list;const existing=[...document.querySelectorAll('#photoGrid .photo-card')];if(existing.length===photos.length&&existing.every((card,i)=>card.dataset.photoId===photos[i].id)){existing.forEach(bindPhotoCard);return;}$('#photoGrid').replaceChildren();let row=[],total=0;function flush(){if(!row.length)return;const el=document.createElement('div');el.className='photo-row';el.style.setProperty('--row-fill',Math.min(100,Math.max(76,total/2.6*100))+'%');for(const [p,i] of row){const b=document.createElement('a');b.className='photo-card';b.href=photoLink(id,p);b.dataset.photoId=p.id;b.style.setProperty('--ratio',p.ratio);b.innerHTML=`<img loading="lazy" decoding="async" src="${p.thumb}" srcset="${p.srcset}" sizes="(max-width: 540px) 90vw, (max-width: 850px) 45vw, 42vw" width="${p.width}" height="${p.height}" alt="${p.title} — ${p.location||project.title} | Chenshun Weng Photography" style="aspect-ratio:${p.ratio}"><div class="photo-caption"><span>${p.title}</span><small>${p.location&&p.location!==p.title?p.location:String(i+1).padStart(2,'0')}</small></div>`;el.append(b);bindPhotoCard(b,i);}$('#photoGrid').append(el);row=[];total=0;}const costs=Array(photos.length+1).fill(0), widths=Array(photos.length).fill(1);for(let i=photos.length-1;i>=0;i--){let best=Infinity,sum=0;for(let k=1;k<=4&&i+k<=photos.length;k++){sum+=photos[i+k-1].ratio;const cost=(sum-2.85)**2+(k===1&&sum<2.6?3.4:0)+Math.max(0,sum-4)*4+costs[i+k];if(cost<=best){best=cost;widths[i]=k;}}costs[i]=best;}for(let i=0;i<photos.length;){const k=widths[i];for(let j=i;j<i+k;j++){row.push([photos[j],j]);total+=photos[j].ratio;}flush();i+=k;}}).catch(()=>{if($('#photoGrid').querySelector('.photo-card'))return;$('#photoGrid').innerHTML='<p class="loading">The collection could not be loaded. Please refresh.</p>';});}
-function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFocus;lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];$('#lightboxImg').src=p.src;$('#lightboxImg').alt=p.title;$('#lightboxSeries').textContent=project.title;$('#lightboxCaption').innerHTML=`${p.title}<small>${lightIndex+1} / ${photos.length}</small>`;$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#lightboxClose').focus();}function closePhoto(){$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus();}$('#lightboxClose').onclick=closePhoto;$('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);$('#lightboxNext').onclick=()=>openPhoto(lightIndex+1);addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')openPhoto(lightIndex-1);if(e.key==='ArrowRight')openPhoto(lightIndex+1);});
+commerceLine.textContent=id==='coast'
+  ? buyT('Prints and JPEG downloads are available for most works. Ask about the Lindos panorama.','Viele Motive gibt es als Kunstdruck oder JPEG. Das Lindos-Panorama ist auf Anfrage erhältlich.','多数作品提供印刷和 JPEG 下载。Lindos 全景请询价。')
+  : buyT('Open a photograph for print sizes, JPEG downloads and licensing.','Beim jeweiligen Motiv findest du Druckformate, JPEG-Downloads und Infos zur Lizenz.','打开作品可查看印刷尺寸、JPEG 下载和授权信息。');
+$('#photoGrid')?.after(commerceLine);$('#nextProject').href=link(next.id);$('#nextProjectTitle').textContent=next.title;window.loadVolume(id).then(list=>{photos=document.querySelector('.pano-feature--hero')?list.filter(p=>p.id!=='lindos-pano'):list;const existing=[...document.querySelectorAll('#photoGrid .photo-card')];if(existing.length===photos.length&&existing.every((card,i)=>card.dataset.photoId===photos[i].id)){existing.forEach(bindPhotoCard);return;}$('#photoGrid').replaceChildren();let row=[],total=0;function flush(){if(!row.length)return;const el=document.createElement('div');el.className='photo-row';el.style.setProperty('--row-fill',Math.min(100,Math.max(76,total/2.6*100))+'%');for(const [p,i] of row){const b=document.createElement('a');b.className='photo-card';b.href=photoLink(id,p);b.dataset.photoId=p.id;b.style.setProperty('--ratio',p.ratio);b.innerHTML=`<img loading="lazy" decoding="async" src="${p.thumb}" srcset="${p.srcset}" sizes="auto, (max-width: 540px) 90vw, (max-width: 850px) 45vw, 42vw" width="${p.width}" height="${p.height}" alt="${p.title} — ${p.location||project.title} | Chenshun Weng Photography" style="aspect-ratio:${p.ratio}"><div class="photo-caption"><span>${p.title}</span><small>${p.location&&p.location!==p.title?p.location:String(i+1).padStart(2,'0')}</small></div>`;el.append(b);bindPhotoCard(b,i);}$('#photoGrid').append(el);row=[];total=0;}const costs=Array(photos.length+1).fill(0), widths=Array(photos.length).fill(1);for(let i=photos.length-1;i>=0;i--){let best=Infinity,sum=0;for(let k=1;k<=4&&i+k<=photos.length;k++){sum+=photos[i+k-1].ratio;const cost=(sum-2.85)**2+(k===1&&sum<2.6?3.4:0)+Math.max(0,sum-4)*4+costs[i+k];if(cost<=best){best=cost;widths[i]=k;}}costs[i]=best;}for(let i=0;i<photos.length;){const k=widths[i];for(let j=i;j<i+k;j++){row.push([photos[j],j]);total+=photos[j].ratio;}flush();i+=k;}}).catch(()=>{if($('#photoGrid').querySelector('.photo-card'))return;$('#photoGrid').innerHTML='<p class="loading">The collection could not be loaded. Please refresh.</p>';});}
+function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#lightbox').classList.contains('open');lastFocus=trigger||lastFocus;lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];$('#lightboxImg').src=p.src;$('#lightboxImg').alt=p.title;$('#lightboxSeries').textContent=project.title;$('#lightboxCaption').innerHTML=`${p.title}<small>${lightIndex+1} / ${photos.length}</small>`;$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(firstOpen)$('#lightboxClose').focus();}function closePhoto(){$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus();}$('#lightboxClose').onclick=closePhoto;$('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);$('#lightboxNext').onclick=()=>openPhoto(lightIndex+1);addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openPhoto(lightIndex+(e.key==='ArrowRight'?1:-1));}});
 
 ;
 /* Site-wide gallery usability and rights notice. No third-party runtime calls. */
@@ -186,6 +189,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
     }
     function syncLightboxRail(stage){
       const rail=stage.querySelector('.lightbox-rail');
+      const railWasFocused=rail.contains(document.activeElement);
       if(rail.childElementCount!==photos.length){
         rail.replaceChildren();
         photos.forEach((item,i)=>{
@@ -201,9 +205,17 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
       [...rail.children].forEach((b,i)=>{
         const active=i===lightIndex;
         b.classList.toggle('is-current',active);
+        b.tabIndex=active?0:-1;
         if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
       });
-      rail.children[lightIndex]?.scrollIntoView({block:'nearest',inline:'nearest'});
+      const current=rail.children[lightIndex];
+      if(!current)return;
+      if(railWasFocused)current.focus({preventScroll:true});
+      const inner=current.getBoundingClientRect(),outer=rail.getBoundingClientRect();
+      if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top;
+      if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom;
+      if(inner.left<outer.left)rail.scrollLeft+=inner.left-outer.left;
+      if(inner.right>outer.right)rail.scrollLeft+=inner.right-outer.right;
     }
   if (viewer) {
     let start = null;
@@ -218,7 +230,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
     viewer.addEventListener('touchcancel',()=>{start=null;},{passive:true});
     viewer.addEventListener('keydown',e=>{
       if(e.key!=='Tab'||!viewer.classList.contains('open')) return;
-      const controls=[...viewer.querySelectorAll('button,a[href],summary')].filter(control=>control.getClientRects().length);
+      const controls=[...viewer.querySelectorAll('button,a[href],summary')].filter(control=>control.tabIndex>=0&&control.getClientRects().length);
       if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1).focus();}
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0].focus();}
     });
@@ -262,6 +274,7 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
         const priceEl=document.createElement('p');priceEl.className='lightbox-price';priceEl.dataset.noLocalize='';
         const heroWork=photoLink(project.id,p).endsWith('the-long-avenue.html');
         const panoWork=(p.ratio||0)>3;
+        viewer.style.setProperty('--viewer-ratio',String(ratio));
         viewer.classList.toggle('is-pano',panoWork);
         const mainEl=stage.querySelector('.lightbox-main');
         if(panoWork&&matchMedia('(max-width:860px)').matches){mainEl.style.overflowX='auto';img.style.width='1600px';img.style.maxWidth='none';img.style.height='auto';}
@@ -318,87 +331,6 @@ function openPhoto(i,trigger){if(!photos.length)return;lastFocus=trigger||lastFo
     prev.innerHTML='<span class="section-label">Previous collection</span><strong></strong>';prev.querySelector('strong').textContent=previous.title;
     next.before(nav); nav.append(prev,next);
   }
-})();
-
-;
-/* Privacy-conscious, non-blocking portfolio analytics. */
-(() => {
-  const optKeys=['gc-opt-out','cw-analytics-optout','sparkueche-analytics-optout','gc-optout'];
-  const button=document.querySelector('#analyticsPreference');
-  const status=document.querySelector('#analyticsPreferenceStatus');
-  // Self-test opt-out: ?selftest=1 or utm_source=selftest marks this browser
-  // (all legacy keys, shared same-origin across the three sites) and the
-  // current visit is not counted either. ?selftest=0 clears the mark.
-  (function(){
-    try{
-      const q=new URLSearchParams(location.search);
-      const marking=q.get('selftest')==='1'||(q.get('utm_source')||'').toLowerCase()==='selftest';
-      const clearing=q.get('selftest')==='0';
-      if(marking)optKeys.forEach(k=>localStorage.setItem(k,'1'));
-      else if(clearing)optKeys.forEach(k=>localStorage.removeItem(k));
-      if(marking||clearing){
-        q.delete('selftest');
-        if((q.get('utm_source')||'').toLowerCase()==='selftest')q.delete('utm_source');
-        const rest=q.toString();
-        history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);
-      }
-    }catch{}
-  })();
-  const automated=navigator.webdriver===true||/HeadlessChrome|Playwright|Puppeteer/i.test(navigator.userAgent||'');
-  function optedOut(){try{return optKeys.some(k=>localStorage.getItem(k)==='1');}catch{return false;}}
-  function preference(){
-    if(button)button.textContent=optedOut()?'Enable optional statistics':'Disable optional statistics';
-    if(status)status.textContent=optedOut()?'Optional statistics are disabled in this browser.':'Optional statistics are enabled unless your browser requests otherwise.';
-  }
-  if(button){preference();button.addEventListener('click',()=>{
-    try{const v=optedOut()?'0':'1';optKeys.forEach(k=>localStorage.setItem(k,v));location.reload();}
-    catch{if(status)status.textContent='Your browser does not permit saving this preference.';}
-  });}
-  if(!['www.chenshunweng.com','chenshunweng.com'].includes(location.hostname))return;
-  if(automated||optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
-  const queue=[];
-  let ready=false;
-  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',google:'Google',bing:'Bing','500px':'500px'};
-  const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
-  let referrer='';
-  if(source&&Object.prototype.hasOwnProperty.call(sourceNames,source))referrer=sourceNames[source];
-  else if(document.referrer){try{const r=new URL(document.referrer);if(r.origin!==location.origin&&['http:','https:'].includes(r.protocol))referrer=r.origin;}catch{}}
-  // Never include query strings, free-form input, full referrer URLs or email addresses.
-  window.goatcounter={no_onload:true,path:()=>location.pathname==='/index.html'?'/':location.pathname,referrer};
-  function count(data){try{window.goatcounter.count(data);}catch{}}
-  function emit(path,title){
-    const data={path,title,event:true,referrer:''};
-    if(ready)count(data);else if(queue.length<40)queue.push(data);
-  }
-  window.portfolioAnalytics={
-    photo(photo,collection){
-      if(!photo||!collection||!/^[a-z0-9-]+$/i.test(photo.id)||!/^[a-z0-9-]+$/i.test(collection.id))return;
-      emit('photo-view-'+collection.id+'-'+photo.id,'Photo view: '+photo.title);
-    },
-    inquiry(topic){
-      const topics={'Art print':'print','Image licensing':'license','Photography project':'project','General inquiry':'general'};
-      const type=Object.prototype.hasOwnProperty.call(topics,topic)?topics[topic]:'general';
-      emit('inquiry-success-'+type,'Successful inquiry: '+type);
-    }
-  };
-  // Count reached inquiry forms rather than clicks that may be lost during navigation.
-  if(location.pathname==='/contact.html'){
-    const type=new URLSearchParams(location.search).get('type');
-    if(type==='print'||type==='license')emit('inquiry-start-'+type,'Inquiry started: '+type);
-  }
-  const script=document.createElement('script');
-  script.async=true;
-  script.src='https://gc.zgo.at/count.js';
-  script.referrerPolicy='no-referrer';
-  script.setAttribute('data-goatcounter','https://chenshunweng.goatcounter.com/count');
-  script.addEventListener('load',()=>{
-    if(typeof window.goatcounter?.count!=='function')return;
-    ready=true;
-    count({path:location.pathname==='/index.html'?'/':location.pathname,title:document.title,referrer});
-    queue.splice(0).forEach(count);
-  });
-  const start=()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>document.head.append(script),{timeout:2500});else setTimeout(()=>document.head.append(script),1200);};
-  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 
 ;

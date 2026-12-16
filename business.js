@@ -74,7 +74,11 @@
       const longest=Math.max(...legacy.split(' × ').map(Number));
       tier=longest<=40?'30x40':longest<=50?'40x50':'50x70';
     }
-    if(tier&&sizeSel)sizeSel.value=tier;
+    if(['The Bay Below the White Village','A Peacock in Profile'].includes(photoParam)){
+      // Do not suggest a fixed-price standard size on a quote-only link.
+      tier=null;
+      if(sizeSel)sizeSel.value='larger';
+    }else if(tier&&sizeSel)sizeSel.value=tier;
     if(frameSel)frameSel.value=query.get('framed')==='0'?'print-only':'framed';
     if(['black','white','oak'].includes(frame)&&finishSel)finishSel.value=frame;
     if(matBox)matBox.checked=query.get('mat')==='1';
@@ -147,6 +151,13 @@
     button.disabled=true;status.textContent=t('sending');
     const submittedTopic=topic.value;
     const data=new FormData(form);
+    // Hidden sections still participate in FormData. Keep the draft intact, not in unrelated inquiries.
+    if(submittedTopic!=='Art print'){
+      for(const key of ['printSize','printFrame','frameFinish','printMat'])data.delete(key);
+    }
+    if(submittedTopic!=='Image licensing'){
+      for(const key of ['licenseUse','licenseTerritory','licenseDuration','licenseAudience'])data.delete(key);
+    }
     const lines=structuredLines();
     if(lines.length)data.set('message',lines.join('\n')+'\n\n'+fields.message.value.trim());
     try {

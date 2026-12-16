@@ -1,3 +1,11 @@
+## 2026-12-16 Gallery usability and buyer-path review
+
+Refined the gallery hierarchy and viewer for narrow screens: less space before the gallery, readable portrait framing, a consistent close control, and keyboard navigation that returns focus to the selected work. Preserved original crops, colors and all gallery assets. Existing lazy-loaded thumbnails now use rendered widths where the browser supports them. In one controlled Berlin viewport comparison at 1440 px, the same first eight thumbnails transferred 550,814 bytes instead of 1,278,398 bytes.
+
+Fixed the Lindos panorama's artwork metadata and inquiry-only paths in photo detail, framed preview and print shop. Retired peacock links retain an inquiry route for the original work rather than silently switching the artwork. Standard artwork purchase flows and prices remain unchanged. Unified anonymous event handling on gallery pages, kept privacy opt-outs, and corrected locale URL metadata. Legal-page noindex is unchanged.
+
+Verification: Chromium at 320, 390 and 1440 px, across EN/DE/ZH; verified keyboard focus, regular purchase and panorama inquiry, language metadata and mocked events. No live purchase or message was submitted.
+
 ## 2026-12-16 Gallery curation and row balance
 
 Reviewed the 422-entry catalog across collections (421 raster images plus the separate Lindos panorama), ranked 88,410 raster comparisons, then checked contact sheets for reframed or near-identical scenes that hashes do not catch. Consolidated 16 entries, including the Berlin Cathedral variations (kept *Cathedral in Evening Light*) and the cross-series stream study (kept *Water and Stone* in China). Other views were kept where they add a different subject or composition. Original source photos and existing public preview assets were not deleted; retained pages keep their existing artwork IDs and aspect ratios.
