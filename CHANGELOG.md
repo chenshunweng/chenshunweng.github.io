@@ -473,3 +473,7 @@ PR #8 合并后线上真机验证发现三处中文残留，均属词典/机制�
 - 为什么：owner 无 SwissTransfer 账号、不现注册，实际以附件为主交付，站上口径须与实际一致。
 - 怎么改：英文源句与 site-locales.js 中/德词典同步替换。
 - 如何验证：合并后线上抓取 prints/shipping 核对新文案、无 7 天链接残留。
+
+## 2026-12-17 · Berlin print discovery
+- Added a small German Berlin print guide linking to the collection and artwork pages, with specific descriptions for the TV Tower and cathedral photographs.
+- Kept canonical URLs, prices, checkout links and photo framing unchanged. Verified German mobile navigation and artwork metadata offline before release.
