@@ -431,4 +431,6 @@ A wide panorama of the bay at Lindos, Rhodes. Drag sideways to explore the detai
 Panorama print and download are offered by inquiry while wide formats are prepared.|宽幅规格准备期间，全景打印与下载通过询价提供。|Panorama Druck und Download gibt es auf Anfrage, solange die breiten Formate vorbereitet werden.
 Berlin TV Tower in Autumn|秋日的柏林电视塔|Berliner Fernsehturm im Herbst
 An autumn avenue with the Berlin TV Tower in the distance|秋日林荫道远处可见柏林电视塔|Eine herbstliche Allee mit dem Berliner Fernsehturm im Hintergrund
+Berlin Architecture in Autumn|秋日柏林建筑摄影|Berliner Architektur im Herbst
+Copper-green dome framed by autumn leaves against a blue sky in Berlin|蓝天下，秋叶掩映着柏林铜绿色的穹顶|Eine kupfergrüne Kuppel in Berlin, umrahmt von Herbstlaub vor blauem Himmel
 `;

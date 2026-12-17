@@ -1,3 +1,7 @@
+## 2026-12-17 — Image search: A Crown of Copper
+
+- Describe the copper-green dome and autumn framing in image and sharing metadata. Preserve the artwork, its URLs and all purchase and licensing links.
+
 ## 2026-12-17 The Long Avenue: image search context
 
 Give the artwork title, summary, image description and structured data the same visibly verifiable subject: the Berlin TV Tower behind an autumn avenue. Keep the existing gallery assets, framing, canonical and purchase paths. Verify EN/DE/ZH in mobile and desktop Chromium; indexing and search clicks are not verified.
