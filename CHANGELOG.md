@@ -1,3 +1,13 @@
+## 2026-12-17 Bundle exclusion guard for The Long Avenue
+
+What changed: the three and six photo JPEG packs no longer show a bundle link on The Long Avenue card or artwork page. Every pack checkout click now confirms in English, German and Chinese that the packs exclude The Long Avenue, and the prints pages state the remedy before payment. If the excluded title is entered by mistake, delivery pauses and the buyer can swap the title or have the pack refunded before delivery.
+
+Why: the Stripe pack links are public and their title fields are free text with no validation, so the exclusion was only a label. A buyer could open a pack link directly and enter The Long Avenue.
+
+How: a shared click guard in print-order.js and artwork-features.js, hero bundle removal in both scripts, one new trilingual note on the English and German prints pages plus its dictionary entry, and cache version bumps for the three changed assets on both prints pages. Prices and Stripe links are unchanged. A determined buyer can still open a public Stripe link directly, so fulfilment must keep checking pack titles before delivery.
+
+Verification: code review against master 2a1c9e2, Stripe payment link fields read back from the account, and a mobile before and after comparison prepared for approval. Live checkout was not submitted. 待BIBI验收
+
 ## 2026-12-17 — Berlin collection search snippet
 
 Clarify the Berlin street and architecture photography title and description. Keep the existing collection title, originals, order, routes and sales links.

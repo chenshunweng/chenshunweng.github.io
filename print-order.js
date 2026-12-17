@@ -88,6 +88,24 @@
     if(!dialog.open) dialog.showModal();
     el('orderClose').focus();
   }
+
+  // Bundle guard: packs exclude The Long Avenue. Stripe title fields are free
+  // text, so confirm the rule before checkout and state the remedy up front.
+  if(!window.__cwBundleGuard){
+    window.__cwBundleGuard = true;
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09"],a[href*="buy.stripe.com/fZudR98O90bx7f57UcbjW0a"]');
+      if(!a) return;
+      const lang = window.CW_MODE?.lang || document.documentElement.lang || 'en';
+      const msg = lang === 'de'
+        ? 'Die Pakete enthalten The Long Avenue nicht. Bitte geben Sie beim Kauf nur andere Fototitel an. Wird The Long Avenue doch angegeben, pausiert die Lieferung und Sie können den Titel tauschen oder das Paket vor der Lieferung erstattet bekommen. Weiter zum Kauf?'
+        : lang === 'zh'
+        ? '套装不含 The Long Avenue。结账时请只填其他照片标题。若误填主推图，交付会先暂停，您可换一张标题，或在交付前退掉整个套装。继续结账吗？'
+        : 'The packs do not include The Long Avenue. Please enter other photo titles at checkout. If The Long Avenue is entered, delivery pauses and you can swap the title or have the pack refunded before delivery. Continue to checkout?';
+      if(!window.confirm(msg)) e.preventDefault();
+    });
+  }
+
   for(const card of cards) {
     const hero = card.id === 'the-long-avenue';
     const staticRow = card.querySelector('.card-buy-row');
@@ -108,9 +126,10 @@
         card.querySelector('img').onclick = () => btn.click();
       }
       const bundle = card.querySelector('.bundle-link');
-      if(bundle) {
+      if(bundle && hero) bundle.remove();
+      else if(bundle) {
         bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
-        bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
+        bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90');
       }
       continue;
     }
@@ -133,11 +152,12 @@
     const bundle = document.createElement('a');
     bundle.className = 'bundle-link';
     bundle.href = 'https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale=' + lang;
-    bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90') + (hero ? t(' (excl. The Long Avenue)',' (ohne The Long Avenue)','（不含主推）') : '');
+    bundle.textContent = t('3 for €14.90','3 für 14,90 €','3 张 €14.90');
     row.append(dl, btn);
     const quote = card.querySelector('a[href*="contact.html"]');
     quote.className = 'feature-button';
-    card.querySelector('.feature-actions').prepend(bundle);card.querySelector('.feature-actions').append(quote);
+    if(!hero) card.querySelector('.feature-actions').prepend(bundle);
+    card.querySelector('.feature-actions').append(quote);
     card.querySelector('.feature-actions').before(row);
     card.querySelector('img').onclick = () => btn.click();
   }

@@ -41,6 +41,23 @@
   addEventListener('storage',e=>{if(e.key===key){sync();document.dispatchEvent(new Event('artwork-saved-change'));}});
   sync();
 
+  // Bundle guard: packs exclude The Long Avenue. Stripe title fields are free
+  // text, so confirm the rule before checkout and state the remedy up front.
+  if(!window.__cwBundleGuard){
+    window.__cwBundleGuard = true;
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09"],a[href*="buy.stripe.com/fZudR98O90bx7f57UcbjW0a"]');
+      if(!a) return;
+      const lang = window.CW_MODE?.lang || document.documentElement.lang || 'en';
+      const msg = lang === 'de'
+        ? 'Die Pakete enthalten The Long Avenue nicht. Bitte geben Sie beim Kauf nur andere Fototitel an. Wird The Long Avenue doch angegeben, pausiert die Lieferung und Sie können den Titel tauschen oder das Paket vor der Lieferung erstattet bekommen. Weiter zum Kauf?'
+        : lang === 'zh'
+        ? '套装不含 The Long Avenue。结账时请只填其他照片标题。若误填主推图，交付会先暂停，您可换一张标题，或在交付前退掉整个套装。继续结账吗？'
+        : 'The packs do not include The Long Avenue. Please enter other photo titles at checkout. If The Long Avenue is entered, delivery pauses and you can swap the title or have the pack refunded before delivery. Continue to checkout?';
+      if(!window.confirm(msg)) e.preventDefault();
+    });
+  }
+
   function layoutArtworkActions(root,lang,hero){
     if(!root||root.dataset.quietLayout)return;
     const buy=root.querySelector('.order-trigger')||[...root.querySelectorAll('a')].find(a=>a.href.includes('buy='));
@@ -76,7 +93,8 @@
     staticBuy.textContent=(lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print')+' · '+(lang==='de'?'ab 39 €':lang==='zh'?'€39 起':'from €39');
     staticBuy.href='/prints.html?lang='+lang+'&buy='+slug+(hero?'&tier=30x45':'')+safeUtm();
     const bundle=actionsEl.querySelector('.bundle-link');
-    if(bundle){bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+lang;bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90')+(hero?(lang==='de'?' (ohne The Long Avenue)':lang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):'');}
+    if(bundle&&hero)bundle.remove();
+    else if(bundle){bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+lang;bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90');}
     layoutArtworkActions(actionsEl,lang,hero);
   }else if(actionsEl){
     const quote=actionsEl.querySelector('a[href*="/contact.html"][href*="type=print"]');
@@ -96,12 +114,14 @@
     const bundle=actionsEl.querySelector('.bundle-link')||document.createElement('a');
     bundle.classList.add('bundle-link'); bundle.dataset.noLocalize='';
     bundle.href='https://buy.stripe.com/8x2aEXe8t1fB8j95M4bjW09?locale='+lang;
-    bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90')+(hero?(lang==='de'?' (ohne The Long Avenue)':lang==='zh'?'（不含主推）':' (excl. The Long Avenue)'):'');
+    bundle.textContent=(lang==='de'?'3 für 14,90 €':lang==='zh'?'3 张 €14.90':'3 for €14.90');
+    if(hero)bundle.remove();
     if(quote){
       quote.className='feature-button';
-      quote.before(dl,buy,bundle);
+      if(hero)quote.before(dl,buy);else quote.before(dl,buy,bundle);
       actionsEl.append(quote);
-    }else actionsEl.prepend(dl,buy,bundle);
+    }else if(hero)actionsEl.prepend(dl,buy);
+    else actionsEl.prepend(dl,buy,bundle);
     buy.classList.add('order-trigger');dl.classList.add('download-trigger');
     layoutArtworkActions(actionsEl,lang,slug==='the-long-avenue');
   }
