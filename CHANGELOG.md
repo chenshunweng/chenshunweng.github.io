@@ -1,3 +1,9 @@
+## 2026-12-17 Search Console indexing audit
+
+Declared the SparKüche sitemap in the root robots.txt alongside the photography and Wedding 3D sitemaps, so all three sitemaps are discoverable from the only robots file search engines read for this domain. Audit of all 825 sitemap URLs across the three sites found no 404 and no noindex entries in any sitemap; legal, privacy and saved pages keep their intentional noindex and stay out of the sitemap; the privacy page now matches the other legal pages and was removed from the sitemap.
+
+Verification: fetched every sitemap URL on 2026-12-17 and recorded status, noindex and canonical; crawled internal links from all sitemap pages and found no dead internal target once the base element and script template strings were accounted for.
+
 ## 2026-12-16 Gallery usability and buyer-path review
 
 Refined the gallery hierarchy and viewer for narrow screens: less space before the gallery, readable portrait framing, a consistent close control, and keyboard navigation that returns focus to the selected work. Preserved original crops, colors and all gallery assets. Existing lazy-loaded thumbnails now use rendered widths where the browser supports them. In one controlled Berlin viewport comparison at 1440 px, the same first eight thumbnails transferred 550,814 bytes instead of 1,278,398 bytes.
