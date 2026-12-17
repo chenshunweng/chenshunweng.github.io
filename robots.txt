@@ -12,3 +12,5 @@ Disallow: /
 Sitemap: https://www.chenshunweng.com/sitemap.xml
 
 Sitemap: https://www.chenshunweng.com/wedding-3d-print/sitemap.xml
+
+Sitemap: https://www.chenshunweng.com/sparkueche/sitemap.xml
