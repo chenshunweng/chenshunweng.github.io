@@ -1,3 +1,7 @@
+## 2026-12-17 The Long Avenue: image search context
+
+Give the artwork title, summary, image description and structured data the same visibly verifiable subject: the Berlin TV Tower behind an autumn avenue. Keep the existing gallery assets, framing, canonical and purchase paths. Verify EN/DE/ZH in mobile and desktop Chromium; indexing and search clicks are not verified.
+
 ## 2026-12-17 Search Console indexing audit
 
 Declared the SparKüche sitemap in the root robots.txt alongside the photography and Wedding 3D sitemaps, so all three sitemaps are discoverable from the only robots file search engines read for this domain. Audit of all 825 sitemap URLs across the three sites found no 404 and no noindex entries in any sitemap; legal, privacy and saved pages keep their intentional noindex and stay out of the sitemap; the privacy page now matches the other legal pages and was removed from the sitemap.
