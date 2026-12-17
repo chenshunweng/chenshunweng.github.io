@@ -1,6 +1,6 @@
 ## 2026-12-17 Search Console indexing audit
 
-Declared the SparKüche sitemap in the root robots.txt alongside the photography and Wedding 3D sitemaps, so all three sitemaps are discoverable from the only robots file search engines read for this domain. Audit of all 825 sitemap URLs across the three sites found no 404 and no noindex entries in any sitemap; legal and saved pages keep their intentional noindex and stay out of the sitemap.
+Declared the SparKüche sitemap in the root robots.txt alongside the photography and Wedding 3D sitemaps, so all three sitemaps are discoverable from the only robots file search engines read for this domain. Audit of all 825 sitemap URLs across the three sites found no 404 and no noindex entries in any sitemap; legal, privacy and saved pages keep their intentional noindex and stay out of the sitemap; the privacy page now matches the other legal pages and was removed from the sitemap.
 
 Verification: fetched every sitemap URL on 2026-12-17 and recorded status, noindex and canonical; crawled internal links from all sitemap pages and found no dead internal target once the base element and script template strings were accounted for.
 
