@@ -1,3 +1,7 @@
+## 2026-12-17 — Berlin collection search snippet
+
+Clarify the Berlin street and architecture photography title and description. Keep the existing collection title, originals, order, routes and sales links.
+
 ## 2026-12-17 — Image search: A Crown of Copper
 
 - Describe the copper-green dome and autumn framing in image and sharing metadata. Preserve the artwork, its URLs and all purchase and licensing links.
