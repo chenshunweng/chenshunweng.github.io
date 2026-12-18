@@ -1,3 +1,11 @@
+## 2026/12/18 Licensing reply promise at the inquiry button
+
+Why: the two business day reply promise only appeared inside the last folded FAQ answer, so a visitor deciding whether to inquire could not see it at the decision point. Competitor pages state reply and dispatch times beside their order actions.
+
+What and how: show the existing no obligation and personal reply sentence directly under the hero inquiry button on the English and German licensing pages. The English sentence already exists in the locale table, so Chinese and German switching reuses the approved translation. No price, fee table, inquiry route or legal wording changed. Bump the business stylesheet version on both pages and align the German page locale script version with the English page.
+
+Verification: checked against master 2a1c9e2 on 2026/12/18. Confirmed the sentence matches the locale table exactly once and the German text matches its dictionary entry. Live and phone checks still to run after merge.
+
 ## 2026-12-17 — Berlin collection search snippet
 
 Clarify the Berlin street and architecture photography title and description. Keep the existing collection title, originals, order, routes and sales links.
