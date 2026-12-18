@@ -1,3 +1,10 @@
+## 2026年12月18日 中国系列首图
+
+改了什么。首页三语中国系列封面与中国系列页头图及分享图换为北京故宫铜狮图Under the Imperial Sky。系列页作品首位原本已是此图。
+为什么改。用户判断此图作为中国首图更好，辨识度高于原封面。
+怎么改。复用站内已有三档图片，横图比例不变，首页横竖配对布局不动。标题地点三语复用现有词典。图片引用加版本串防缓存混版。
+如何验证。核对最新主分支1613544与开放改动62号。检查三语首页与系列页引用、尺寸与替代文本。待BIBI验收。
+
 ## 2026/12/18 Licensing reply promise at the inquiry button
 
 Why: the two business day reply promise only appeared inside the last folded FAQ answer, so a visitor deciding whether to inquire could not see it at the decision point. Competitor pages state reply and dispatch times beside their order actions.
