@@ -106,7 +106,7 @@ Thank you. Your inquiry has been received.|感谢你的留言，已成功收到�
 Your inquiry could not be sent. Please try again later. Your message has been kept.|发送失败，请稍后重试。你的留言已保留。|Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es später erneut. Ihre Nachricht wurde beibehalten.
 Image rights · Creative projects|图片版权 · 创意合作|Bildrechte · Kreative Projekte
 Image licensing.|图片授权。|Bildlizenzen.
-Photographs from the archive can be considered for editorial, commercial and cultural projects. Each licence is individually agreed according to the intended use.|档案中的摄影作品可用于出版、商业及文化项目的授权申请。每项授权将根据实际用途单独协商。|Fotografien aus dem Archiv können für redaktionelle, kommerzielle und kulturelle Projekte lizenziert werden. Jede Lizenz wird entsprechend dem Verwendungszweck individuell vereinbart.
+Image licensing starts at €60 per image for editorial, commercial and cultural projects. Each licence is individually agreed in writing according to the intended use.|图片授权每张60欧元起，可用于出版、商业及文化项目。每项授权将根据实际用途以书面形式单独协商。|Bildlizenzen ab 60 € je Bild für redaktionelle, kommerzielle und kulturelle Projekte. Jede Lizenz wird entsprechend dem Verwendungszweck schriftlich und individuell vereinbart.
 Request a licence|申请图片授权|Lizenz anfragen
 Editorial|出版与媒体|Redaktionell
 Magazines, books, articles, travel publications and documentaries.|杂志、书籍、文章、旅行出版物及纪录片。|Zeitschriften, Bücher, Artikel, Reisepublikationen und Dokumentarfilme.
