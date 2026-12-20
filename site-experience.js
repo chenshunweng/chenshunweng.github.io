@@ -99,17 +99,35 @@
       const option=new Option(name,value);option.lang=value==='zh'?'zh-Hans':value;language.add(option);
     }
     language.value=lang;
+    // Cache card geometry so language switching never reads layout per card.
+    // Geometry is measured once, then refreshed only when size can change.
+    let cardGeometry=null,headerHeight=0;
+    const measureGeometry=()=>{
+      headerHeight=header.getBoundingClientRect().height;
+      cardGeometry=[...document.querySelectorAll('.photo-card,.editorial-card')].map(card=>{
+        const rect=card.getBoundingClientRect();
+        return {id:card.dataset.photoId||card.id||null,top:rect.top+scrollY,bottom:rect.bottom+scrollY};
+      });
+    };
+    let measureQueued=false;
+    const queueMeasure=()=>{
+      if(measureQueued)return;measureQueued=true;
+      requestAnimationFrame(()=>{measureQueued=false;measureGeometry();});
+    };
+    addEventListener('resize',queueMeasure,{passive:true});
+    addEventListener('load',queueMeasure);
+    if('ResizeObserver' in window)new ResizeObserver(queueMeasure).observe(document.body);
+    queueMeasure();
     language.addEventListener('change',()=>{
       const url=new URL(location.href);
       if(/^\/((de|zh)\/?|index\.html)?$/.test(url.pathname))url.pathname=language.value==='en'?'/':'/'+language.value+'/';
       url.searchParams.set('lang',language.value);
       // Restore the closest visible card, even when translated captions change height.
-      const cards=[...document.querySelectorAll('.photo-card,.editorial-card')];
-      const top=header.getBoundingClientRect().height;
-      const card=cards.find(c=>c.getBoundingClientRect().bottom>top);
+      if(!cardGeometry)measureGeometry();
+      const card=cardGeometry.find(c=>c.bottom-scrollY>headerHeight);
       try{sessionStorage.setItem('cw-language-position',JSON.stringify({
-        path:url.pathname,y:scrollY, id:card?.dataset.photoId||card?.id||null,
-        offset:card?.getBoundingClientRect().top||0
+        path:url.pathname,y:scrollY, id:card?.id||null,
+        offset:card?card.top-scrollY:0
       }));}catch{}
       try{window.CW_SAVE_INQUIRY_DRAFT?.();}catch{}
       location.assign(url.href);
