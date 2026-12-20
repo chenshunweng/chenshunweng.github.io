@@ -113,17 +113,19 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
     progress.className='gallery-progress';
     progress.setAttribute('aria-hidden','true');
     document.body.append(progress);
-    let scheduled=false;
+    let scheduled=false,progressMax=0;
+    function measureProgress(){progressMax=document.documentElement.scrollHeight-innerHeight;}
     function updateProgress() {
       scheduled=false;
-      const max=document.documentElement.scrollHeight-innerHeight;
-      progress.style.transform='scaleX('+Math.min(1,Math.max(0,max>0?scrollY/max:0))+')';
+      progress.style.transform='scaleX('+Math.min(1,Math.max(0,progressMax>0?scrollY/progressMax:0))+')';
       $('#header')?.classList.toggle('scrolled',scrollY>24);
     }
     function scheduleProgress(){ if(!scheduled){scheduled=true;requestAnimationFrame(updateProgress);} }
+    function refreshProgress(){measureProgress();scheduleProgress();}
     addEventListener('scroll',scheduleProgress,{passive:true});
-    addEventListener('resize',scheduleProgress,{passive:true});
-    if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
+    addEventListener('resize',refreshProgress,{passive:true});
+    if ('ResizeObserver' in window) new ResizeObserver(refreshProgress).observe(document.body);
+    measureProgress();
     updateProgress();
   }
   const photoSelector = 'img:not([data-allow-download])';
@@ -211,7 +213,7 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
       const current=rail.children[lightIndex];
       if(!current)return;
       if(railWasFocused)current.focus({preventScroll:true});
-      const inner=current.getBoundingClientRect(),outer=rail.getBoundingClientRect();
+      const inner=rectOf(current),outer=rectOf(rail);
       if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top;
       if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom;
       if(inner.left<outer.left)rail.scrollLeft+=inner.left-outer.left;
@@ -277,8 +279,7 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
         viewer.style.setProperty('--viewer-ratio',String(ratio));
         viewer.classList.toggle('is-pano',panoWork);
         const mainEl=stage.querySelector('.lightbox-main');
-        if(panoWork&&matchMedia('(max-width:860px)').matches){mainEl.style.overflowX='auto';img.style.width='1600px';img.style.maxWidth='none';img.style.height='auto';}
-        else{mainEl.style.overflowX='';img.style.width='';img.style.maxWidth='';img.style.height='';}
+        mainEl.classList.toggle('is-pano-wide',Boolean(panoWork&&matchMedia('(max-width:860px)').matches));
         priceEl.textContent=panoWork?buyT('Panorama edition by inquiry','Panorama Edition auf Anfrage','全景版询价'):buyT('Print from \u20ac39 \u00b7 JPEG '+(heroWork?'\u20ac12.90':'\u20ac6.90'),'Druck ab 39 \u20ac \u00b7 JPEG '+(heroWork?'12,90 \u20ac':'6,90 \u20ac'),'印刷品 \u20ac39 起 \u00b7 JPEG '+(heroWork?'\u20ac12.90':'\u20ac6.90'));
         caption.append(titleEl,placeEl,counterEl,priceEl);
         let buyActions;
@@ -397,8 +398,8 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
         const w=ratio>=1?longest:longest*ratio,h=ratio>=1?longest/ratio:longest;
         title.textContent=work.title;if(picture.getAttribute('src')!==work.src)picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
         const s=scenes[scene], outerW=w+4+(mat.checked?7:0),outerH=h+4+(mat.checked?7:0);
-        frameBox.style.width=outerW*s.scale+'%';
-        frameBox.style.left=s.x+'%';frameBox.style.top=s.y+'%';
+        frameBox.style.setProperty('--frame-w',outerW*s.scale);
+        frameBox.style.setProperty('--frame-x',s.x);frameBox.style.setProperty('--frame-y',s.y);
         frameBox.style.setProperty('--frame-border',(2*s.scale)+'cqw');
         frameBox.style.setProperty('--frame-mat',(3.5*s.scale)+'cqw');
         frameBox.style.setProperty('--frame-color',colors[frame.value]);frameBox.dataset.mat=String(mat.checked);
