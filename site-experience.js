@@ -9,6 +9,7 @@
     return;
   }
   const lang=mode.lang, zh=lang==='zh', de=lang==='de';
+  const rectOf=el=>el.getBoundingClientRect();
   const dict=new Map();
   if(lang!=='en')for(const row of [window.CW_LOCALES,window.CW_PHOTO_LOCALES].filter(Boolean).join('\n').trim().split('\n')){
     const [en,cn,german]=row.split('|');
@@ -103,9 +104,9 @@
     // Geometry is measured once, then refreshed only when size can change.
     let cardGeometry=null,headerHeight=0;
     const measureGeometry=()=>{
-      headerHeight=header.getBoundingClientRect().height;
+      if(!headerHeight)headerHeight=rectOf(header).height;
       cardGeometry=[...document.querySelectorAll('.photo-card,.editorial-card')].map(card=>{
-        const rect=card.getBoundingClientRect();
+        const rect=rectOf(card);
         return {id:card.dataset.photoId||card.id||null,top:rect.top+scrollY,bottom:rect.bottom+scrollY};
       });
     };
@@ -133,7 +134,7 @@
       location.assign(url.href);
     });
     controls.append(language);header.append(controls);
-    const updateHeight=()=>document.documentElement.style.setProperty('--site-header-height',Math.round(header.getBoundingClientRect().height)+'px');
+    const updateHeight=()=>{headerHeight=rectOf(header).height;document.documentElement.style.setProperty('--site-header-height',Math.round(headerHeight)+'px');};
     updateHeight();
     if('ResizeObserver' in window)new ResizeObserver(updateHeight).observe(header);
     // Old footer language links are replaced by the top control.
@@ -153,7 +154,7 @@
     if(saved?.path===location.pathname && saved.y>0){
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         const card=[...document.querySelectorAll('.photo-card,.editorial-card')].find(c=>(c.dataset.photoId||c.id)===saved.id);
-        const y=card?scrollY+card.getBoundingClientRect().top-saved.offset:saved.y;
+        const y=card?scrollY+rectOf(card).top-saved.offset:saved.y;
         window.scrollTo({top:Math.max(0,y),behavior:'instant'});
       }));
     }
