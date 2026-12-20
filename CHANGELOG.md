@@ -1,3 +1,10 @@
+## 2026-12-20 德语长尾落地页
+
+改了什么。新增 de/berlin-wandbild.html 与 de/hotel-wandbilder-berlin.html 两页德语长尾，标题描述 canonical OG FAQ 结构化数据齐全。de/prints 与 de/licensing 加内链，sitemap 加两条，llms 加两条。
+为什么改。通用词无排名，现有德语页只覆盖 Kunstdruck 与 Lizenz 两个大词，缺 Berlin Wandbild 与 Hotel Wandbilder 长尾入口。
+怎么改。复用德语授权页模板与样式，不改价格不改结账。
+如何验证。门禁实跑，链接与结构化数据解析检查，合并后等 Google 重抓看展示。
+
 ## 2026-12-20 欧洲卡片灰框与 SEO 首句
 
 改了什么。首页系列卡片图片容器底色改透明，与页面一致。竖图限高居中时左右不再露灰色占位底。不裁切，不用 cover，容器不强行改比例。gallery-bundle.css 升 v24。首页、prints、licensing 英德页加 FAQ JSON-LD 带具体数字。授权页首句改直接回答，60 欧元起，三语词典同步，site-locales 升 v24。各页 meta、OG、canonical 已核齐全未改。
