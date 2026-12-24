@@ -99,7 +99,7 @@ Your message|留言|Ihre Nachricht
 Tell me about your print size, intended use or project.|请填写所需尺寸、使用用途或合作需求。|Beschreiben Sie Ihr Wunschformat, den Verwendungszweck oder Ihr Projekt.
 Leave this blank|请留空|Bitte leer lassen
 Your message and email address are sent via|你的留言和电子邮箱将通过|Ihre Nachricht und E-Mail-Adresse werden über
-to handle your inquiry. Please do not include sensitive information. Submitting an inquiry does not place an order or grant image rights.|转发，以便处理咨询。请勿填写敏感信息。提交咨询不代表下单或获得图片使用权。|zur Bearbeitung Ihrer Anfrage übermittelt. Bitte geben Sie keine sensiblen Daten an. Eine Anfrage ist weder eine Bestellung noch eine Bildnutzungserlaubnis.
+to handle your inquiry. Please do not include sensitive information. Submitting an inquiry does not place an order, grant image rights, or oblige you to buy. I reply personally, usually within two business days.|转发，以便处理咨询。请勿填写敏感信息。提交咨询不代表下单、获得图片使用权或必须购买。我会亲自回复，通常在两个工作日内。|zur Bearbeitung Ihrer Anfrage übermittelt. Bitte geben Sie keine sensiblen Daten an. Eine Anfrage ist weder eine Bestellung noch eine Bildnutzungserlaubnis und verpflichtet Sie nicht zum Kauf. Ich antworte persönlich, in der Regel innerhalb von zwei Werktagen.
 Send inquiry|发送留言|Anfrage senden
 Sending your inquiry…|正在发送留言…|Ihre Anfrage wird gesendet…
 Thank you. Your inquiry has been received.|感谢你的留言，已成功收到。|Vielen Dank. Ihre Anfrage ist eingegangen.
