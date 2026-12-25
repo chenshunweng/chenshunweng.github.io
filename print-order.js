@@ -101,7 +101,7 @@
       }
       const btn = staticRow.querySelector('.order-trigger');
       if(btn) {
-        btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
+        btn.textContent = cta;
         btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
         const tier = new URL(btn.href, location.href).searchParams.get('tier');
         btn.onclick = e => { e.preventDefault(); openOrder(card, tier); };
@@ -124,7 +124,7 @@
     dl.setAttribute('aria-label',dl.textContent+' — '+card.querySelector('h3').textContent);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'button order-trigger';
-    btn.textContent = cta + ' · ' + t('from €39','ab 39 €','€39 起');
+    btn.textContent = cta;
     btn.setAttribute('aria-haspopup','dialog');
     btn.setAttribute('aria-label',btn.textContent+' — '+card.querySelector('h3').textContent);
     btn.onclick = () => openOrder(card);
