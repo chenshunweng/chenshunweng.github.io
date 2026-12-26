@@ -159,10 +159,10 @@
 .pano-feature--prints{margin:0 calc(-1*var(--gutter)) 48px}
 @media(max-width:860px){
 .pano-feature--hero{padding-top:32px}
-.pano-feature .pano-pan{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:16px}
+.pano-feature .pano-pan{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:16px}
 .pano-feature .pano-pan::-webkit-scrollbar{display:none}
-.pano-feature .pano-pan img{display:block;height:280px;width:auto;max-width:none}
-.pano-feature--banner .pano-pan img,.pano-feature--prints .pano-pan img{height:240px}
+.pano-feature .pano-pan img{display:block;height:280px;width:1821px;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.pano-feature--banner .pano-pan img,.pano-feature--prints .pano-pan img{height:240px;width:1561px}
 .pano-feature .pano-hint{padding:12px var(--gutter) 0;font-size:13px;color:var(--text-inverse)}
 .pano-feature .pano-caption{padding:16px var(--gutter) 24px}
 .pano-feature .pano-actions{margin-left:0}

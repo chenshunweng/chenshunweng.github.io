@@ -91,4 +91,4 @@
 .artwork-actions .artwork-quiet-link:hover,.artwork-actions .artwork-quiet-link:focus-visible{color:var(--text-accent)}
 @media(max-width:600px){.artwork-actions{max-width:100%;margin-top:16px}.artwork-quiet-links{gap:4px 12px}}
 
-.pano-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}.pano-scroll img{width:100%;height:auto;max-width:none}@media(max-width:860px){.pano-scroll img{width:1600px}}
+.artwork figure .pano-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none}.artwork figure .pano-scroll::-webkit-scrollbar{display:none}.artwork figure .pano-scroll img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-drag:none}@media(max-width:860px){.artwork figure .pano-scroll img{width:1600px;max-width:none}}
