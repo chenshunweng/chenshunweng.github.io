@@ -49,7 +49,9 @@
     preview.searchParams.set('art', artworkPaths[active.id] || '/photo/' + active.id + '.html');
     preview.searchParams.set('lang',lang);
     const tier = variant.size.replace(' × ','x').split(' ')[0];
-    preview.searchParams.set('tier', tier === '30x40' ? '30x45' : tier);
+    preview.searchParams.set('tier', tier);
+    preview.searchParams.set('finish',frame.value==='wood'?'framed':'plain');
+    el('orderPreview').textContent=frame.value==='wood'?t('Frame preview','Rahmenvorschau','装框预览'):t('Print-only preview','Druckvorschau ohne Rahmen','无框预览');
     el('orderPreview').href = preview.href;
     el('orderPreview').hidden = false;
   }
@@ -67,23 +69,23 @@
   el('orderClose').onclick = () => dialog.close();
   dialog.addEventListener('close', () => { lastFocus?.focus?.(); });
   dialog.onclick = e => { if(e.target === dialog) dialog.close(); };
-  function openOrder(card,tier) {
+  function openOrder(card,tier,finish) {
     active = card;
     title.textContent = card.querySelector('h3').textContent;
     photo.src = card.querySelector('img').src;
     photo.alt = title.textContent;
-    openDialog(tier);
+    openDialog(tier,finish);
   }
-  function openOrderData(data,tier) {
+  function openOrderData(data,tier,finish) {
     active = {id:data.slug};
     title.textContent = data.title;
     photo.src = data.thumb || data.src;
     photo.alt = data.title;
-    openDialog(tier);
+    openDialog(tier,finish);
   }
-  function openDialog(tier) {
-    frame.value = tier ? 'wood' : 'plain';
-    formats(['30x45','40x50','50x70'].indexOf(tier));
+  function openDialog(tier,finish) {
+    frame.value = finish==='plain'||tier==='30x40'||!tier?'plain':'wood';
+    formats((frame.value==='wood'?['30x45','40x50','50x70']:['30x40','40x50','50x70']).indexOf(tier));
     lastFocus = document.activeElement;
     if(!dialog.open) dialog.showModal();
     el('orderClose').focus();
@@ -162,11 +164,11 @@
     ask.href = '/contact.html?type=print&photo=' + encodeURIComponent(original) + '&lang=' + lang;
     note.append(copy,ask);
     (document.querySelector('main .intro') || grid).before(note);
-  } else if(selected) openOrder(selected,params.get('tier'));
+  } else if(selected) openOrder(selected,params.get('tier'),params.get('finish'));
   else if(requested) {
     fetch('/artwork-catalog.json?v=20261216-curated').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
       const work=list.find(w=>w.path==='/photo/'+requested+'.html');
-      if(work) openOrderData({slug:requested,title:work.title,thumb:work.thumb,src:work.src},params.get('tier'));
+      if(work) openOrderData({slug:requested,title:work.title,thumb:work.thumb,src:work.src},params.get('tier'),params.get('finish'));
     }).catch(()=>{});
   }
 })();
