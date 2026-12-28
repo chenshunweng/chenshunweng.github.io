@@ -790,6 +790,19 @@ footer::before{content:'';display:block;width:42px;height:27px;margin-bottom:14p
 .footer{flex-wrap:wrap}
 .footer::before{flex-basis:100%}
 @media(max-width:600px){.brand{column-gap:9px}.brand::before{width:36px;height:23px}}
+
+/* CW alone in the masthead. Retain the link name and a text fallback. */
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")){
+  header:has(> a.brand){padding-block:18px}
+  header > a.brand:first-child{display:flex;align-items:center;justify-content:center;flex:0 0 62px;width:62px;height:44px;font-size:0;letter-spacing:0;line-height:0}
+  header > a.brand:first-child small{display:none}
+  header > a.brand:first-child::before{display:block;width:62px;height:40px}
+  @media(max-width:850px){
+    header:has(> a.brand){padding-block:8px}
+    header > a.brand:first-child{flex-basis:52px;width:52px}
+    header > a.brand:first-child::before{width:52px;height:34px}
+  }
+}
 </style><meta name="author" content="Chenshun Weng"><meta name="copyright" content="© Chenshun Weng. All rights reserved."><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="https://www.chenshunweng.com/copyright.html"><script type="application/ld+json" id="gallery-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","contentUrl":"https://www.chenshunweng.com/photos-v2/a69c1a1ec8081f911a00.webp","name":"Masts in the Harbor","caption":"Masts in the Harbor — Greece","creator":{"@type":"Person","@id":"https://www.chenshunweng.com/#person","name":"Chenshun Weng","url":"https://www.chenshunweng.com/"},"creditText":"Chenshun Weng","copyrightNotice":"© Chenshun Weng. All rights reserved.","license":"https://www.chenshunweng.com/copyright.html","acquireLicensePage":"https://www.chenshunweng.com/contact.html?type=license&photo=Masts%20in%20the%20Harbor"},{"@type":"ImageObject","contentUrl":"https://www.chenshunweng.com/photos-v2/830703948de28bc83190.webp","name":"A Miniature Avenue","caption":"A Miniature Avenue — Hamburg","creator":{"@type":"Person","@id":"https://www.chenshunweng.com/#person","name":"Chenshun Weng","url":"https://www.chenshunweng.com/"},"creditText":"Chenshun Weng","copyrightNotice":"© Chenshun Weng. All rights reserved.","license":"https://www.chenshunweng.com/copyright.html","acquireLicensePage":"https://www.chenshunweng.com/contact.html?type=license&photo=A%20Miniature%20Avenue"},{"@type":"ImageObject","contentUrl":"https://www.chenshunweng.com/photos-v2/6d58776067a8a09b8cbe.webp","name":"The Prague Tram","caption":"The Prague Tram — Prague","creator":{"@type":"Person","@id":"https://www.chenshunweng.com/#person","name":"Chenshun Weng","url":"https://www.chenshunweng.com/"},"creditText":"Chenshun Weng","copyrightNotice":"© Chenshun Weng. All rights reserved.","license":"https://www.chenshunweng.com/copyright.html","acquireLicensePage":"https://www.chenshunweng.com/contact.html?type=license&photo=The%20Prague%20Tram"}]}</script><script data-inline="/site-mode.js">/* Apply the palette before the first paint; visitor's own local time. */
 (() => {
   const root = document.documentElement;

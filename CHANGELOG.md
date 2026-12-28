@@ -1,3 +1,8 @@
+## 2026年12月28日 页眉仅显示 CW
+
+为避免姓名与摄影副标题重复占据导航，site-experience.css v15、gallery-bundle.css v27 和合集、打印页内嵌样式统一仅显示 CW。同步主页面样式版本。保留链接文本、页脚和原图标，沿用 currentColor 适配明暗。桌面标志宽 62px，手机 52px，点击区高 44px。依赖现有 SVG 与 CSS mask。
+核对英德中首页、内嵌及共享样式引用和链接结构。浏览器未能启动，未验证实际明暗画面、手机交互和线上效果。备份 backup/pre-cw-header-eb69a80。
+
 ## 2026年12月28日 CW Cut 新 Logo 上站
 
 改了什么。页眉品牌名左侧加 CW Cut 图形，页脚加图形。图形用遮罩跟随文字色，首页大图上与深色模式为白色，浅色纸面为黑色。新增 brand 目录黑白图形版与全名版 SVG、自适应 favicon、苹果图标、站点清单与品牌分享图 SVG。品牌色暖纸 #F6F2EB、黑 #111111、暖金 #A98A5B。三语首页加结构化数据 logo 与 og:logo，分享图仍用摄影作品。主页面图标链接写进页头，作品页由 site-experience.js 注入。生成器模板同步。site-experience.css 升 v14、gallery-bundle.css 升 v26、site-experience.js 升 v9，主页面引用同步。

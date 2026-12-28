@@ -646,6 +646,19 @@ footer::before{content:'';display:block;width:42px;height:27px;margin-bottom:14p
 .footer{flex-wrap:wrap}
 .footer::before{flex-basis:100%}
 @media(max-width:600px){.brand{column-gap:9px}.brand::before{width:36px;height:23px}}
+
+/* CW alone in the masthead. Retain the link name and a text fallback. */
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")){
+  header:has(> a.brand){padding-block:18px}
+  header > a.brand:first-child{display:flex;align-items:center;justify-content:center;flex:0 0 62px;width:62px;height:44px;font-size:0;letter-spacing:0;line-height:0}
+  header > a.brand:first-child small{display:none}
+  header > a.brand:first-child::before{display:block;width:62px;height:40px}
+  @media(max-width:850px){
+    header:has(> a.brand){padding-block:8px}
+    header > a.brand:first-child{flex-basis:52px;width:52px}
+    header > a.brand:first-child::before{width:52px;height:34px}
+  }
+}
 </style><script src="/site-locales.js?v=27" defer></script><script src="/photo-locales.js?v=2" defer></script><script src="/site-experience.js?v=9" defer></script><style>
 .print-card img{cursor:pointer}
 .print-card{scroll-margin-top:24px}
