@@ -1,3 +1,7 @@
+## 2026年12月28日 统一浏览器图标
+
+主要 HTML 与两份生成脚本、site-experience.js 作品页补充逻辑改用同一暖白底 CW PNG。brand/site.webmanifest 采用 192 和 512 像素版本。新增根目录 favicon.ico 和 apple-touch-icon.png 以兼容浏览器默认路径。已检查 32px 图案、ICO 四种尺寸和页面引用，未实测 Safari 缓存。备份 backup/pre-tab-icon-5d00432。
+
 ## 2026年12月28日 内页导航吸顶
 
 打印页实测滚动 1688px 后页眉离开视口，德语首页仍为 fixed。site-experience.css v17 和英德打印页内嵌样式改用 sticky、主题背景和现有页眉高度变量，调整锚点与预览偏移，更新引用版本。首页和作品集保留 fixed。发布前已核对样式范围，待正式站滚动复测。备份 backup/pre-sticky-6c54e34。
