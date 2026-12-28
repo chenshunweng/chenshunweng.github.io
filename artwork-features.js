@@ -142,7 +142,7 @@ savedGrid.append(card);}
       let scene='living';
       const stage=document.querySelector('#frameStage'), sceneImage=document.querySelector('#sceneImage'), light=document.querySelector('#previewLight');
       const sceneChoices=[...document.querySelectorAll('[data-scene-choice]')];
-      const tiers={'30x45':{w:30,h:45,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
+      const tiers={'30x40':{w:30,h:40,print:39},'30x45':{w:30,h:45,framed:79},'40x50':{w:40,h:50,print:49,framed:99},'50x70':{w:50,h:70,print:59,framed:119}};
       const buy = document.createElement('a');
       buy.className='button';
       buy.dataset.noLocalize='';
@@ -150,20 +150,31 @@ savedGrid.append(card);}
       dl.className='button';
       dl.dataset.noLocalize='';
       quote.before(dl,buy);
-      const initialTier=new URLSearchParams(location.search).get('tier');
-      if(Object.hasOwn(tiers,initialTier))size.value=initialTier;
+      const routeParams=new URLSearchParams(location.search),initialTier=routeParams.get('tier'),previewLang=window.CW_MODE?.lang||'en';
+      const plainLabel=previewLang==='de'?'Nur Druck':previewLang==='zh'?'无框':'Print only';
+      document.querySelector('label[for=previewFrame]').textContent=previewLang==='de'?'Ausführung':previewLang==='zh'?'装框方式':'Print finish';
+      const noneOption=frame.querySelector('option[value=none]');if(noneOption)noneOption.textContent=plainLabel;
+      if(routeParams.get('finish')==='plain'||initialTier==='30x40')frame.value='none';
+      function syncSizes(preferred=size.value){
+        const allowed=Object.entries(tiers).filter(([,v])=>frame.value==='none'?v.print!=null:v.framed!=null);
+        const previous=preferred==='30x45'&&frame.value==='none'?'30x40':preferred==='30x40'&&frame.value!=='none'?'30x45':preferred;
+        size.replaceChildren(...allowed.map(([key,v])=>new Option(v.w+' × '+v.h+' cm',key)));
+        size.value=allowed.some(([key])=>key===previous)?previous:'40x50';
+        mat.disabled=frame.value==='none';if(mat.disabled)mat.checked=false;
+      }
+      syncSizes(Object.hasOwn(tiers,initialTier)?initialTier:'40x50');
       function render(){
-        const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height;
+        const work=byPath.get(photoSelect.value)||p, tier=tiers[size.value]||tiers['40x50'], ratio=work.width/work.height,framed=frame.value!=='none';
         const inquiryOnly=work.path===inquiryOnlyPath;
         const boxW=ratio>=1?tier.h:tier.w, boxH=ratio>=1?tier.w:tier.h;
         const w=Math.min(boxW,boxH*ratio), h=w/ratio;
         title.textContent=work.title;if(picture.getAttribute('src')!==work.src)picture.src=work.src;picture.alt=work.title;picture.width=work.width;picture.height=work.height;
-        const s=scenes[scene], outerW=w+4+(mat.checked?7:0),outerH=h+4+(mat.checked?7:0);
+        const s=scenes[scene], outerW=w+(framed?4+(mat.checked?7:0):0),outerH=h+(framed?4+(mat.checked?7:0):0);
         frameBox.style.width=outerW*s.scale+'%';
         frameBox.style.left=s.x+'%';frameBox.style.top=s.y+'%';
-        frameBox.style.setProperty('--frame-border',(2*s.scale)+'cqw');
+        frameBox.style.setProperty('--frame-border',(framed?2*s.scale:0)+'cqw');
         frameBox.style.setProperty('--frame-mat',(3.5*s.scale)+'cqw');
-        frameBox.style.setProperty('--frame-color',colors[frame.value]);frameBox.dataset.mat=String(mat.checked);
+        frameBox.style.setProperty('--frame-color',framed?colors[frame.value]:'transparent');frameBox.dataset.mat=String(framed&&mat.checked);
         frameBox.dataset.finish=frame.value;
         stage.dataset.scene=scene;stage.dataset.light=light.value;
         const sceneSrc=light.value==='warm'&&s.nightSrc?s.nightSrc:s.src;
@@ -174,12 +185,13 @@ savedGrid.append(card);}
         document.querySelector('#sceneScale').hidden=!s.src;
         document.querySelector('#sceneScaleNote').textContent=s.src?'Same furniture scale at every print size.':'No furniture reference; shown at a larger scale.';
         sceneChoices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneChoice===scene)));
-        dimensions.textContent='Image: '+Math.round(w)+' × '+Math.round(h)+' cm · Framed: approx. '+Math.round(outerW)+' × '+Math.round(outerH)+' cm';
+        const imageLabel=previewLang==='de'?'Bild':previewLang==='zh'?'画面':'Image',frameLabel=previewLang==='de'?'Gerahmt, ca.':previewLang==='zh'?'装框约':'Framed: approx.';
+        dimensions.textContent=imageLabel+': '+Math.round(w)+' × '+Math.round(h)+' cm · '+(framed?frameLabel+' '+Math.round(outerW)+' × '+Math.round(outerH)+' cm':plainLabel);
         artwork.href=work.path;save.dataset.saveArtwork=work.path;sync();
         const priceEl=document.querySelector('#previewPrice');
         const slug=buySlugs[work.path]||work.path.split('/').pop().replace(/\.html$/,''), lang=window.CW_MODE?.lang||'en';
-        const label=lang==='de'?'Gerahmt':lang==='zh'?'带框':'Framed';
-        if(priceEl)priceEl.textContent=inquiryOnly?(lang==='de'?'Panorama auf Anfrage':lang==='zh'?'全景版询价':'Panorama by inquiry'):slug?label+' · €'+tier.framed:'';
+        const label=framed?(lang==='de'?'Gerahmt':lang==='zh'?'带框':'Framed'):plainLabel;
+        if(priceEl)priceEl.textContent=inquiryOnly?(lang==='de'?'Panorama auf Anfrage':lang==='zh'?'全景版询价':'Panorama by inquiry'):slug?label+' · €'+(framed?tier.framed:tier.print):'';
         const direct=Boolean(slug&&!inquiryOnly);
         buy.hidden=!direct;
         buy.style.display=direct?'inline-flex':'none';
@@ -189,12 +201,13 @@ savedGrid.append(card);}
         if(direct)dl.href=(slug==='the-long-avenue'?'https://buy.stripe.com/4gMaEX4xTgavczpfmEbjW07':'https://buy.stripe.com/cNi9ATe8tf6rarh6Q8bjW08')+'?locale='+lang+'&client_reference_id='+slug;
         else dl.removeAttribute('href');
         buy.textContent=lang==='de'?'Druck kaufen':lang==='zh'?'购买作品':'Buy print';
-        if(direct)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value+safeUtm();
+        if(direct)buy.href='/prints.html?lang='+lang+'&buy='+slug+'&tier='+size.value+'&finish='+(framed?'framed':'plain')+safeUtm();
         else buy.removeAttribute('href');
-        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&lang='+lang+safeUtm()+(inquiryOnly?'':'&tier='+encodeURIComponent(size.value)+'&framed=1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':''));
+        quote.href='/contact.html?type=print&photo='+encodeURIComponent(work.title)+'&lang='+lang+safeUtm()+(inquiryOnly?'':'&tier='+encodeURIComponent(size.value)+'&framed='+(framed?'1&frame='+encodeURIComponent(frame.value)+(mat.checked?'&mat=1':''):'0'));
         status.textContent='Illustrative interior concept; furniture, frame dimensions and lighting are approximate. Original photograph colors are unchanged.';
       }
-      [photoSelect,size,frame,mat,light].forEach(control=>control.addEventListener('change',render));
+      [photoSelect,size,mat,light].forEach(control=>control.addEventListener('change',render));
+      frame.addEventListener('change',()=>{syncSizes();render()});
       sceneChoices.forEach(button=>button.addEventListener('click',()=>{scene=button.dataset.sceneChoice;render();}));
       render();
     }
