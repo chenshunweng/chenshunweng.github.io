@@ -1,3 +1,10 @@
+## 2026年12月28日 巡检三处显示与三语修复
+
+改了什么。版权页页眉选择器收窄到品牌链接，导航加弹性布局与间距。prints 页 JPEG download 标题补三语词典条目。收藏页导航补 About，与其余页一致。copyright、saved、prints 三页 site-locales 版本串升至 v27。不改价格、结账与个人介绍。
+为什么改。12月28日巡检发现版权页导航挤成一行且 Work 字号异常，中文版 JPEG 标题不翻译，收藏页导航缺关于我。根因是 header a:first-child 同时命中品牌与导航首链，导航无间距样式，词典无精确条目。
+怎么改。只动 copyright.html、saved.html、prints.html 版本串与 site-locales.js 一行词典。
+如何验证。脚本语法检查，词典条目与重复键核对，手机宽度标注对照图。待BIBI验收。短板对照图非真机截图，深浅模式与 iPhone 真机未验证。
+
 ## 2026年12月26日 全景手机拖动修复
 
 改了什么。The Bay Below the White Village 作品页全景在手机上恢复左右拖动，图片宽1600像素，容器横向滚动。首页、打印页、海岸系列页全景同步写死图片宽度并加横向手势。gallery-bundle 样式版本串升至 v25，artwork-features 升至 v5。完整全景保留，不裁切，不改价。
