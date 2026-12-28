@@ -197,3 +197,11 @@
     wrap.append(a);f.append(wrap);
   });
 })();
+
+/* CW Cut icons (2026-12-28): pages without head icon links (artwork pages)
+   get the adaptive SVG favicon, manifest and a PNG apple touch icon. */
+(()=>{const h=document.head;if(!h||h.querySelector('link[rel="icon"]'))return;
+const add=(rel,href,extra={})=>{const l=document.createElement('link');l.rel=rel;l.href=href;Object.assign(l,extra);h.appendChild(l);};
+add('icon','/brand/favicon.svg',{type:'image/svg+xml'});
+add('apple-touch-icon','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEX28uvw7OZZWFUSEhFw2jFKAAAELklEQVR42u2YsY7bRhCGuQdKKtSQgn1FAoR1EiB8hRWg5Ao1gnFykbxBUugRqIJdGhuw6zQpYqVIkyKVmUfQvcEJuCJJ44aFZICazOwOdbtDirrSBaeRxPt3d3a+md3hBUFvvfXWW2+99dbbp2squP4d4OO7RbAIlhfVi+sCyD6+ecLU4dCKAY6/Pv9eX1DrFcB/b5cbkhcwu+D1EOBfmvGlWSLvVkcrOC4Gy+Vt8NkT1N8BPAzoyyBYXVYncJxq3u5FdVzAPqr3W1xSoyOvT7H8/IJaoSMzd2inOsweHUErutUxwL2zUgrrLvWNv/a8W50AuJlxDX93bXIFVeQ5tu3aJEZbe7+33Zvc+Wt1qUfgL62SLvVc4hhvO0nWIXm+JAsGC/N5a/5qnjiWwjF6crUj94q/frUh04Eyn7/RoyF9c+WPAfzalPGMMhjtH6OmJ34AyzrcP+DfXhmcAIeaLLiHxsTJKQV2x6qoHypVHES4T3CeZXZZ3Ev9MCweFn64tzKa9FmrszuPhYsSh844Lct67pnI19x1K+dR9dbfR2fVE14IR3FYlY8udWuhzkccxcgmVXBWrThyOIrnHHm5H2QuK6yMkkfx05tSqiP3l5kLR/GK8zLw08RR4/FQ8Sjee7LrUCdc0SkHR6VboXYrPrFjCaZlmK471HP294Q+86vwFNkGTBsk3aGe2ASn084G2gcv1DH7i3Pvze+qS63Y3zE/FuCFmmFSTExwBHihZphIyQZHgCd15J31xt+ssHUxvw864k0wTX2tbCgFeJ98DTN8nxj0ErxUW5iqGttQCvBSPTL+xtXI1kUm+gmvGgxM9Pdqf2PQS/CUydqHia6OyhcGvRLgKZNnDZjze2XQS/Ckzn2YDwh+F5rITg7N23Lte4b48Oox9SrBB4l/SRFMrdK1MifHTSnmHtc15cLMcsqrWQM84diJPigKM02z5A3whKP0Rx8RfGRO6gZ4wuFtBUdrheEwt0CaNy/uvYQZV3zDSPBBWMgWArYTwogeNsDTHeOlFarurv7UprWYNu5dJdCjahc8s7duXLW1PrmAqWxKVJN9Ww+xEzBn3Pc1wJvbtvRh2hmxjWyAN9vypkD0X2q75s+7tr5KVOYx0xbTL3fNuUVQUGUqBvF82La2Su4cV3weqfbeeuj0HNiwx3zWhQW0vUEol736Ysq7DsVpUNvKKftw9abgpc40XJj49/rU528zvmETqM50m4fw9C7zbcpsE9i3vSeF6Mor2+EsVsc44bKeQ9mmVmNquki+GBZ7nfCRMYKyvd8sqDMb3FJ3/RrnzLmKdu0dJGbQ8S22pj9ROzjiCMVw195wTv9AcJsNLvGAx1kduGJ94Y3xMH08KsPs3MuJvqbZ4Z2O6GKoqemzb7qDHzcb7KZpzr+4Afum/w9Ab7311ltvvfX2Kdv/vUzjYjr7vPoAAAAASUVORK5CYII=');
+add('manifest','/brand/site.webmanifest');})();
