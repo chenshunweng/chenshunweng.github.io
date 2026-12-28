@@ -1,3 +1,7 @@
+## 2026-12-29 — Social previews for contact, copyright and shipping
+- Added missing Open Graph/Twitter title, description, canonical URL and image tags to three public, already-indexable pages. Reused the existing public homepage portfolio photograph with accurate image dimensions and alt text. No content/price/privacy changes.
+- Site sitemap audit: 432 local HTML entries, no missing title/description/canonical/social title/image/url after the change; no noindex URLs in sitemap. Existing private/legal exclusions unchanged. Three real isolated Chromium page checks verified canonical, preview image dimensions, and mobile overflow. Public image already returned HTTP 200; no external social post or guaranteed crawler refresh.
+
 ## 2026-12-28 — Keep print inquiry text consistent when choices change
 
 - What: `business.js` uses neutral localized prefilled inquiry text instead of copying the initial size, frame and mat into the editable message. `contact.html` loads script revision 9.
