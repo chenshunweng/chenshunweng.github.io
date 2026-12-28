@@ -472,7 +472,8 @@ img { -webkit-user-drag: none; }
 :root[data-theme=night] :is(input,textarea,select) {accent-color:var(--brand-400)}
 /* Controls sit in the top header, stay usable with longer German labels. */
 .site-preferences {display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;position:relative;z-index:1;font:500 12px/1.2 var(--sans,Arial,sans-serif);letter-spacing:0;text-transform:none}
-.site-preferences select {appearance:auto;background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:6px 4px;max-width:112px;min-height:33px;cursor:pointer;font:inherit}
+.site-preferences::after{content:"";position:absolute;pointer-events:none;right:9px;top:50%;width:7px;height:7px;box-sizing:border-box;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-72%) rotate(45deg)}
+.site-preferences select {-webkit-appearance:none;appearance:none;background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:6px 24px 6px 8px;max-width:112px;min-height:33px;cursor:pointer;font:inherit}
 .site-preferences option {background:var(--btn-primary-text);color:var(--btn-primary-bg)}
 .site-preferences select:focus-visible {outline:2px solid var(--focus-ring);outline-offset:3px}
 header:has(.site-preferences) {flex-wrap:wrap}

@@ -1,3 +1,7 @@
+## 2026年12月28日 语言箭头对比度
+
+iPhone 深色页眉的原生箭头呈黑色。site-experience.css v16、gallery-bundle.css v28、集合与打印页内嵌样式统一用 currentColor 绘制箭头，保留原生选择器，箭头不拦截点击。同步引用版本。已检查三语选项结构及 18 处样式，待线上验证，未实测 iPhone。备份 backup/pre-language-arrow-3e8e4f1。
+
 ## 2026年12月28日 页眉仅显示 CW
 
 为避免姓名与摄影副标题重复占据导航，site-experience.css v15、gallery-bundle.css v27 和合集、打印页内嵌样式统一仅显示 CW。同步主页面样式版本。保留链接文本、页脚和原图标，沿用 currentColor 适配明暗。桌面标志宽 62px，手机 52px，点击区高 44px。依赖现有 SVG 与 CSS mask。
