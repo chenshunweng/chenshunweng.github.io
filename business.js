@@ -83,12 +83,11 @@
     if(['black','white','oak'].includes(frame)&&finishSel)finishSel.value=frame;
     if(matBox)matBox.checked=query.get('mat')==='1';
     if(tier&&!fields.message.value.trim()){
-      const sizeLabel=tier.replace('x',' × ')+' cm';
-      const finish={black:['black frame','黑色相框','schwarzem Rahmen'],white:['white frame','白色相框','weißem Rahmen'],oak:['natural oak frame','天然橡木相框','Rahmen aus Natur-Eiche']}[frame]||['frame','相框','Rahmen'];
-      const mat=query.get('mat')==='1';
-      fields.message.value=zh?('我想咨询 '+sizeLabel+' 艺术微喷报价，搭配'+finish[1]+(mat?'及白色卡纸':'，不使用卡纸')+'。')
-        :de?('Ich hätte gern ein Angebot für einen Kunstdruck '+sizeLabel+' mit '+finish[2]+(mat?' und weißem Passepartout':' ohne Passepartout')+'.')
-        :('I would like a quote for a '+sizeLabel+' print with a '+finish[0]+(mat?' and white mat':' without mat')+'.');
+      // The structured inquiry fields contain the current print selections.
+      // Keep the editable message neutral when size, frame or mat changes.
+      fields.message.value=zh?'请根据上方所选信息提供报价。'
+        :de?'Bitte erstellen Sie mir ein Angebot anhand der oben ausgewählten Angaben.'
+        :'Please provide a quote based on the options selected above.';
     }
   }
   syncBlocks();

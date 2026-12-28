@@ -1,3 +1,10 @@
+## 2026-12-28 — Keep print inquiry text consistent when choices change
+
+- What: `business.js` uses neutral localized prefilled inquiry text instead of copying the initial size, frame and mat into the editable message. `contact.html` loads script revision 9.
+- Why: Switching a preselected framed 30 × 45 cm print to print-only 30 × 40 cm remained inconsistent in the editable message, despite the correct €39 price and structured inquiry fields.
+- How: Only replace the automatic text when initially empty; leave manually entered and saved messages intact. Existing structured submission fields, size/frame rules and prices remain unchanged.
+- Verification: Reproduced stale text in isolated Chromium in DE/EN/ZH; candidate 3/3 selection, price and draft preservation cases pass at 390px. Network intercepted, no actual inquiry or analytics sent. Actual email delivery and iPhone hardware not tested.
+
 ## 2026年12月28日 统一浏览器图标
 
 主要 HTML 与两份生成脚本、site-experience.js 作品页补充逻辑改用同一暖白底 CW PNG。brand/site.webmanifest 采用 192 和 512 像素版本。新增根目录 favicon.ico 和 apple-touch-icon.png 以兼容浏览器默认路径。已检查 32px 图案、ICO 四种尺寸和页面引用，未实测 Safari 缓存。备份 backup/pre-tab-icon-5d00432。
