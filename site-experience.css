@@ -335,6 +335,13 @@ footer::before{content:'';display:block;width:42px;height:27px;margin-bottom:14p
 .footer::before{flex-basis:100%}
 @media(max-width:600px){.brand{column-gap:9px}.brand::before{width:36px;height:23px}}
 
+/* Keep interior navigation visible without displacing the gallery overlay. */
+body > header:not(.nav):has(> a.brand){position:sticky;top:0;z-index:30;background:var(--bg,#f5f4f0)}
+html:has(body > header:not(.nav) > a.brand){scroll-padding-top:calc(var(--site-header-height,100px) + 10px)}
+@media(min-width:851px) and (min-height:560px){
+  body:has(> header:not(.nav) > a.brand) .scene-panel{top:calc(var(--site-header-height,80px) + 14px)}
+}
+@media print{body > header:not(.nav):has(> a.brand){position:static}}
 /* CW alone in the masthead. Retain the link name and a text fallback. */
 @supports (mask-image:url("")) or (-webkit-mask-image:url("")){
   header:has(> a.brand){padding-block:18px}

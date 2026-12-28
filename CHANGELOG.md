@@ -1,3 +1,7 @@
+## 2026年12月28日 内页导航吸顶
+
+打印页实测滚动 1688px 后页眉离开视口，德语首页仍为 fixed。site-experience.css v17 和英德打印页内嵌样式改用 sticky、主题背景和现有页眉高度变量，调整锚点与预览偏移，更新引用版本。首页和作品集保留 fixed。发布前已核对样式范围，待正式站滚动复测。备份 backup/pre-sticky-6c54e34。
+
 ## 2026年12月28日 语言箭头对比度
 
 iPhone 深色页眉的原生箭头呈黑色。site-experience.css v16、gallery-bundle.css v28、集合与打印页内嵌样式统一用 currentColor 绘制箭头，保留原生选择器，箭头不拦截点击。同步引用版本。已检查三语选项结构及 18 处样式，待线上验证，未实测 iPhone。备份 backup/pre-language-arrow-3e8e4f1。
