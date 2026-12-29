@@ -111,7 +111,13 @@
   script.referrerPolicy='no-referrer';
   script.setAttribute('data-goatcounter','https://chenshunweng.goatcounter.com/count');
   script.addEventListener('load',()=>{
-    if(typeof window.goatcounter?.count!=='function')return;
+    const counter=window.goatcounter;
+    // The current public count.js serializes location.search as "q", even
+    // when the supplied path is clean. Omit it; keep the allowlisted source
+    // captured above. Fail closed if a future version cannot be sanitized.
+    if(typeof counter?.count!=='function'||typeof counter.get_data!=='function'){queue.length=0;return;}
+    const getData=counter.get_data;
+    counter.get_data=function(vars){const data=getData.call(this,vars);return {...data,q:''};};
     ready=true;
     count({path:location.pathname==='/index.html'?'/':location.pathname,title:document.title,referrer});
     queue.splice(0).forEach(count);
