@@ -249,11 +249,7 @@ addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))ret
       const current=rail.children[lightIndex];
       if(!current)return;
       if(railWasFocused)current.focus({preventScroll:true});
-      const inner=current.getBoundingClientRect(),outer=rail.getBoundingClientRect();
-      if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top;
-      if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom;
-      if(inner.left<outer.left)rail.scrollLeft+=inner.left-outer.left;
-      if(inner.right>outer.right)rail.scrollLeft+=inner.right-outer.right;
+      current.scrollIntoView({block:'nearest',inline:'nearest'});
     }
   if (viewer) {
     let start = null;
