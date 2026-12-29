@@ -1,3 +1,7 @@
+## 2026-12-29 — Photography search previews and German navigation
+- Updated index.html, prints.html and licensing.html at root and under de/ to distinguish portfolio, print and licensing searches. Matched Open Graph titles and descriptions. German work and about links now target the German homepage. No new dependencies.
+- Verified branch HTML by readback, static Chromium DOM checks at 390 and 1440 px in both color schemes (scripts and external resources disabled), canonical and OG URL agreement, German target IDs and live share image HTTP 200. No full visual or interactive test, live deployment check, ranking or sales measurement.
+
 ## 2026-12-29 — Keep viewer rail scrolling off the layout read path
 - The daily gate rose from WARN to FAIL after the viewer rail fix added two bounding rectangle reads in gallery-bundle.js. Homepage motion estimate went from 12.5 to 19.5 ms per frame against a 16.7 ms budget. The reads ran after class writes, forcing synchronous layout.
 - Scroll the selected thumbnail into view with the native nearest option instead. Same rail visibility behaviour, no layout reads in the animation path. Cache tag bumped on the homepages and collection pages that load the bundle.
