@@ -77,7 +77,47 @@ if(!project){
  function header(){ $('#header').classList.toggle('solid',scrollY>90); }header();addEventListener('scroll',header,{passive:true});if(legacy==='work'||legacy==='about')requestAnimationFrame(()=>document.getElementById(legacy)?.scrollIntoView());
 }else{document.body.classList.add('project-mode');if(!document.documentElement.hasAttribute('data-static-seo-title'))document.title=project.title+' | Chenshun Weng Photography';document.querySelector('link[rel=canonical]').href="https://www.chenshunweng.com"+link(id);$('#projectTitle').textContent=project.title+'.';const cover=$('#projectCover');if(cover&&!cover.hasAttribute('srcset')){cover.sizes='90vw';cover.srcset=project.coverSrcset;cover.src=project.coverThumb;cover.width=project.coverWidth;cover.height=project.coverHeight;cover.fetchPriority='high';}if(cover)cover.alt=project.title;$('#projectCount').textContent=project.count+' selected photographs';const next=volumes[(volumes.indexOf(project)+1)%volumes.length];
 $('#nextProject').href=link(next.id);$('#nextProjectTitle').textContent=next.title;window.loadVolume(id).then(list=>{photos=document.querySelector('.pano-feature--hero')?list.filter(p=>p.id!=='lindos-pano'):list;const existing=[...document.querySelectorAll('#photoGrid .photo-card')];if(existing.length===photos.length&&existing.every((card,i)=>card.dataset.photoId===photos[i].id)){existing.forEach(bindPhotoCard);return;}$('#photoGrid').replaceChildren();let row=[],total=0;function flush(){if(!row.length)return;const el=document.createElement('div');el.className='photo-row';el.style.setProperty('--row-fill',Math.min(100,Math.max(76,total/2.6*100))+'%');for(const [p,i] of row){const b=document.createElement('a');b.className='photo-card';b.href=photoLink(id,p);b.dataset.photoId=p.id;b.style.setProperty('--ratio',p.ratio);b.innerHTML=`<img loading="lazy" decoding="async" src="${p.thumb}" srcset="${p.srcset}" sizes="auto, (max-width: 540px) 90vw, (max-width: 850px) 45vw, 42vw" width="${p.width}" height="${p.height}" alt="${p.title} — ${p.location||project.title} | Chenshun Weng Photography" style="aspect-ratio:${p.ratio}"><div class="photo-caption"><span>${p.title}</span><small>${p.location&&p.location!==p.title?p.location:String(i+1).padStart(2,'0')}</small></div>`;el.append(b);bindPhotoCard(b,i);}$('#photoGrid').append(el);row=[];total=0;}const costs=Array(photos.length+1).fill(0), widths=Array(photos.length).fill(1);for(let i=photos.length-1;i>=0;i--){let best=Infinity,sum=0;for(let k=1;k<=4&&i+k<=photos.length;k++){sum+=photos[i+k-1].ratio;const cost=(sum-2.85)**2+(k===1&&sum<2.6?3.4:0)+Math.max(0,sum-4)*4+costs[i+k];if(cost<=best){best=cost;widths[i]=k;}}costs[i]=best;}for(let i=0;i<photos.length;){const k=widths[i];for(let j=i;j<i+k;j++){row.push([photos[j],j]);total+=photos[j].ratio;}flush();i+=k;}}).catch(()=>{if($('#photoGrid').querySelector('.photo-card'))return;$('#photoGrid').innerHTML='<p class="loading">The collection could not be loaded. Please refresh.</p>';});}
-function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#lightbox').classList.contains('open');lastFocus=trigger||lastFocus;lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];$('#lightboxImg').src=p.src;$('#lightboxImg').alt=p.title;$('#lightboxSeries').textContent=project.title;$('#lightboxCaption').innerHTML=`${p.title}<small>${lightIndex+1} / ${photos.length}</small>`;$('#lightbox').classList.add('open');$('#lightbox').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(firstOpen)$('#lightboxClose').focus();}function closePhoto(){$('#lightbox').classList.remove('open');$('#lightbox').setAttribute('aria-hidden','true');document.body.style.overflow='';lastFocus?.focus();}$('#lightboxClose').onclick=closePhoto;$('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);$('#lightboxNext').onclick=()=>openPhoto(lightIndex+1);addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openPhoto(lightIndex+(e.key==='ArrowRight'?1:-1));}});
+// Keep the surrounding page out of the keyboard and accessibility tree while
+// the custom viewer is modal. Restore only elements we changed.
+let lightboxBackground=[],lightboxOverflow='',lightboxTransitionStyle=null;
+function lockLightboxBackground(viewer){
+  lightboxOverflow=document.body.style.overflow;lightboxBackground=[];
+  for(let branch=viewer;branch&&branch!==document.body;branch=branch.parentElement){
+    const parent=branch.parentElement;if(!parent)break;
+    for(const node of parent.children){
+      if(node===branch||!(node instanceof HTMLElement)||/^(SCRIPT|STYLE|LINK|META)$/.test(node.tagName)||node.inert)continue;
+      node.inert=true;lightboxBackground.push(node);
+    }
+  }
+  document.body.style.overflow='hidden';
+  // Checkout/inquiry destinations need not opt in to cross-document transitions.
+  // Keep the gallery's regular entry animations, but leave the modal via a normal
+  // navigation rather than an aborted browser transition.
+  lightboxTransitionStyle=document.createElement('style');
+  lightboxTransitionStyle.textContent='@view-transition {navigation:none}';
+  document.head.append(lightboxTransitionStyle);
+}
+function openPhoto(i,trigger){
+  if(!photos.length)return;
+  const viewer=$('#lightbox'),firstOpen=!viewer.classList.contains('open');
+  lastFocus=trigger||lastFocus;lightIndex=(i+photos.length)%photos.length;const p=photos[lightIndex];
+  $('#lightboxImg').src=p.src;$('#lightboxImg').alt=p.title;$('#lightboxSeries').textContent=project.title;
+  $('#lightboxCaption').innerHTML=`${p.title}<small>${lightIndex+1} / ${photos.length}</small>`;
+  viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');
+  if(firstOpen){lockLightboxBackground(viewer);$('#lightboxClose').focus({preventScroll:true});}
+}
+function closePhoto(){
+  const viewer=$('#lightbox');if(!viewer.classList.contains('open'))return;
+  viewer.classList.remove('open');
+  for(const node of lightboxBackground)node.inert=false;
+  lightboxBackground=[];document.body.style.overflow=lightboxOverflow;
+  lightboxTransitionStyle?.remove();lightboxTransitionStyle=null;
+  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+  viewer.setAttribute('aria-hidden','true');
+}
+$('#lightboxClose').onclick=closePhoto;$('#lightboxPrev').onclick=()=>openPhoto(lightIndex-1);$('#lightboxNext').onclick=()=>openPhoto(lightIndex+1);
+addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closePhoto()}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openPhoto(lightIndex+(e.key==='ArrowRight'?1:-1));}});
+
 
 ;
 /* Site-wide gallery usability and rights notice. No third-party runtime calls. */
@@ -209,7 +249,7 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
       const current=rail.children[lightIndex];
       if(!current)return;
       if(railWasFocused)current.focus({preventScroll:true});
-      const inner=rectOf(current),outer=rectOf(rail);
+      const inner=current.getBoundingClientRect(),outer=rail.getBoundingClientRect();
       if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top;
       if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom;
       if(inner.left<outer.left)rail.scrollLeft+=inner.left-outer.left;
@@ -226,9 +266,14 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
       if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4) $(dx<0?'#lightboxNext':'#lightboxPrev').click();
     }, {passive:true});
     viewer.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+    const viewerControls=()=>[...viewer.querySelectorAll('button,a[href],summary,input,select,textarea,[tabindex]')].filter(control=>!control.disabled&&control.tabIndex>=0&&control.getClientRects().length);
+    document.addEventListener('focusin',e=>{
+      if(viewer.classList.contains('open')&&!viewer.contains(e.target))$('#lightboxClose').focus({preventScroll:true});
+    });
     viewer.addEventListener('keydown',e=>{
       if(e.key!=='Tab'||!viewer.classList.contains('open')) return;
-      const controls=[...viewer.querySelectorAll('button,a[href],summary')].filter(control=>control.tabIndex>=0&&control.getClientRects().length);
+      const controls=viewerControls();
+      if(!controls.length)return;
       if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1).focus();}
       else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0].focus();}
     });
@@ -255,6 +300,8 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
         const img=$('#lightboxImg');
         const seq=++generation;
         const wasOpen=viewer.classList.contains('open');
+        const priorFocus=document.activeElement,oldCaption=$('#lightboxCaption');
+        const priorAction=wasOpen&&oldCaption.contains(priorFocus)?priorFocus:null;
         // The original handler updates the caption, focus and modal state.
         const full=p.src;
         p.src=preview;
@@ -306,6 +353,14 @@ function openPhoto(i,trigger){if(!photos.length)return;const firstOpen=!$('#ligh
         caption.append(actions);
         panel.replaceChildren(caption);
         syncLightboxRail(stage);
+        // Arrow navigation replaces the information panel. Keep keyboard focus
+        // on the corresponding new action instead of dropping it into the page.
+        if(wasOpen&&priorAction){
+          const actions=[...caption.querySelectorAll('button,a[href],summary')].filter(c=>c.tabIndex>=0&&!c.disabled&&c.getClientRects().length);
+          const stableClass=['print-btn','download-btn','bundle-link','feature-button'].find(name=>priorAction.classList.contains(name));
+          const same=actions.find(c=>c.tagName===priorAction.tagName&&(stableClass?c.classList.contains(stableClass):c.textContent.trim()===priorAction.textContent.trim()));
+          (same||$('#lightboxClose')).focus({preventScroll:true});
+        }else if(wasOpen&&!viewer.contains(document.activeElement))$('#lightboxClose').focus({preventScroll:true});
         imageMotion?.cancel();
         if (!reducedMotion.matches && !matchMedia('(max-width:650px)').matches && img.animate) {
           imageMotion=img.animate([{opacity:.58,transform:wasOpen?'scale(.99)':'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:wasOpen?180:280,easing:'cubic-bezier(.2,.7,.25,1)'});
