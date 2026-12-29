@@ -36,7 +36,7 @@
   if(marking||automated||optedOut()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
   const queue=[];
   let ready=false;
-  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',reddit:'Reddit',nebenan:'nebenan.de',sparkuche:'SparKüche',kleinanzeigen:'Kleinanzeigen',google:'Google',bing:'Bing','500px':'500px'};
+  const sourceNames={instagram:'Instagram',ig:'Instagram',pinterest:'Pinterest',xiaohongshu:'Xiaohongshu',rednote:'Xiaohongshu',wechat:'WeChat',weixin:'WeChat',facebook:'Facebook',linkedin:'LinkedIn',reddit:'Reddit',nebenan:'nebenan.de',sparkuche:'SparKüche',wedding3d:'Wedding 3D Print',photo:'Photography portfolio',qr:'Wedding flyer QR',kleinanzeigen:'Kleinanzeigen',google:'Google',bing:'Bing','500px':'500px'};
   const sourceKey='cw-utm-source';
   const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
   let channel='';
