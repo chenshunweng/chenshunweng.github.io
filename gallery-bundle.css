@@ -887,6 +887,7 @@ body:has(.hero) header.nav.solid{background:var(--bg-hero);color:var(--text-inve
 footer::before{content:'';display:block;width:42px;height:27px;margin-bottom:14px;background:currentColor;-webkit-mask:url(/brand/cw-cut-mark.svg) left center/contain no-repeat;mask:url(/brand/cw-cut-mark.svg) left center/contain no-repeat}
 .footer{flex-wrap:wrap}
 .footer::before{flex-basis:100%}
+@media(max-width:850px){.footer::before{flex-basis:auto;flex-shrink:0;min-height:27px}}
 @media(max-width:600px){.brand{column-gap:9px}.brand::before{width:36px;height:23px}}
 
 /* CW alone in the masthead. Retain the link name and a text fallback. */
