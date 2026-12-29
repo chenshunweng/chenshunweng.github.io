@@ -1,3 +1,7 @@
+## 2026-12-29 — Preserve cross-site campaign labels
+- Added existing `wedding3d`, `photo`, and `qr` source labels to the shared analytics allowlist; no new identifiers, personal data or tracking endpoints. Preserve existing privacy controls, query stripping and unknown classification. This helps future known-tag visits, not historical unattributed traffic.
+- Offline Node VM regression: 12/12 passed, including three new source labels, same-session print inquiry, Google origin, unknown and same-origin referrer, self-test, GPC, DNT, opt-out and existing Xiaohongshu source. Four baseline cases reproduced the missing labels. No real analytics hit, inquiry, checkout or sales submitted. Browser cache expiry and genuine customer traffic remain to be observed. Rollback: restore prior analytics.js from backup/bibi-20261229-attribution or revert this change.
+
 ## 2026-12-29 — Photography search previews and German navigation
 - Updated index.html, prints.html and licensing.html at root and under de/ to distinguish portfolio, print and licensing searches. Matched Open Graph titles and descriptions. German work and about links now target the German homepage. No new dependencies.
 - Verified branch HTML by readback, static Chromium DOM checks at 390 and 1440 px in both color schemes (scripts and external resources disabled), canonical and OG URL agreement, German target IDs and live share image HTTP 200. No full visual or interactive test, live deployment check, ranking or sales measurement.
