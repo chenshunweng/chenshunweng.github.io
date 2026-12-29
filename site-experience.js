@@ -177,6 +177,7 @@
   if(!document.getElementById('footer-ig-style')){
     const style=document.createElement('style');style.id='footer-ig-style';
     style.textContent='.footer-ig-wrap{display:block;flex-basis:100%;margin-top:14px}'
+      +'@media(max-width:850px){.footer::before{flex-basis:auto;flex-shrink:0;min-height:27px}}' // Legacy pages embed CSS; next generated build uses the same shared rule.
       +'.footer .footer-ig,footer .footer-ig{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 9px;min-height:44px;padding:10px 2px;box-sizing:border-box;max-width:100%;color:inherit;font-size:15px;font-weight:400;line-height:1.25;letter-spacing:.01em;text-decoration:none;text-transform:none}'
       +'.footer .footer-ig svg,footer .footer-ig svg{width:18px;height:18px;flex:none}'
       +'.footer .footer-ig .footer-ig-handle,footer .footer-ig .footer-ig-handle{text-decoration:none;white-space:nowrap}'
