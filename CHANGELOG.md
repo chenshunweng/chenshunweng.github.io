@@ -1,3 +1,8 @@
+## 2026-12-29 — Preserve mobile panorama detail
+- The direct Lindos panorama artwork uses a 1600 CSS-pixel inner image on screens up to 860px, but its source selection advertised only 92vw. Correct sizes on that detail page so horizontal exploration uses sufficient existing resolution. Deliberately transfers a larger existing asset on this one detail page; gallery initial loads, original image assets, crops, prices and links are unchanged.
+- Actual isolated Chromium: 320 and 390 CSS pixels at DPR 2 selected the existing 2400 SVG, 850 at DPR 1 selected 1600, desktop 1440 at DPR 1 stayed 1600. Keyboard/touch inner scrolling, no document overflow, saved toggle and print inquiry navigation passed; no submissions, external requests or console errors. Nine gallery/overview checks were unchanged.
+- Rollback: revert this PR or restore the changed paths from backup/bibi-overnight-9e90f0a.
+
 ## 2026-12-29 — Do not forward raw URL queries to optional analytics
 - Reproduced on the three localized contact routes using the current official GoatCounter count.js (SHA256 792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0), with all sendBeacon calls captured locally. Even when path was clean, the vendor included complete location.search as q. A synthetic unknown query value appeared in both pageview and inquiry-start payloads.
 - Strip q from the vendor's current data serialization before counting; retain the existing allowlisted channel/origin referrer, fixed event names and privacy gates. If a future script does not expose a compatible data method, leave optional stats off. No new tracking, form, UI, payment, source data or cookie changes. Shared analytics.js updated; existing browser caches may refresh on ordinary expiry.
