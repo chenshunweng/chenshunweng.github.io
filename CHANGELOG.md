@@ -1,3 +1,9 @@
+## 2026-12-29 — Keep viewer rail scrolling off the layout read path
+- The daily gate rose from WARN to FAIL after the viewer rail fix added two bounding rectangle reads in gallery-bundle.js. Homepage motion estimate went from 12.5 to 19.5 ms per frame against a 16.7 ms budget. The reads ran after class writes, forcing synchronous layout.
+- Scroll the selected thumbnail into view with the native nearest option instead. Same rail visibility behaviour, no layout reads in the animation path. Cache tag bumped on the homepages and collection pages that load the bundle.
+- Verified with the website gate and a mobile width render. Prices, links, layout and translations unchanged.
+- Rollback: revert this PR.
+
 ## 2026-12-29 — Keep the existing CW footer mark visible on narrow screens
 - Reviewed Chubbi's brand handoff: current live homepages/brand assets at site-local day and night with opposite OS color scheme, 390/1440. Browser reported a zero-height footer mark at narrow width; actual screenshot confirmed it was missing. The existing 100% flex basis became the column's height on mobile. Header mark and actual icon assets were already present.
 - At the existing 850px column breakpoint, give the existing footer pseudo-element automatic basis, no shrinking and a 27px minimum height. Preserve the existing SVG design, currentColor, icon files and broad desktop layout. Update the shared CSS copies, and apply the same tiny rule in the existing shared footer initialization so previously generated pages with embedded styles are corrected in normal JS browsers without mass HTML edits.
