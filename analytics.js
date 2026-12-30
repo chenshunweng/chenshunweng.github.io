@@ -74,6 +74,7 @@
     },
     quoteClick(){emit('quote-click','Print quote click');},
     licenseClick(){emit('license-click','Licensing click');},
+    calendarClick(){emit('calendar-click-berlin-2027','Berlin 2027 calendar click');},
     checkoutClick(slug){
       const clean=/^[a-z0-9-]+$/i.test(slug||'')?'-'+slug.toLowerCase():'';
       emit('checkout-click'+clean,'Stripe checkout click'+clean);
@@ -94,6 +95,7 @@
     const href=link.getAttribute('href')||'';
     if(href.includes('/contact.html')&&href.includes('type=print'))window.portfolioAnalytics?.quoteClick();
     else if(href.includes('/contact.html')&&href.includes('type=license'))window.portfolioAnalytics?.licenseClick();
+    else if(link.hasAttribute('data-calendar-cta')&&href.startsWith('https://shunwen.gumroad.com/l/berlin-slowly-2027-calendar?'))window.portfolioAnalytics?.calendarClick();
     else if(href.includes('buy.stripe.com')){
       let ref='';
       try{ref=new URL(href,location.origin).searchParams.get('client_reference_id')||'';}catch{}

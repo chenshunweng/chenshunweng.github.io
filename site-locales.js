@@ -1,5 +1,6 @@
 /* Editorial translations, kept local and independent of external translation services. */
 window.CW_LOCALES = `
+2027 photo calendar (A5 PDF)|2027 摄影日历（A5 PDF）|Fotokalender 2027 (A5 PDF)
 Prints from €39, framed from €79. EU shipping included.|印刷品 39 欧元起，带框 79 欧元起。含欧盟运费。|Drucke ab 39 €, gerahmt ab 79 €. EU-Versand inklusive.
 Shop prints|选购印刷品|Drucke kaufen
 200 gsm matte paper. Solid wood frame with plexiglass. EU delivery only, shipping included. No VAT (§ 19 UStG). Made in 3–6 business days. Larger sizes and canvas on request.|200 克哑光纸。实木框配有机玻璃。仅配送欧盟，含运费。不含增值税（§ 19 UStG）。制作需 3–6 个工作日。更大尺寸和画布可询价。|200 g/m² Mattpapier. Massivholzrahmen mit Plexiglas. Nur EU-Versand, inklusive. Keine Umsatzsteuer (§ 19 UStG). Fertigung in 3–6 Werktagen. Größere Formate und Leinwand auf Anfrage.
